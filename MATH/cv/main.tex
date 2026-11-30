@@ -1620,8 +1620,28 @@
             where $R$ is a $2\times 2$ rotation matrix (an orthogonal matrix such that $R^{T}R = RR^{T} = I$), $\mathbf{t}$ a translation 2-vector, and 0 a null 2-vector. Special cases are a pure rotation (when $\mathbf{t}=\mathbf{0}$) and a pure translation (when $R = I$). A Euclidean transformation is also known as a \textbf{displacement}.
             \bigbreak \noindent 
             A planar Euclidean transformation has three degrees of freedom, one for the rotation and two for the translation. Thus three parameters must be specified in order to define the transformation. The transformation can be computed from two point correspondences.
-        \item \textbf{Invariants}: 
-
+        \item \textbf{Invariants in isometries}: The invariants are very familiar, for instance: length (the distance between two points), angle (the angle between two lines), and area
+        \item \textbf{Groups and orientation}: An isometry is orientation-preserving if the upper left hand $2\times 2$ matrix has determinant 1. Orientation-preserving isometries form a group, orientation-reversing ones do not. This distinction applies also in the case of similarity and affine transformations which now follow.
+        \item \textbf{Similarity transformations}: A similarity transformation (or more simply a similarity) is an isometry composed with an isotropic scaling. In the case of a Euclidean transformation composed with a scaling (i.e. no reflection) the similarity has matrix representation
+            \begin{align*}
+                \begin{pmatrix}x^{\prime}\\y^{\prime}\\1\end{pmatrix}=\begin{bmatrix}s\cos \theta &-s\sin \theta &t_{x}\\s\sin \theta &s\cos \theta &t_{y}\\0&0&1\end{bmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}
+            .\end{align*}
+            This can be written more concisely in block form as
+            \begin{align*}
+                \mathbf{x}^{\prime}=\mathtt{H}_{\mathrm{S}}\mathbf{x}=\begin{pmatrix} sR & t \\ 0^{T} & 1 \end{pmatrix}\mathbf{x}
+            .\end{align*}
+            where the scalar $s$ represents the isotropic scaling. A similarity transformation is also known as an equi-form transformation, because it preserves “shape” (form). A planar similarity transformation has four degrees of freedom, the scaling accounting for one more degree of freedom than a Euclidean transformation. A similarity can be computed from two point correspondences.
+        \item \textbf{Invariants}: The invariants can be constructed from Euclidean invariants with suitable provision being made for the additional scaling degree of freedom. Angles between lines are not affected by rotation, translation or isotropic scaling, and so are similarity invariants. In particular parallel lines are mapped to parallel lines. The length between two points is not a similarity invariant, but the ratio of two lengths is an invariant, because the scaling of the lengths cancels out. Similarly a ratio of areas is an invariant because the scaling (squared) cancels out.
+        \item \textbf{Metric structure}: A term that will be used frequently in the discussion on reconstruction is \textbf{metric.} The description \textbf{metric structure} implies that the structure is defined up to a similarity.
+        \item \textbf{Affine transformations}: An affine transformation (or more simply an affinity) is a non-singular linear transformation followed by a translation. It has the matrix representation
+            \begin{align*}
+                \begin{pmatrix} x^{\prime} \\ y^{\prime} \\ 1 \end{pmatrix} = \begin{pmatrix} a_{11} & a_{12} & t_{x} \\ a_{21} & a_{22} & t_{y} \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}
+            \end{align*}
+            or in block form
+            \begin{align*}
+                x^{\prime} = H_{A}x = \begin{pmatrix} A & t \\ 0^{T} & 1 \end{pmatrix}x
+            \end{align*}
+            with $A$ a $2\times 2$ non-singular matrix. A planar affine transformation has six degrees of freedom corresponding to the six matrix elements. The transformation can be computed from three point correspondences.
 
 
 
@@ -1678,6 +1698,25 @@
             \begin{align*}
                 \det\left(\begin{pmatrix} \epsilon a & b \\ \epsilon c & d  \end{pmatrix}\right) = \epsilon ad - \epsilon bc = \epsilon (ad - bc)
             .\end{align*}
+        \item \textbf{Similarity transformations}: A similarity transformation (or more simply a similarity) is an isometry composed with an isotropic scaling. In the case of a Euclidean transformation composed with a scaling (i.e. no reflection) the similarity has matrix representation
+            \begin{align*}
+                \begin{pmatrix}x^{\prime}\\y^{\prime}\\1\end{pmatrix}=\begin{bmatrix}s\cos \theta &-s\sin \theta &t_{x}\\s\sin \theta &s\cos \theta &t_{y}\\0&0&1\end{bmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}
+            .\end{align*}
+            This can be written more concisely in block form as
+            \begin{align*}
+                \mathbf{x}^{\prime}=\mathtt{H}_{\mathrm{S}}\mathbf{x}=\begin{pmatrix} sR & t \\ 0^{T} & 1 \end{pmatrix}\mathbf{x}
+            .\end{align*}
+            where the scalar $s$ represents the isotropic scaling. A similarity transformation is also known as an equi-form transformation, because it preserves “shape” (form). A planar similarity transformation has four degrees of freedom, the scaling accounting for one more degree of freedom than a Euclidean transformation. A similarity can be computed from two point correspondences.
+        \item \textbf{Metric structure}: A term that will be used frequently in the discussion on reconstruction is \textbf{metric.} The description \textbf{metric structure} implies that the structure is defined up to a similarity.
+        \item \textbf{Affine transformations}: An affine transformation (or more simply an affinity) is a non-singular linear transformation followed by a translation. It has the matrix representation
+            \begin{align*}
+                \begin{pmatrix} x^{\prime} \\ y^{\prime} \\ 1 \end{pmatrix} = \begin{pmatrix} a_{11} & a_{12} & t_{x} \\ a_{21} & a_{22} & t_{y} \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}
+            \end{align*}
+            or in block form
+            \begin{align*}
+                x^{\prime} = H_{A}x = \begin{pmatrix} A & t \\ 0^{T} & 1 \end{pmatrix}x
+            \end{align*}
+            with $A$ a $2\times 2$ non-singular matrix. A planar affine transformation has six degrees of freedom corresponding to the six matrix elements. The transformation can be computed from three point correspondences.
 
 
 
