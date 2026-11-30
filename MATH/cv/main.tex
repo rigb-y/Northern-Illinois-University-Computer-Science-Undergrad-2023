@@ -158,7 +158,7 @@
             \]
             More generally, a projective transformation of the plane can be written as a matrix multiplication:
             \[
-                \begin{bmatrix}X'\\Y'\\W'\end{bmatrix}
+                \begin{bmatrix}X^{\prime}\\Y^{\prime}\\W^{\prime}\end{bmatrix}
                 =
                 \begin{bmatrix}
                     a&b&c\\
@@ -169,7 +169,7 @@
             \]
             Converting the result back gives
             \[
-                x'=\frac{ax+by+c}{gx+hy+i}, \qquad y'=\frac{dx+ey+f}{gx+hy+i}.
+                x^{\prime}=\frac{ax+by+c}{gx+hy+i}, \qquad y^{\prime}=\frac{dx+ey+f}{gx+hy+i}.
             \]
             The matrix calculation is linear in homogeneous coordinates; the division appears when we return to ordinary coordinates. Adding the extra coordinate gives us a convenient way to carry that denominator through the calculation.
             \bigbreak \noindent 
@@ -434,7 +434,7 @@
             \begin{align*}
                 (X - x_{0}T)^{2} + (Y - y_{0}T)^{2} + (Z - z_{0}T)^{2} = r^{2}T^{2}
             .\end{align*}
-            Let's now look at the points at infinity, so $T=0$.
+            Lets now look at the points at infinity, so $T=0$.
             \begin{align*}
                 (X - 0)^{2} + (Y-0)^{2} +(Z-0)^{2} = r^{2}(0)^{2}
             .\end{align*}
@@ -617,7 +617,7 @@
             \begin{enumerate}[label=(\alph*)]
                 \item Image formation: the image points $\mathbf{x}_{i}$ are the intersection of a plane with rays from the space points $\mathbf{X}_{i}$ through the camera centre $\mathbf{C}$. 
                 \item If the space points are coplanar then there is a projective transformation between the world and image planes, $\mathbf{x}_{i}=\mathtt{H}_{3\times 3}$X${}_{i}$. 
-                \item All images with the same camera centre are related by a projective transformation, $\mathbf{x}_{i}'=\mathtt{H}_{3\times 3}'\mathbf{x}_{i}$. Compare (b) and (c) – in both cases planes are mapped to one another by rays through a centre. In (b) the mapping is between a scene and image plane, in (c) between two image planes. 
+                \item All images with the same camera centre are related by a projective transformation, $\mathbf{x}_{i}^{\prime}=\mathtt{H}_{3\times 3}^{\prime}\mathbf{x}_{i}$. Compare (b) and (c) – in both cases planes are mapped to one another by rays through a centre. In (b) the mapping is between a scene and image plane, in (c) between two image planes. 
                 \item If the camera centre moves, then the images are in general not related by a projective transformation, unless 
                 \item all the space points are coplanar.
             \end{enumerate}
@@ -662,15 +662,15 @@
                 \tilde{P}=PH^{-1},\qquad \tilde{X}=HX
             .\end{align*}
             Because \(H H^{-1} = I_4\), the projected 2D pixel location \(x\) does not change. Given only the 2D image points \(x\) across views, both \((P, X)\) and \((\tilde{P}, \tilde{X})\) are valid explanations of the observed images
-        \item \textbf{Fundemental matrix}: The basic tool in the reconstruction of point sets from two views is the fundamental matrix, which represents the constraint obeyed by image points $\mathbf{x}$ and $\mathbf{x}'$ if they are to be images of the same 3D point
+        \item \textbf{Fundemental matrix}: The basic tool in the reconstruction of point sets from two views is the fundamental matrix, which represents the constraint obeyed by image points $\mathbf{x}$ and $\mathbf{x}^{\prime}$ if they are to be images of the same 3D point
             \bigbreak \noindent 
-            This constraint arises from the coplanarity of the camera centres of the two views, the images points and the space point. Given the fundamental matrix F, a pair of matching points $\mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}'$ must satisfy
+            This constraint arises from the coplanarity of the camera centres of the two views, the images points and the space point. Given the fundamental matrix F, a pair of matching points $\mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}^{\prime}$ must satisfy
             \begin{align*}
                 \mathbf{x}^{\prime T}_{i}F\mathbf{x}_{i} = 0
             .\end{align*}
             where $F$ is a $3\times 3$ matrix of rank 2. These equations are linear in the entries of the matrix F, which means that if F is unknown, then it can be computed from a set of point correspondences.
             \bigbreak \noindent 
-            Let a point in the first image be \(\mathbf{x}_i = \begin{bmatrix} u_i & v_i & 1 \end{bmatrix}^\top\) and its match in the second image be \(\mathbf{x}'_i = \begin{bmatrix} u'_i & v'_i & 1 \end{bmatrix}^\top\) in homogeneous coordinates.
+            Let a point in the first image be \(\mathbf{x}_i = \begin{bmatrix} u_i & v_i & 1 \end{bmatrix}^\top\) and its match in the second image be \(\mathbf{x}^{\prime}_i = \begin{bmatrix} u^{\prime}_i & v^{\prime}_i & 1 \end{bmatrix}^\top\) in homogeneous coordinates.
             \bigbreak \noindent 
             Write the \(3 \times 3\) fundamental matrix \(\mathbf{F}\) with unknown entries \(f_{jk}\):
             \begin{align*}
@@ -698,14 +698,14 @@
             \begin{align*}
                 \mathbf{Af}=\mathbf{0},\quad \text{where\ }\mathbf{A}\in \mathbb{R}^{n\times 9}
             .\end{align*}
-            A pair of camera matrices P and $\mathtt{P}'$ uniquely determine a fundamental matrix F, and conversely, the fundamental matrix determines the pair of camera matrices, up to a 3D projective ambiguity. Thus, the fundamental matrix encapsulates the complete projective geometry of the pair of cameras, and is unchanged by projective transformation of 3D.
+            A pair of camera matrices P and $\mathtt{P}^{\prime}$ uniquely determine a fundamental matrix F, and conversely, the fundamental matrix determines the pair of camera matrices, up to a 3D projective ambiguity. Thus, the fundamental matrix encapsulates the complete projective geometry of the pair of cameras, and is unchanged by projective transformation of 3D.
             \bigbreak \noindent 
             The fundamental-matrix method for reconstructing the scene is very simple, consisting of the following steps
             \begin{enumerate}[label=(\roman*)]
-                \item Given several point correspondences $\mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}'$ across two views, form linear equations in the entries of F based on the coplanarity equations $\mathbf{x}_{i}'^{\mathsf{T}}\mathtt{F}\mathbf{x}_{i}=0$. 
-               \item Find $F$ as the solution to a set of linear equations. 
-               \item Compute a pair of camera matrices from $F$ 
-               \item Given the two cameras $(\mathtt{P}, \mathtt{P}')$ and the corresponding image point pairs $\mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}'$, find the 3D point X${}_{i}$ that projects to the given image points. Solving for X in this way is known as triangulation 
+                \item Given several point correspondences $\mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}^{\prime}$ across two views, form linear equations in the entries of F based on the coplanarity equations $\mathbf{x}_{i}^{\prime\, T}\mathtt{F}\mathbf{x}_{i}=0$. 
+                \item Find $F$ as the solution to a set of linear equations. 
+                \item Compute a pair of camera matrices from $F$ 
+                \item Given the two cameras $(\mathtt{P}, \mathtt{P}^{\prime})$ and the corresponding image point pairs $\mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}^{\prime}$, find the 3D point X${}_{i}$ that projects to the given image points. Solving for X in this way is known as triangulation 
             \end{enumerate}
         \item \textbf{Tensors}: A tensor is a mathematical object whose components depend on the coordinate system, while the object itself stays the same. Scalars and vectors are the simplest examples.
             \bigbreak \noindent 
@@ -744,7 +744,7 @@
             \]
             This also explains why doubling the first basis vector made \(g_{11}\) four times as large. The index \(1\) appears in both slots, so the factor of \(2\) enters twice:
             \[
-                g'_{11}=g(2\mathbf e_1,2\mathbf e_1)=4g_{11}.
+                g^{\prime}_{11}=g(2\mathbf e_1,2\mathbf e_1)=4g_{11}.
             \]
             The order counts the slots, and the dimension tells you how many choices each slot has. So an order-2 tensor has \(2^2=4\) entries in 2D and \(3^2=9\) entries in 3D.
         \item \textbf{Dual space}: The dual space (\(V^{*}\)) of a vector space \(V\) over a field \(F\) is the vector space of all linear maps (called linear functionals or covectors) from \(V\) to \(F\)
@@ -966,17 +966,17 @@
             \bigbreak \noindent 
             It is customary to write some of the indices of a tensor as lower and some as upper indices. These are referred to as the covariant and contravariant indices. The trifocal tensor is of the form $\mathcal{T}_{i}^{jk}$ , having two upper and one lower index.
             \bigbreak \noindent 
-            The most basic relationship between image entities in three views concerns a correspondence between two lines and a point. We consider a correspondence $\mathbf{x}\leftrightarrow \mathbf{\ell}'\leftrightarrow \ell''$ between a point $\mathbf{x}$ in one image and two lines $\ell'$ and $\ell''$ in the other two images. This relationship means that there is a point X in space that maps to $\mathbf{x}$ in the first image, and to points $\mathbf{x}'$ and $\mathbf{x}''$ lying on the lines $\ell'$ and $\ell''$ in the other two images. The coordinates of these three images are then related via the trifocal tensor relationship:
+            The most basic relationship between image entities in three views concerns a correspondence between two lines and a point. We consider a correspondence $\mathbf{x}\leftrightarrow \mathbf{\ell}^{\prime}\leftrightarrow \ell^{\prime\prime}$ between a point $\mathbf{x}$ in one image and two lines $\ell^{\prime}$ and $\ell^{\prime\prime}$ in the other two images. This relationship means that there is a point X in space that maps to $\mathbf{x}$ in the first image, and to points $\mathbf{x}^{\prime}$ and $\mathbf{x}^{\prime\prime}$ lying on the lines $\ell^{\prime}$ and $\ell^{\prime\prime}$ in the other two images. The coordinates of these three images are then related via the trifocal tensor relationship:
             \begin{align*}
                 \sum_{ijk} x^{i}\mathbf{\ell}_{j}^{\prime}\ell_{k}^{\prime\prime}\mathcal{T}_{i}^{jk} = 0
             .\end{align*}
             This relationship gives a single linear relationship between the elements of the tensor. With sufficiently many such correspondences, it is possible to solve linearly for the elements of the tensor.
             \bigbreak \noindent 
-            Fortunately, one can obtain more equations from a point correspondence x $\leftrightarrow \mathbf{x}'\leftrightarrow \mathbf{x}''$. In fact, in this situation, one can choose any lines $\mathbf{\ell}'$ and $\ell''$ passing through the points $\mathbf{x}'$ and $\mathbf{x}''$ and generate a relation of the sort
+            Fortunately, one can obtain more equations from a point correspondence x $\leftrightarrow \mathbf{x}^{\prime}\leftrightarrow \mathbf{x}^{\prime\prime}$. In fact, in this situation, one can choose any lines $\mathbf{\ell}^{\prime}$ and $\ell^{\prime\prime}$ passing through the points $\mathbf{x}^{\prime}$ and $\mathbf{x}^{\prime\prime}$ and generate a relation of the sort
             \begin{align*}
                 \sum_{ijk} x^{i}\mathbf{\ell}_{j}^{\prime}\ell_{k}^{\prime\prime}\mathcal{T}_{i}^{jk} = 0
             .\end{align*}
-            Since it is possible to choose two independent lines passing through $\mathbf{x}'$, and two others passing through $\mathbf{x}''$, one can obtain four independent equations in this way. A total of seven point correspondences are sufficient to compute the trifocal tensor linearly in this way. It can be computed from a minimum of six point correspondences using a non-linear method
+            Since it is possible to choose two independent lines passing through $\mathbf{x}^{\prime}$, and two others passing through $\mathbf{x}^{\prime\prime}$, one can obtain four independent equations in this way. A total of seven point correspondences are sufficient to compute the trifocal tensor linearly in this way. It can be computed from a minimum of six point correspondences using a non-linear method
             \bigbreak \noindent 
             The 27 elements of the tensor are not independent, however, but are related by a set of so called internal constraints. These constraints are quite complicated, but tensors satisfying the constraints can be computed in various ways, for instance by using the 6 point non-linear method. The fundamental matrix (which is a 2-view tensor) also satisfies an internal constraint but a relatively simple one: the elements obey $\det(F) = 0$.
             \bigbreak \noindent 
@@ -1000,14 +1000,14 @@
             The dominant methodology for the general reconstruction problem is bundle adjustment. This is an iterative method, in which one attempts to fit a non-linear model to the measured data (the point correspondences). The advantage of bundle-adjustment is that it is a very general method that may be applied to a wide range of reconstruction and optimization problems. It may be implemented in such a way that the discovered solution is the Maximum Likelihood solution to the problem, that is a solution that is in some sense optimal in terms of a model for the inaccuracies of image measurements.
             \bigbreak \noindent 
             Unfortunately, bundle adjustment is an iterative process, which can not be guaranteed to converge to the optimal solution from an arbitrary starting point. Much research in reconstruction methods seeks easily computable non-optimal solutions that can be used as a starting point for bundle adjustment. An initialization step followed by bundle adjustment is the generally preferred technique for reconstruction. A common impression is that bundle-adjustment is necessarily a slow technique. The truth is that it is quite efficient when implemented carefully. Using $n$-view reconstruction techniques, it is possible to carry out reconstructions automatically from quite long sequences of images.
-        \item \textbf{Transfer}: We have discussed 3D reconstruction from a set of images. Another useful application of projective geometry is that of transfer: given the position of a point in one (or more) image(s), determine where it will appear in all other images of the set. To do this, we must first establish the relationship between the cameras using (for instance) a set of auxiliary point correspondences. Conceptually transfer is straightforward given that a reconstruction is possible. For instance, suppose the point is identified in two views (at $\mathbf{x}$ and $\mathbf{x}'$) and we wish to know its position $\mathbf{x}''$ in a third, then this may be computed by the following steps:
+        \item \textbf{Transfer}: We have discussed 3D reconstruction from a set of images. Another useful application of projective geometry is that of transfer: given the position of a point in one (or more) image(s), determine where it will appear in all other images of the set. To do this, we must first establish the relationship between the cameras using (for instance) a set of auxiliary point correspondences. Conceptually transfer is straightforward given that a reconstruction is possible. For instance, suppose the point is identified in two views (at $\mathbf{x}$ and $\mathbf{x}^{\prime}$) and we wish to know its position $\mathbf{x}^{\prime\prime}$ in a third, then this may be computed by the following steps:
             \begin{enumerate}
-                \item Compute the camera matrices of the three views $\mathtt{P}, \mathtt{P}', \mathtt{P}''$ from other point correspondences
+                \item Compute the camera matrices of the three views $\mathtt{P}, \mathtt{P}^{\prime}, \mathtt{P}^{\prime\prime}$ from other point correspondences
                 \begin{align*}
-                    \mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}'\leftrightarrow \mathbf{x}_{i}''
+                    \mathbf{x}_{i}\leftrightarrow \mathbf{x}_{i}^{\prime}\leftrightarrow \mathbf{x}_{i}^{\prime\prime}
                 .\end{align*}
-                \item Triangulate the 3D point X from $\mathbf{x}$ and $\mathbf{x}'$ using P and $\mathtt{P}'$. 
-                \item Project the 3D point into the third view as $\mathbf{x}''=\mathtt{P}''X$
+                \item Triangulate the 3D point X from $\mathbf{x}$ and $\mathbf{x}^{\prime}$ using P and $\mathtt{P}^{\prime}$. 
+                \item Project the 3D point into the third view as $\mathbf{x}^{\prime\prime}=\mathtt{P}^{\prime\prime}X$
             \end{enumerate}
             This procedure only requires projective information. An alternative procedure is to use the multi-view tensors (the fundamental matrix and trifocal tensor) to transfer the point directly without an explicit 3D reconstruction. Both methods have their advantages.
             \bigbreak \noindent 
@@ -1148,22 +1148,22 @@
             \begin{align*}
                 [a,b,c] = \det \begin{pmatrix} a^{T} \\ b^{T} \\ c^{T} \end{pmatrix} = \det \begin{pmatrix} a_{1} & a_{2} & a_{3} \\ b_{1} & b_{2} & b_{3} \\ c_{1} & c_{2} & c_{3} \end{pmatrix}
             .\end{align*}
-        \item \textbf{Intersection of lines}: Given two lines $\mathbf{\ell}=(a, b, c)^{\mathsf{T}}$ and $\ell'=(a', b', c')^{\mathsf{T}}$, we wish to find their intersection. Define the vector $\mathbf{x}=\ell\times \ell'$, where $\times $ represents the vector or cross product. From the triple scalar product identity $\ell.(\ell\times \ell')=\ell'.(\ell\times \ell')=0$, we see that $\ell^{\mathsf{T}}\mathbf{x}=\ell'^{\mathsf{T}}\mathbf{x}=0$. Thus, if x is thought of as representing a point, then x lies on both lines $\ell$ and $\ell'$, and hence is the intersection of the two lines. This shows
-        \item \textbf{Result 2.2}: The intersection of two lines $\mathbf{\ell}$ and $\ell'$ is the point $\mathbf{x}=\ell\times \ell'$
+        \item \textbf{Intersection of lines}: Given two lines $\mathbf{\ell}=(a, b, c)^{\mathsf{T}}$ and $\ell^{\prime}=(a^{\prime}, b^{\prime}, c^{\prime})^{\mathsf{T}}$, we wish to find their intersection. Define the vector $\mathbf{x}=\ell\times \ell^{\prime}$, where $\times $ represents the vector or cross product. From the triple scalar product identity $\ell.(\ell\times \ell^{\prime})=\ell^{\prime}.(\ell\times \ell^{\prime})=0$, we see that $\ell^{\mathsf{T}}\mathbf{x}=\ell^{\prime\, T}\mathbf{x}=0$. Thus, if x is thought of as representing a point, then x lies on both lines $\ell$ and $\ell^{\prime}$, and hence is the intersection of the two lines. This shows
+        \item \textbf{Result 2.2}: The intersection of two lines $\mathbf{\ell}$ and $\ell^{\prime}$ is the point $\mathbf{x}=\ell\times \ell^{\prime}$
             \bigbreak \noindent 
             Note that the simplicity of this expression for the intersection of the two lines is a direct consequence of the use of homogeneous vector representations of lines and points.
-        \item \textbf{Example}: Consider the simple problem of determining the intersection of the lines $x=1$ and $y=1$. The line $x=1$ is equivalent to $-1x+1=0$, and thus has homogeneous representation $\mathbf{\ell}=(-1, 0, 1)^{\mathsf{T}}$. The line $y=1$ is equivalent to $-1y+1=$ 0, and thus has homogeneous representation $\ell'=(0, -1, 1)^{\mathsf{T}}$. From result 2.2 the intersection point is
+        \item \textbf{Example}: Consider the simple problem of determining the intersection of the lines $x=1$ and $y=1$. The line $x=1$ is equivalent to $-1x+1=0$, and thus has homogeneous representation $\mathbf{\ell}=(-1, 0, 1)^{\mathsf{T}}$. The line $y=1$ is equivalent to $-1y+1=$ 0, and thus has homogeneous representation $\ell^{\prime}=(0, -1, 1)^{\mathsf{T}}$. From result 2.2 the intersection point is
             \begin{align*}
                 x = \mathbf{\ell} \times \ell^{\prime} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}
             .\end{align*}
             which is the inhomogeneous point $(1, 1)^{\mathsf{T}}$ as required
-        \item \textbf{Line joining points}:  An expression for the line passing through two points x and $\mathbf{x}'$ may be derived by an entirely analogous argument. Defining a line $\ell$ by $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}'$, it may be verified that both points $\mathbf{x}$ and $\mathbf{x}'$ lie on $\ell$. Thus
-        \item \textbf{Result 2.4}: The line through two points x and $\mathbf{x}'$ is $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}'$
-        \item \textbf{Intersection of parallel lines}: Consider two lines $ax+by+c=0$ and $ax+by+c'=0$. These are represented by vectors $\mathbf{\ell}=(a, b, c)^{\mathsf{T}}$ and $\ell'=(a, b, c')^{\mathsf{T}}$ for which the first two coordinates are the same. Computing the intersection of these lines gives no difficulty, using result 2.2. The intersection is $\ell\times \ell'=(c'-c)(b, -a, 0)^{\mathsf{T}}$, and ignoring the scale factor $(c'-c)$, this is the point $(b, -a, 0)^{\mathsf{T}}$
+        \item \textbf{Line joining points}:  An expression for the line passing through two points x and $\mathbf{x}^{\prime}$ may be derived by an entirely analogous argument. Defining a line $\ell$ by $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}^{\prime}$, it may be verified that both points $\mathbf{x}$ and $\mathbf{x}^{\prime}$ lie on $\ell$. Thus
+        \item \textbf{Result 2.4}: The line through two points x and $\mathbf{x}^{\prime}$ is $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}^{\prime}$
+        \item \textbf{Intersection of parallel lines}: Consider two lines $ax+by+c=0$ and $ax+by+c^{\prime}=0$. These are represented by vectors $\mathbf{\ell}=(a, b, c)^{\mathsf{T}}$ and $\ell^{\prime}=(a, b, c^{\prime})^{\mathsf{T}}$ for which the first two coordinates are the same. Computing the intersection of these lines gives no difficulty, using result 2.2. The intersection is $\ell\times \ell^{\prime}=(c^{\prime}-c)(b, -a, 0)^{\mathsf{T}}$, and ignoring the scale factor $(c^{\prime}-c)$, this is the point $(b, -a, 0)^{\mathsf{T}}$
             \bigbreak \noindent 
             Now if we attempt to find the inhomogeneous representation of this point, we obtain $(b/0, -a/0)^{\mathsf{T}}$, which makes no sense, except to suggest that the point of intersection has infinitely large coordinates. In general, points with homogeneous coordinates $(x, y, 0)^{\mathsf{T}}$ do not correspond to any finite point in $\mathbb{R}^{2}$. This observation agrees with the usual idea that parallel lines meet at infinity.
             \bigbreak \noindent 
-            Consider the two lines $x=1$ and $x=2$. Here the two lines are parallel, and consequently intersect "at infinity". In homogeneous notation the lines are $\mathbf{\ell}=(-1, 0, 1)^{\mathsf{T}}$, $\ell'=(-1, 0, 2)^{\mathsf{T}}$, and from result 2.2 their intersection point is
+            Consider the two lines $x=1$ and $x=2$. Here the two lines are parallel, and consequently intersect "at infinity". In homogeneous notation the lines are $\mathbf{\ell}=(-1, 0, 1)^{\mathsf{T}}$, $\ell^{\prime}=(-1, 0, 2)^{\mathsf{T}}$, and from result 2.2 their intersection point is
             \begin{align*}
                 \mathbf{x} = \mathbf{\mathbf{\ell}} \times \mathbf{\ell}^{\prime} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ -1 & 0 & 1 \\ -1 & 0 & 2\end{vmatrix} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
             \end{align*}
@@ -1175,7 +1175,7 @@
                0x + 0y + z = z = 0 
             \end{align*}
             as expected.
-        \item \textbf{Direction of a line}: Using result 2.2 one finds that a line $\mathbf{\mathbf{\ell}}=(a, b, c)^{\mathsf{T}}$ intersects $\mathbf{\ell}_{\infty }$ in the ideal point $(b, -a, 0)^{\mathsf{T}}$ (since $(b, -a, 0)\mathbf{\ell}=0$). A line $\mathbf{\ell}'=(a, b, c')^{\mathsf{T}}$ parallel to $\ell$ intersects $\mathbf{\ell}_{\infty }$ in the same ideal point $(b, -a, 0)^{\mathsf{T}}$ irrespective of the value of $c'$. In inhomogeneous notation $(b, -a)^{\mathsf{T}}$ is a vector tangent to the line, and orthogonal to the line normal $(a, b)$, and so represents the line’s direction.
+        \item \textbf{Direction of a line}: Using result 2.2 one finds that a line $\mathbf{\mathbf{\ell}}=(a, b, c)^{\mathsf{T}}$ intersects $\mathbf{\ell}_{\infty }$ in the ideal point $(b, -a, 0)^{\mathsf{T}}$ (since $(b, -a, 0)\mathbf{\ell}=0$). A line $\mathbf{\ell}^{\prime}=(a, b, c^{\prime})^{\mathsf{T}}$ parallel to $\ell$ intersects $\mathbf{\ell}_{\infty }$ in the same ideal point $(b, -a, 0)^{\mathsf{T}}$ irrespective of the value of $c^{\prime}$. In inhomogeneous notation $(b, -a)^{\mathsf{T}}$ is a vector tangent to the line, and orthogonal to the line normal $(a, b)$, and so represents the line’s direction.
             \bigbreak \noindent 
             In geometry, saying a vector is \textbf{tangent} to a straight line means it points along the line itself (parallel to the line's path), rather than sticking out across it.
             \bigbreak \noindent 
@@ -1273,7 +1273,7 @@
                 \mathsf{C} = \begin{pmatrix} a & \frac{b}{2} & \frac{d}{2} \\ \frac{b}{2} & c & \frac{e}{2} \\ \frac{d}{2} & \frac{e}{2} & f \end{pmatrix}
             .\end{align*}
             Note that the conic coefficient matrix is symmetric. As in the case of the homogeneous representation of points and lines, only the ratios of the matrix elements are important, since multiplying $\mathsf{C}$ by a non-zero scalar does not affect the above equations. Thus $\mathsf{C}$ is a homogeneous representation of a conic. The conic has five degrees of freedom which can be thought of as the ratios $\{a:b:c:d:e:f\}$ or equivalently the six elements of a symmetric matrix less one for scale.
-        \item \textbf{Five points define a conic}: Suppose we wish to compute the conic which passes through a set of points, $\mathbf{x}_{i}$ How many points are we free to specify before the conic is determined uniquely? The question can be answered constructively by providing an algorithm to determine the conic. Each point $\mathbf{x}_{i}$ places one constraint on the conic coefficients, since if the conic passes through $(x_{i}\hookrightarrow y_{i})$ then
+        \item \textbf{Five points define a conic}: Suppose we wish to compute the conic which passes through a set of points, $\mathbf{x}_{i}$ How many points are we free to specify before the conic is determined uniquely? The question can be answered constructively by providing an algorithm to determine the conic. Each point $\mathbf{x}_{i}$ places one constraint on the conic coefficients, since if the conic passes through $(x_{i}, y_{i})$ then
             \begin{align*}
                 ax_{i}^{2} + bx_{i}y_{i} + cy_{i}^{2} + dx_{i} + ey_{i} + f =0
             .\end{align*}
@@ -1378,6 +1378,252 @@
                 x\cdot(A^*e_1)=x_1+2x_2.
             \]
             So \(A^*e_1\) tells you how each input coordinate contributes to the first output coordinate. \(A\) is a horizontal shear because it slides each horizontal row sideways by an amount proportional to its height.
+        \item \textbf{Example}: The conic
+            \begin{align*}
+                C = \ell m^{T} + m\ell^{T}
+            .\end{align*}
+            is composed of two lines $\ell$ and $m$. Points on l satisfy lTx = 0, and are on the conic since 
+            \begin{align*}
+                x^{T}Cx = (x^{T}\ell)(m^{T}x) + (x^{T}m)(\ell^{T}x) = 0
+            .\end{align*}
+            Similarly, points satisfying $m^{T}x = 0$ also satisfy $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x}=0$. The matrix C is symmetric and has rank 2. The null vector is $\mathbf{x}=\mathbf{\ell}\times \mathbf{m}$ which is the intersection point of $\ell$ and $m$.
+            \bigbreak \noindent 
+            Degenerate line conics include two points (rank 2), and a repeated point (rank 1). For example, the line conic $\mathtt{C}^{*}= xy^{T} + yx^{T}$ has rank 2 and consists of lines passing through either of the two points $\mathbf{x}$ and $\mathbf{y}$. Note that for matrices that are not invertible $(\mathtt{C}^{*})^{*}\ne \mathtt{C}$
+            \bigbreak \noindent 
+            In 2D projective geometry (\(\mathbb{P}^{2}\)), a point \(\mathbf{x} = (x_1, x_2, x_3)^T\) lies on a line \(\boldsymbol{\ell} = (a, b, c)^T\) if
+            \begin{align*}
+                \ell^{T}x = 0
+            .\end{align*}
+            If a curve consists of two lines, \(\ell\) and \(\mathbf{m}\), a point \(\mathbf{x}\) is on this combined shape if it lies on \(\ell\) OR on \(\mathbf{m}\). Algebraically, you express an "OR" condition for zero-equations by multiplying them together:
+            \begin{align*}
+                (\ell^{T}\mathbf{x})(\mathbf{m}^{T}\mathbf{x})=0
+            .\end{align*}
+            Here, \(\boldsymbol{\ell} \mathbf{m}^T\) is an outer product (a \(3 \times 1\) column vector times a \(1 \times 3\) row vector), which produces a \(3 \times 3\) matrix.
+            \bigbreak \noindent 
+            By convention, a conic matrix \(\mathsf{C}\) in \(\mathbf{x}^T \mathsf{C} \mathbf{x} = 0\) is always written as a symmetric matrix (\(\mathsf{C} = \mathsf{C}^T\)). However, the outer product \(\boldsymbol{\ell} \mathbf{m}^T\) is not symmetric on its own.
+            \bigbreak \noindent 
+            To make any square matrix \(\mathbf{A}\) symmetric without changing the quadratic equation \(\mathbf{x}^T \mathbf{A} \mathbf{x} = 0\), you add it to its transpose (\(\mathbf{A} + \mathbf{A}^T\)):
+            \begin{align*}
+                \mathsf{C} = \ell m^{T}  + m\ell^{T}
+            .\end{align*}
+            When you plug this symmetric \(\mathsf{C}\) back into the conic equation, both halves evaluate to the exact same product, simply scaling the equation by \(2\):
+            \begin{align*}
+                \mathbf{x}^{T}\mathsf{C}\mathbf{x}=\mathbf{x}^{T}(\ell\mathbf{m}^{T}+\mathbf{m}\ell^{T})\mathbf{x}=(\mathbf{x}^{T}\ell)(\mathbf{m}^{T}\mathbf{x})+(\mathbf{x}^{T}\mathbf{m})(\ell^{T}\mathbf{x})=2(\ell^{T}\mathbf{x})(\mathbf{m}^{T}\mathbf{x})=0
+            .\end{align*}
+            Each outer product (\(\boldsymbol{\ell}\mathbf{m}^T\) and \(\mathbf{m}\boldsymbol{\ell}^T\)) has rank 1 because every column is just a multiple of a single vector. Adding two independent rank-1 matrices gives a rank-2 matrix. If the two lines are identical (\(\boldsymbol{\ell} = \mathbf{m}\)), the formula collapses to \(\mathsf{C} = 2\boldsymbol{\ell}\boldsymbol{\ell}^T\), which has rank 1 (a repeated line).
+            \bigbreak \noindent 
+            The null space of \(\mathsf{C}\) consists of vectors where \(\mathsf{C}\mathbf{x} = \mathbf{0}\). The intersection point of lines \(\ell\) and \(\mathbf{m}\) is given by their cross product \(\mathbf{x} = \boldsymbol{\ell} \times \mathbf{m}\), which is perpendicular to both (\(\boldsymbol{\ell}^T \mathbf{x} = 0\) and \(\mathbf{m}^T \mathbf{x} = 0\)). Multiplying \(\mathsf{C}\) by this intersection point zeroes out both terms:
+            \begin{align*}
+                \mathsf{C}\mathbf{x}=\ell(\mathbf{m}^{T}\mathbf{x})+\mathbf{m}(\ell^{T}\mathbf{x})=\ell(0)+\mathbf{m}(0)=\mathbf{0}
+            .\end{align*}
+            Recall the rank of a matrix tells you the maximum number of linearly independent rows or columns it contains, measuring how much non-redundant information or dimensionality the matrix holds. Row rank and column rank are always equal.
+            \bigbreak \noindent 
+            It equals the dimension of the column space (range/image) and row space. Rows or columns that are combinations of others add no new independent direction. 
+            \bigbreak \noindent 
+            It shows how many dimensions are preserved when the matrix transforms space. For example, a rank of 2 maps vectors into a 2D plane (or line if rank is 1, or origin if rank is 0).
+            \bigbreak \noindent 
+            Adding two rank-1 matrices usually gives a rank-2 matrix—or at most rank 2—because each rank-1 piece contributes at most one independent direction to the output
+            \bigbreak \noindent 
+            More accurately, the rank of a sum obeys the upper bound:
+            \begin{align*}
+                \text{rank}(A+B)\le \text{rank}(A)+\text{rank}(B)
+            .\end{align*}
+            For two rank-1 matrices, that means the sum has rank at most \(1 + 1 = 2\). It lands at rank 2 when the two matrices add two linearly independent directions (and don't cancel out or collapse onto the same line).
+            \bigbreak \noindent 
+            Any rank-1 matrix can be written as an outer product of two nonzero vectors, such as \(uv^{T}\)
+            \begin{itemize}
+                \item \textbf{Column space (1D):} Every column of \(uv^{T}\) is a scalar multiple of \(u\). All outputs point along that single line spanned by \(u\).
+                \item \textbf{Row space (1D):} Every row is a scalar multiple of \(v^{T}\). The matrix only reacts to the component of an input along \(v\).
+            \end{itemize}
+            Let
+            \begin{align*}
+                u = \begin{pmatrix} x \\ y \\z \end{pmatrix}  , \quad v = \begin{pmatrix} \alpha \\ \beta & \gamma \end{pmatrix}
+            .\end{align*}
+            Then,
+            \begin{align*}
+                uv^{T} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}\begin{pmatrix} \alpha & \beta & \gamma \end{pmatrix} = \begin{pmatrix} x\alpha & x \beta & x\gamma \\ y\alpha & y\beta & y\gamma \\ z\alpha & z\beta & z\gamma \end{pmatrix} = M
+            .\end{align*}
+            Notice, 
+            \begin{align*}
+                M_{1} &= \alpha \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \alpha u \\
+                M_{2} &= \beta \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \beta u \\
+                M_{3} &= \gamma \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \gamma u 
+            ,\end{align*}
+            and
+            \begin{align*}
+                M^{1} &= xv^{T},\; M^{2} = yv^{T}, \; M^{3} = zv^{T}
+            .\end{align*}
+            Further notice that  for any $x$,
+            \begin{align*}
+                Mx = (uv^{T})x = u(v^{T}x) = uc = cu
+            \end{align*}
+            for some scalar $c$. No matter what input vector \(x\) you plug in, the output is always \(u\) scaled by \(c\). Every output lies on the line spanned by \(u\).
+        \item \textbf{Projective transformations}: Geometry is the study of properties invariant under groups of transformations. From this point of view, 2D projective geometry is the study of properties of the projective plane $\mathbb{P}^{2}$ that are invariant under a group of transformations known as \textbf{projectivities.}
+            \bigbreak \noindent 
+            A \textbf{projectivity} is an invertible mapping from points in $\mathbb{P}^{2}$ (that is homogeneous 3- vectors) to points in $\mathbb{P}^{2}$ that maps lines to lines. More precisely,
+        \item \textbf{Definition 2.9}: A projectivity is an invertible mapping $h$ from $\mathbb{P}^{2}$ to itself such that three points $\mathbf{x}_{1}$, $\mathbf{x}_{2}$ and $\mathbf{x}_{3}$ lie on the same line if and only if $h(\mathbf{x}_{1})$, $h(\mathbf{x}_{2})$ and $h(\mathbf{x}_{3})$ do
+            \bigbreak \noindent 
+            Projectivities form a group since the inverse of a projectivity is also a projectivity, and so is the composition of two projectivities. A projectivity is also called a \textbf{collineation}, a \textbf{projective transformation} or a \textbf{homography}: the terms are synonymous.
+            \bigbreak \noindent 
+            An equivalent algebraic definition of a projectivity is possible, based on the following result
+        \item \textbf{Theorem 2.10}: A mapping $h$ : $\mathbb{P}^{2}$ $\rightarrow $ $\mathbb{P}^{2}$ is a projectivity if and only if there exists a non-singular $3\times 3$ matrix H such that for any point in $\mathbb{P}^{2}$ represented by a vector $\mathbf{x}$ it is true that $h(\mathbf{x})=\mathtt{H}\mathbf{x}$
+            \bigbreak \noindent 
+            That is, any linear transformation of homogeneous coordinates is a projectivity. It will only be shown than any invertible linear transformation of homogeneous coordinates is a projectivity.
+            \bigbreak \noindent 
+            \textbf{\textit{Proof}}. Let $\mathbf{x}_{1}$, $\mathbf{x}_{2}$ and $\mathbf{x}_{3}$ lie on a line l. Thus $\mathbf{\ell}^{\mathsf{T}}\mathbf{x}_{i}=0$ for $i=1, \ldots , 3$. Let H be a non-singular $3\times 3$ matrix. One verifies that $\mathbf{\ell}^{\mathsf{T}}\mathtt{H}^{-1}\mathtt{H}\mathbf{x}_{i}=0$. Thus, the points $\mathtt{H}\mathbf{x}_{i}$ all lie on the line $\mathtt{H}^{-\mathsf{T}}\mathbf{\ell}$, and collinearity is preserved by the transformation. 
+            \bigbreak \noindent 
+            The converse is considerably harder to prove, namely that each projectivity arises in this way.
+            \bigbreak \noindent 
+            As a result of this theorem, one may give an alternative definition of a projective transformation (or collineation) as follows
+        \item \textbf{Definition 2.11 (\textit{Projective transformation})}: A planar projective transformation is a linear transformation on homogeneous 3-vectors represented by a non-singular $3\times 3$ matrix:
+            \begin{align*}
+                \begin{pmatrix}x_{1}^{\prime}\\x_{2}^{\prime}\\x_{3}^{\prime}\end{pmatrix}=\begin{bmatrix}h_{11}&h_{12}&h_{13}\\h_{21}&h_{22}&h_{23}\\h_{31}&h_{32}&h_{33}\end{bmatrix}\begin{pmatrix}x_{1}\\x_{2}\\x_{3}\end{pmatrix}
+            ,\end{align*}
+            or more briefly, $\mathbf{x}^{\prime} = H\mathbf{x}$
+            \bigbreak \noindent 
+            Note that the matrix H occurring in this equation may be changed by multiplication by an arbitrary non-zero scale factor without altering the projective transformation. Consequently we say that H is a homogeneous matrix, since as in the homogeneous representation of a point, only the ratio of the matrix elements is significant. There are eight independent ratios amongst the nine elements of H, and it follows that a projective transformation has eight degrees of freedom.
+            \bigbreak \noindent 
+            A projective transformation projects every figure into a projectively equivalent figure, leaving all its projective properties invariant. In the ray model of figure 2.1 a projective transformation is simply a linear transformation of $\mathbb{R}^{3}$.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/8.png}
+        \item \textbf{Mappings between planes}: As an example of how theorem 2.10 may be applied, consider figure 2.3. Projection along rays through a common point (the centre of projection) defines a mapping from one plane to another. It is evident that this point-to-point mapping preserves lines in that a line in one plane is mapped to a line in the other. If a coordinate system is defined in each plane and points are represented in homogeneous coordinates, then the central projection mapping may be expressed by $\mathbf{x}^{\prime}=\mathtt{H}\mathbf{x}$ where $H$ is a non-singular $3\times 3$ matrix. Actually, if the two coordinate systems defined in the two planes are both Euclidean (rectilinear) coordinate systems then the mapping defined by central projection is more restricted than an arbitrary projective transformation. It is called a \textbf{perspectivity} rather than a full projectivity, and may be represented by a transformation with six degrees of freedom
+        \item \textbf{General position of a set of points}: General position for a set of points means the points are arranged without "special" or coincidental alignments—most commonly in a plane (\(\mathbb{R}^{2}\)), no three points lie on the same straight line (no three are collinear)
+            \bigbreak \noindent 
+            In \(d\)-dimensional Euclidean space (\(\mathbb{R}^{d}\)), general position (affine general position) means no \(d + 1\) points lie on a single \((d - 1)\)-dimensional hyperplane. In 3D (\(\mathbb{R}^{3}\)), for example, no four points lie on the same plane
+        \item \textbf{Removing the projective distortion from a perspective image of a plane}: Shape is distorted under perspective imaging. For instance, in figure 2.4a the windows are not rectangular in the image, although the originals are. In general parallel lines on a scene plane are not parallel in the image but instead converge to a finite point. We have seen that a central projection image of a plane (or section of a plane) is related to the original plane via a projective transformation, and so the image is a projective distortion of the original. It is possible to “undo” this projective transformation by computing the inverse transformation and applying it to the image. The result will be a new synthesized image in which the objects in the plane are shown with their correct geometric shape
+            \bigbreak \noindent 
+            Note that since the ground and the front are not in the same plane, the projective transformation that must be applied to rectify the front is not the same as the one used for the ground.
+            \bigbreak \noindent 
+            \fig{.6}{./figures/9.png}
+            \bigbreak \noindent 
+            For now, a method for computing the transformation is briefly indicated. One begins by selecting a section of the image corresponding to a planar section of the world.
+            \bigbreak \noindent 
+            Local 2D image and world coordinates are selected as shown in figure 2.3. Let the inhomogeneous coordinates of a pair of matching points $\mathbf{x}$ and $\mathbf{x}^{\prime}$ in the world and image plane be $(x, y)$ and $(x^{\prime}, y^{\prime})$ respectively.
+            \bigbreak \noindent 
+            We use inhomogeneous coordinates here instead of the homogeneous coordinates of the points, because it is these inhomogeneous coordinates that are measured directly from the image and from the world plane.
+            \bigbreak \noindent 
+            Let 
+            \begin{align*}
+                x &= \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x \\ y \\ 1 \end{pmatrix}, \quad x^{\prime}  = \begin{pmatrix} x^{\prime} \\ y^{\prime} \end{pmatrix}= \begin{pmatrix} x_{1}^{\prime} \\ x_{2}^{\prime}  \\ x_{3}^{\prime} \end{pmatrix}
+            ,\end{align*}
+            with
+            \begin{align*}
+                H = \begin{pmatrix} h_{11} & h_{12} & h_{13} \\ h_{21} & h_{22} & h_{23} \\ h_{31} & h_{32} & h_{33} \end{pmatrix}
+            .\end{align*}
+            \bigbreak \noindent 
+            The projective transformation of (2.5) can be written in inhomogeneous form as
+            \begin{align*}
+                x^{\prime} &= \begin{pmatrix} x_{1}^{\prime} \\ x_{2}^{\prime} \\ x_{3}^{\prime} \end{pmatrix} = Hx = H\begin{pmatrix} x \\y \\ 1 \end{pmatrix}
+            .\end{align*}
+            That is,
+            \begin{align*}
+                x^{\prime}=\frac{x_{1}^{\prime}}{x_{3}^{\prime}}=\frac{h_{11}x+h_{12}y+h_{13}}{h_{31}x+h_{32}y+h_{33}},\quad  y^{\prime}=\frac{x_{2}^{\prime}}{x_{3}^{\prime}}=\frac{h_{21}x+h_{22}y+h_{23}}{h_{31}x+h_{32}y+h_{33}}
+            .\end{align*}
+            Each point correspondence generates two equations for the elements of $H$, which after multiplying out are
+            \begin{align*}
+                x^{\prime}(h_{31}x+h_{32}y+h_{33})&=h_{11}x+h_{12}y+h_{13}\\
+                y^{\prime}(h_{31}x+h_{32}y+h_{33})&=h_{21}x+h_{22}y+h_{23}
+            .\end{align*}
+            These equations are linear in the elements of $H$. Four point correspondences lead to eight such linear equations in the entries of $H$, which are sufficient to solve for $H$ up to an insignificant multiplicative factor. The only restriction is that the four points must be in “general position”, which means that no three points are collinear. The inverse of the transformation $H$ computed in this way is then applied to the whole image to undo the effect of perspective distortion on the selected plane
+            \bigbreak \noindent 
+            Three remarks concerning this example are appropriate: first, the computation of the rectifying transformation $H$ in this way does not require knowledge of any of the camera’s parameters or the pose of the plane; second, it is not always necessary to know coordinates for four points in order to remove projective distortion: alternative approaches, which are described in section 2.7, require less, and different types of, information; third, superior (and preferred) methods for computing projective transformations are described later.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/10.png}
+        \item \textbf{Transformation of lines}: It was shown in the proof of theorem 2.10 that if points $\mathbf{x}_{i}$ lie on a line $\mathbf{\ell}$, then the transformed points $\mathbf{x}_{i}^{\prime}=\mathtt{H}\mathbf{x}_{i}$ under a projective transformation lie on the line $\mathbf{\ell}^{\prime}=\mathtt{H}^{-\mathsf{T}}\mathbf{\ell}$. In this way, incidence of points on lines is preserved, since $\mathbf{\ell}^{\prime\, T}\mathbf{x}_{i}^{\prime}=\mathbf{\ell}^{\mathsf{T}}\mathtt{H}^{-1}\mathtt{H}\mathbf{x}_{i}=0$. This gives the transformation rule for lines:
+            \bigbreak \noindent 
+            Under the point transformation $\mathbf{x}^{\prime}=\mathtt{H}\mathbf{x}$, a line transforms as
+            \begin{align*}
+                \ell^{\prime} = H^{-T}\ell        
+            .\end{align*}
+            Alternatively,
+            \begin{align*}
+                \ell^{\prime\, T} = \ell^{T}H^{-1}
+            .\end{align*}
+            Note the fundamentally different way in which lines and points transform. Points transform according to H, whereas lines (as rows) transform according to $\mathtt{H}^{-1}$. This may be explained in terms of “covariant” or “contravariant” behaviour. One says that points transform contravariantly and lines transform covariantly. This distinction will be taken up again, when we discuss tensors
+        \item \textbf{Transformations of conics}: Under a point transformation $\mathbf{x}^{\prime}=\mathtt{H}\mathbf{x}$
+            \begin{align*}
+                \mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x}&=\mathbf{x}^{\prime\, T}[\mathtt{H}^{-T}]\mathtt{CH}^{-1}\mathbf{x}^{\prime}\\
+                &=\mathbf{x}^{\prime\, T}\mathtt{H}^{-\mathsf{T}}\mathtt{CH}^{-1}\mathbf{x}^{\prime}
+            \end{align*}
+            which is a quadratic form $\mathbf{x}^{\prime\, T}\mathtt{C}^{\prime}\mathbf{x}^{\prime}$ with $\mathtt{C}^{\prime}=\mathtt{H}^{-\mathsf{T}}\mathtt{CH}^{-1}$. This gives the transformation rule for a conic
+        \item \textbf{Result 2.13}: Under a point transformation $\mathbf{x}^{\prime}$ = Hx, a conic C transforms to 
+            \begin{align*}
+                \mathtt{C}^{\prime}=\mathtt{H}^{-\mathsf{T}}\mathtt{CH}^{-1}
+            .\end{align*}
+            The presence of $\mathtt{H}^{-1}$ in this equation may be expressed by saying that a conic transforms covariantly. The transformation rule for a dual conic is derived in a similar manner. 
+        \item \textbf{Result 2.14}: Under a point transformation $\mathbf{x}^{\prime}$ = Hx, a dual conic $\mathtt{C}^{*}$ transforms to 
+            \begin{align*}
+                \mathtt{C}^{\ast\prime}=\mathtt{HC}^{*}\mathtt{H}^{\mathsf{T}}
+            .\end{align*}
+            Recall that for any non singular symmetric matrix, $A^{\ast} = A^{-1}$. Thus,
+            \begin{align*}
+                C^{\ast\prime} = \left(C^{\prime}\right)^{-1} = \left(H^{-T}CH^{-1}\right)^{-1} = HC^{-1}H^{T} = HC^{\ast}H^{T}
+            .\end{align*}
+            Alternatively, recall that 
+            \begin{align*}
+                \ell^{T}C^{\ast}\ell = 0
+            ,\end{align*}
+            and $\ell^{\prime} = H^{-T}\ell$. Thus,
+            \begin{align*}
+                \ell = H^{T}\ell^{\prime}, \quad \ell^{T} = \ell^{\prime\, T}H
+            .\end{align*}
+            So,
+            \begin{align*}
+                \ell^{T}C^{\ast}\ell = 0 \implies \ell^{\prime\, T}HC^{\ast}H^{T}\ell^{\prime} = 0
+            .\end{align*}
+            Again we yield the transformed dual conic
+            \begin{align*}
+                C^{\ast \prime}  =HC^{\ast}H^{T}
+            .\end{align*}
+        \item \textbf{The group of projective transforms}: Projective transformations form a group—called the projective linear group (\(\mathrm{PGL}\))—because they come from invertible linear maps on homogeneous coordinates and satisfy all four group axioms under composition
+            \begin{itemize}
+                \item \textbf{Closure:} Multiplying two invertible matrices produces another invertible matrix. Composing two projective transformations always gives another projective transformation.
+                \item \textbf{Associativity:} Function composition and matrix multiplication are associative. Grouping three transformations in any order gives the same result: \((T_1 \circ T_2) \circ T_3 = T_1 \circ (T_2 \circ T_3)\).
+                \item \textbf{Identity:} The identity matrix (or any nonzero scalar multiple of it) leaves every projective point unchanged. This serves as the identity element.
+                \item \textbf{Inverse:} Every representative matrix is invertible (non-singular). Its inverse matrix induces the inverse projective transformation, which undoes the original map
+            \end{itemize}
+        \item \textbf{Perspectivity}: In projective geometry, a perspectivity is a geometric mapping between two lines (or two planes) formed by projecting points from one onto the other using straight lines that all pass through a single fixed point, called the center of perspectivity (or eye/camera).
+            \bigbreak \noindent 
+            A general projectivity between two lines becomes a perspectivity if and only if the intersection point of the two lines is mapped to itself (a fixed point).
+            \bigbreak \noindent 
+            Suppose a projectivity \(f\) maps a line \(\ell \) to a different line \(\ell ^{\prime }\). Those two lines meet at a unique point \(I = \ell \cap \ell'\).
+            \begin{itemize}
+                \item \textbf{If \(f(I) = I\):} The projectivity is a perspectivity. Because \(I\) doesn't move, the lines connecting any other point \(P \in \ell\) to its image \(f(P) \in \ell'\) all pass through a single common center \(O\).
+                \item \textbf{If \(f(I) \neq I\):} The projectivity is not a perspectivity. The lines joining \(P\) to \(f(P)\) do not meet at a single point; instead, their intersections trace out a conic (Steiner's construction), and you need a chain of two perspectivities to produce \(f\).
+            \end{itemize}
+        \item \textbf{A hierarchy of transformations}: In this section we describe the important specializations of a projective transformation and their geometric properties. It was shown that projective transformations form a group. This group is called the projective linear group, and it will be seen that these specializations are subgroups of this group
+            \bigbreak \noindent 
+            The group of invertible $n\times n$ matrices with real elements is the (real) general linear group on $n$ dimensions, or $GL(n)$. To obtain the projective linear group the matrices related by a scalar multiplier are identified, giving $PL(n)$ (this is a quotient group of $GL(n)$). In the case of projective transformations of the plane $n=3$.
+            \bigbreak \noindent 
+            The important subgroups of $PL(3)$ include the affine group, which is the subgroup of $PL(3)$ consisting of matrices for which the last row is $(0, 0, 1)$, and the Euclidean group, which is a subgroup of the affine group for which in addition the upper left hand $2\times 2$ matrix is orthogonal. One may also identify the oriented Euclidean group in which the upper left hand $2\times 2$ matrix has determinant 1.
+            \bigbreak \noindent 
+            Some transformations of interest are not groups, for example, perspectivities (because the composition of two perspectivities is a projectivity, not a perspectivity).
+        \item \textbf{Similarity transformations}: In geometry, a similarity transformation is a dilation or a sequence of rigid motions (translations, rotations, and reflections) and dilations that maps a geometric figure onto a similar figure. It preserves shape and angle measures while scaling all lengths by a constant, positive scale factor
+            \begin{itemize}
+                \item \textbf{Dilations:} Resize a figure (enlarge or reduce) proportionally from a center point using a positive scale factor \(k\).
+                \item \textbf{Rigid motions (congruence transformations):} Move or reorient a figure without changing its size or shape—specifically translations (slides), rotations (turns), and reflections (flips).
+            \end{itemize}
+        \item \textbf{Isotropic scaling}: Isotropic scaling (also called \textbf{uniform scaling}) is a transformation that resizes an object or system by the same scale factor in every direction. Because all dimensions change proportionally, the object keeps its original shape and angles
+        \item \textbf{Invariants}: An alternative to describing the transformation algebraically, i.e. as a matrix acting on coordinates of a point or curve, is to describe the transformation in terms of those elements or quantities that are preserved or invariant. A (scalar) invariant of a geometric configuration is a function of the configuration whose value is unchanged by a particular transformation. For example, the separation of two points is unchanged by a Euclidean transformation (translation and rotation), but not by a similarity (e.g. translation, rotation and isotropic scaling). Distance is thus a Euclidean, but not similarity invariant. The angle between two lines is both a Euclidean and a similarity invariant.
+        \item \textbf{Isometries}: Isometries are transformations of the plane $\mathbb{R}^{2}$ that preserve Euclidean distance (from iso = same, metric = measure). An isometry is represented as
+            \begin{align*}
+                \begin{pmatrix}x^{\prime}\\y^{\prime}\\1\end{pmatrix}=\begin{bmatrix}\epsilon \cos \theta &-\sin \theta &t_{x}\\ \epsilon \sin \theta &\cos \theta &t_{y}\\0&0&1\end{bmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}
+            .\end{align*}
+            where $\epsilon =\pm 1$. If $\epsilon =1$ then the isometry is orientation-preserving and is a Euclidean transformation (a composition of a translation and rotation). If $\epsilon =-1$ then the isometry reverses orientation. An example is the composition of a reflection, represented by the matrix $\mathrm{diag}(-1, 1, 1)$, with a Euclidean transformation
+            \bigbreak \noindent 
+            Euclidean transformations model the motion of a rigid object. They are by far the most important isometries in practice, and we will concentrate on these. However, the orientation reversing isometries often arise as ambiguities in structure recovery.
+            \bigbreak \noindent 
+            A planar Euclidean transformation can be written more concisely in block form as
+            \begin{align*}
+                x^{\prime} = H_{E}x = \begin{pmatrix} R & t \\ 0^{T} & 1 \end{pmatrix}x
+            .\end{align*}
+            where $R$ is a $2\times 2$ rotation matrix (an orthogonal matrix such that $R^{T}R = RR^{T} = I$), $\mathbf{t}$ a translation 2-vector, and 0 a null 2-vector. Special cases are a pure rotation (when $\mathbf{t}=\mathbf{0}$) and a pure translation (when $R = I$). A Euclidean transformation is also known as a \textbf{displacement}.
+            \bigbreak \noindent 
+            A planar Euclidean transformation has three degrees of freedom, one for the rotation and two for the translation. Thus three parameters must be specified in order to define the transformation. The transformation can be computed from two point correspondences.
+        \item \textbf{Invariants}: 
+
+
+
 
         
     \end{itemize}
@@ -1386,9 +1632,55 @@
     \unsect{Part 0 Results and Definitions}
     \begin{itemize}
         \item \textbf{Result 2.1}: The point $\mathbf{x}$ lies on the line $\mathbf{\ell}$ if and only if $\mathbf{x}^{T}\ell = 0$.
-        \item \textbf{Result 2.2}: The intersection of two lines $\mathbf{\ell}$ and $\ell'$ is the point $\mathbf{x}=\ell\times \ell'$
-        \item \textbf{Result 2.4}: The line through two points $\mathbf{x}$ and $\mathbf{x}'$ is $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}'$
+        \item \textbf{Result 2.2}: The intersection of two lines $\mathbf{\ell}$ and $\ell^{\prime}$ is the point $\mathbf{x}=\ell\times \ell^{\prime}$
+        \item \textbf{Result 2.4}: The line through two points $\mathbf{x}$ and $\mathbf{x}^{\prime}$ is $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}^{\prime}$
         \item \textbf{Result 2.6. Duality principle}: To any theorem of 2-dimensional projective geometry there corresponds a dual theorem, which may be derived by interchanging the roles of points and lines in the original theorem.
+        \item \textbf{Definition 2.9}: A projectivity is an invertible mapping $h$ from $\mathbb{P}^{2}$ to itself such that three points $\mathbf{x}_{1}$, $\mathbf{x}_{2}$ and $\mathbf{x}_{3}$ lie on the same line if and only if $h(\mathbf{x}_{1})$, $h(\mathbf{x}_{2})$ and $h(\mathbf{x}_{3})$ do
+        \item \textbf{Theorem 2.10}: A mapping $h$ : $\mathbb{P}^{2}$ $\rightarrow $ $\mathbb{P}^{2}$ is a projectivity if and only if there exists a non-singular $3\times 3$ matrix H such that for any point in $\mathbb{P}^{2}$ represented by a vector $\mathbf{x}$ it is true that $h(\mathbf{x})=\mathtt{H}\mathbf{x}$
+        \item \textbf{Transformation of lines}: Given a line $\ell$ and a homography $H$, the line $\ell$ transforms under $H$ as 
+            \begin{align*}
+                \ell^{\prime} = H^{-T}\ell 
+            .\end{align*}
+        \item \textbf{Transformation of conics (Result 2.13)}: Under a point transformation $\mathbf{x}^{\prime}$ = Hx, a conic C transforms to 
+            \begin{align*}
+                \mathtt{C}^{\prime}=\mathtt{H}^{-\mathsf{T}}\mathtt{CH}^{-1}
+            .\end{align*}
+        \item \textbf{Transformation of dual conics (Result 2.14)}: Under a point transformation $\mathbf{x}^{\prime}$ = Hx, a dual conic $\mathtt{C}^{*}$ transforms to 
+            \begin{align*}
+                \mathtt{C}^{\ast\prime}=\mathtt{HC}^{\ast}\mathtt{H}^{\mathsf{T}}
+            .\end{align*}
+        \item \textbf{Perspectivity}: In projective geometry, a perspectivity is a geometric mapping between two lines (or two planes) formed by projecting points from one onto the other using straight lines that all pass through a single fixed point, called the center of perspectivity (or eye/camera).
+            \bigbreak \noindent 
+            A general projectivity between two lines becomes a perspectivity if and only if the intersection point of the two lines is mapped to itself (a fixed point).
+            \bigbreak \noindent 
+            Suppose a projectivity \(f\) maps a line \(\ell \) to a different line \(\ell ^{\prime }\). Those two lines meet at a unique point \(I = \ell \cap \ell'\).
+            \begin{itemize}
+                \item \textbf{If \(f(I) = I\):} The projectivity is a perspectivity. Because \(I\) doesn't move, the lines connecting any other point \(P \in \ell\) to its image \(f(P) \in \ell'\) all pass through a single common center \(O\).
+                \item \textbf{If \(f(I) \neq I\):} The projectivity is not a perspectivity. The lines joining \(P\) to \(f(P)\) do not meet at a single point; instead, their intersections trace out a conic (Steiner's construction), and you need a chain of two perspectivities to produce \(f\).
+            \end{itemize}
+        \item \textbf{Similarity transformations}: In geometry, a similarity transformation is a dilation or a sequence of rigid motions (translations, rotations, and reflections) and dilations that maps a geometric figure onto a similar figure. It preserves shape and angle measures while scaling all lengths by a constant, positive scale factor
+            \begin{itemize}
+                \item \textbf{Dilations:} Resize a figure (enlarge or reduce) proportionally from a center point using a positive scale factor \(k\).
+                \item \textbf{Rigid motions (congruence transformations):} Move or reorient a figure without changing its size or shape—specifically translations (slides), rotations (turns), and reflections (flips).
+            \end{itemize}
+        \item \textbf{Isotropic scaling}: Isotropic scaling (also called \textbf{uniform scaling}) is a transformation that resizes an object or system by the same scale factor in every direction. Because all dimensions change proportionally, the object keeps its original shape and angles
+        \item \textbf{Isometry}: Isometries are transformations of the plane $\mathbb{R}^{2}$ that preserve Euclidean distance
+            \begin{align*}
+                x^{\prime} = H_{E}x = \begin{pmatrix} R & t \\ 0^{T} & 1 \end{pmatrix}x
+            .\end{align*}
+            where R is a $2\times 2$ rotation matrix (an orthogonal matrix such that RTR = RRT = I), $\mathbf{t}$ a translation 2-vector, and 0 a null 2-vector. Special cases are a pure rotation (when $\mathbf{t}=\mathbf{0}$) and a pure translation (when R = I). A Euclidean transformation is also known as a \textbf{displacement.}
+            \bigbreak \noindent 
+            Note that the rotation matrix can carry $\epsilon \in \left\{-1,1\right\}$, for example
+            \begin{align*}
+                R &= \begin{pmatrix} \epsilon \cos{\left(\theta \right)} & -\sin{\left(\theta \right)} \\ \epsilon \sin{\left(\theta \right)} & \cos{\left(\theta \right)}\end{pmatrix} 
+            .\end{align*}
+            Thus controlling reflection, since
+            \begin{align*}
+                \det\left(\begin{pmatrix} \epsilon a & b \\ \epsilon c & d  \end{pmatrix}\right) = \epsilon ad - \epsilon bc = \epsilon (ad - bc)
+            .\end{align*}
+
+
+
 
     \end{itemize}
 
