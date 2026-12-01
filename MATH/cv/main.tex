@@ -1633,6 +1633,62 @@
             where the scalar $s$ represents the isotropic scaling. A similarity transformation is also known as an equi-form transformation, because it preserves “shape” (form). A planar similarity transformation has four degrees of freedom, the scaling accounting for one more degree of freedom than a Euclidean transformation. A similarity can be computed from two point correspondences.
         \item \textbf{Invariants}: The invariants can be constructed from Euclidean invariants with suitable provision being made for the additional scaling degree of freedom. Angles between lines are not affected by rotation, translation or isotropic scaling, and so are similarity invariants. In particular parallel lines are mapped to parallel lines. The length between two points is not a similarity invariant, but the ratio of two lengths is an invariant, because the scaling of the lengths cancels out. Similarly a ratio of areas is an invariant because the scaling (squared) cancels out.
         \item \textbf{Metric structure}: A term that will be used frequently in the discussion on reconstruction is \textbf{metric.} The description \textbf{metric structure} implies that the structure is defined up to a similarity.
+        \item \textbf{Transpose of a rotation matrix $R(\theta)$}: The transpose of a rotation matrix \(R(\theta)\) is equal to its inverse \(R(\theta)^{-1}\), which rotates by the negative angle \(R(-\theta)\)
+            \bigbreak \noindent 
+            Because rotation matrices are orthogonal, \(R(\theta)^T R(\theta) = I\) and \(R(\theta) R(\theta)^T = I\).
+            \bigbreak \noindent 
+            The same rule holds in 3D for any rotation axis \(\^{\mathbf{n}}\):
+            \begin{align*}
+                R(\^{\mathbf{n}},\theta )^{T}=R(\^{\mathbf{n}},\theta )^{-1}=R(\^{\mathbf{n}},-\theta )=R(-\^{\mathbf{n}},\theta )
+            .\end{align*}
+            For a standard 2D counterclockwise rotation matrix
+            \begin{align*}
+                R(\theta )=\left(\begin{matrix}\cos \theta &-\sin \theta \\ \sin \theta &\cos \theta \end{matrix}\right)
+            .\end{align*}
+            Swapping rows and columns gives the transpose:
+            \begin{align*}
+                R(\theta )^{T}=\left(\begin{matrix}\cos \theta &\sin \theta \\ -\sin \theta &\cos \theta \end{matrix}\right)
+            .\end{align*}
+            Using \(\cos(-\theta) = \cos\theta\) and \(\sin(-\theta) = -\sin\theta\), this is the same as rotating clockwise by \(\theta \):
+            \begin{align*}
+                R(\theta )^{T}=R(-\theta )=R(\theta )^{-1}
+            .\end{align*}
+        \item \textbf{Singular value decomposition (SVD)}: The singular value decomposition, or SVD, writes a matrix as
+            \[
+                A=U\Sigma V^{T}.
+            \]
+            The main idea is that every matrix has a set of perpendicular input directions that it sends to perpendicular output directions, with a separate stretch factor for each direction. Some stretch factors can be zero, meaning those input directions get collapsed.
+            \bigbreak \noindent 
+            That statement captures the core geometry of Singular Value Decomposition (SVD). A general matrix can shear, rotate, scale, or change dimensions, which usually mixes coordinates together. SVD shows that you can always find special perpendicular axes in the input space that stay perpendicular after the matrix transforms them into the output space
+            \bigbreak \noindent 
+            \begin{itemize}
+                \item \textbf{Perpendicular input directions (\(\mathbf{v}_{i}\)):} These are the columns of \(V\) (the right singular vectors), which form an orthonormal set—meaning each vector has unit length and is perpendicular to the others.
+                \item \textbf{Perpendicular output directions (\(\mathbf{u}_{i}\)):} These are the columns of \(U\) (the left singular vectors), which also form a mutually perpendicular unit basis in the output space.
+                \item \textbf{Independent scaling (\(\sigma _{i}\)):} Each input direction \(\mathbf{v}_{i}\) maps to its matching output direction \(\mathbf{u}_{i}\), stretched (or compressed) by a non-negative singular value \(\sigma _{i}\)
+                    \begin{align*}
+                        Av_{i} = \sigma_{i}u_{i}
+                    .\end{align*}
+            \end{itemize}
+            Because the \(\mathbf{v}_{i}\) are perpendicular to one another and the \(\mathbf{u}_{i}\) are perpendicular to one another, the transformation acts independently along each pair without cross-talk between those special axes
+            \bigbreak \noindent 
+            Eigenvectors require a square matrix and must point in the same direction before and after the transformation (\(A\mathbf{x} = \lambda\mathbf{x}\)), and they aren't guaranteed to be perpendicular unless the matrix is symmetric.
+            \bigbreak \noindent 
+            SVD works on any \(m \times n\) matrix—including rectangular ones that map between different dimensions (like \(\mathbb{R}^3 \to \mathbb{R}^2\)). Instead of forcing input and output directions to match, it allows two separate orthonormal bases (\(V\) for inputs and \(U\) for outputs) and only requires that perpendicular inputs land on perpendicular outputs
+            \bigbreak \noindent 
+            If a singular value \(\sigma_i = 0\), then \(A \mathbf{v}_i = \mathbf{0}\). That input direction gets collapsed to zero—it lies in the null space of \(A\) and disappears in the output. The number of non-zero singular values equals the rank of the matrix.
+            \bigbreak \noindent 
+            When you apply \(A\) to a vector \(x\), the factors act from right to left:
+            \begin{enumerate}
+                \item \(V^T\) measures \(x\) in the input basis. The columns \(v_1,v_2,\ldots\) of \(V\) are the perpendicular unit vectors that make up this basis. The entries of \(V^Tx\) are the coordinates of \(x\) in that basis.
+                \item \(\Sigma\) scales those coordinates. Its diagonal entries \(\sigma_1,\sigma_2,\ldots\) are the singular values, usually listed from largest to smallest. Each is nonnegative.
+                \item \(U\) builds the output vector. Its columns \(u_1,u_2,\ldots\) are the perpendicular unit vectors of the output basis. The scaled coordinates tell you how much of each \(u_i\) to use.
+            \end{enumerate}
+            he whole decomposition comes down to one equation for each paired direction:
+            \[
+                Av_i=\sigma_i u_i.
+            \]
+            In other words, if you feed \(A\) the unit vector \(v_i\), the output points along \(u_i\) and has length \(\sigma_i\), provided \(\sigma_i>0\).
+
         \item \textbf{Affine transformations}: An affine transformation (or more simply an affinity) is a non-singular linear transformation followed by a translation. It has the matrix representation
             \begin{align*}
                 \begin{pmatrix} x^{\prime} \\ y^{\prime} \\ 1 \end{pmatrix} = \begin{pmatrix} a_{11} & a_{12} & t_{x} \\ a_{21} & a_{22} & t_{y} \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}
@@ -1642,6 +1698,22 @@
                 x^{\prime} = H_{A}x = \begin{pmatrix} A & t \\ 0^{T} & 1 \end{pmatrix}x
             \end{align*}
             with $A$ a $2\times 2$ non-singular matrix. A planar affine transformation has six degrees of freedom corresponding to the six matrix elements. The transformation can be computed from three point correspondences.
+            \bigbreak \noindent 
+            A helpful way to understand the geometric effects of the linear component $A$ of an affine transformation is as the composition of two fundamental transformations, namely rotations and non-isotropic scalings. The affine matrix $A$ can always be decomposed as
+            \begin{align*}
+                A = R(\theta )R(-\phi)DR(\phi)
+            .\end{align*}
+            where $\mathtt{R}(\theta )$ and $\mathtt{R}(\varphi )$ are rotations by $\theta $ and $\varphi $ respectively, and $D$ is a diagonal matrix
+            \begin{align*}
+                D = \begin{pmatrix} \lambda_{1} & 0 \\ 0 & \lambda_{2} \end{pmatrix}
+            .\end{align*}
+            This decomposition follows directly from the SVD. writing 
+            \begin{align*}
+                A = UDV^{T} = (UV^{T})(VDV^{T}) =\mathtt{R}(\theta )(\mathtt{R}(-\varphi )\mathtt{D}\mathtt{R}(\varphi ))
+            ,\end{align*}
+           since $U$ and $V$ are orthogonal matrices. The affine matrix $A$ is hence seen to be the concatenation of a rotation (by $\varphi $); a scaling by $\lambda _{1}$ and $\lambda _{2}$ respectively in the (rotated) $x$ and $y$ directions; a rotation back (by $-\varphi $); and finally another rotation (by $\theta $). The only “new” geometry, compared to a similarity, is the non-isotropic scaling. This accounts for the two extra degrees of freedom possessed by an affinity over a similarity. They are the angle $\varphi $ specifying the scaling direction, and the ratio of the scaling parameters $\lambda _{1}:\lambda _{2}$. The essence of an affinity is this scaling in orthogonal directions, oriented at a particular angle
+           \bigbreak \noindent 
+           \fig{.4}{./figures/11.png}
 
 
 
