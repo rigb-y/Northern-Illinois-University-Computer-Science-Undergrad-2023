@@ -1653,6 +1653,30 @@
             \begin{align*}
                 R(\theta )^{T}=R(-\theta )=R(\theta )^{-1}
             .\end{align*}
+        \item \textbf{$A^{T}A$}: \(A^TA\) tells you how \(A\) changes lengths and dot products. It does this by measuring the outputs \(Ax\) and \(Ay\) using a matrix that acts in the input space.
+            \bigbreak \noindent 
+            Suppose the columns of \(A\) are \(a_1\) and \(a_2\). Then
+            \[
+                A^TA=
+                \begin{pmatrix}
+                    a_1^Ta_1 & a_1^Ta_2\\
+                    a_2^Ta_1 & a_2^Ta_2
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    \|a_1\|^2 & a_1\cdot a_2\\
+                    a_2\cdot a_1 & \|a_2\|^2
+                \end{pmatrix}.
+            \]
+            Remember that \(a_1=Ae_1\) and \(a_2=Ae_2\). The columns of \(A\) are where the standard basis vectors land. So the diagonal entries of \(A^TA\) give the squared lengths of those images, and the off-diagonal entries tell you whether those images are perpendicular.
+            \bigbreak \noindent 
+            \(A^TA\) lets you compute the dot product of the transformed vectors \(Ax\) and \(Ay\) directly from the original vectors \(x\) and \(y\)
+            \begin{align*}
+                \[ (Ax)\cdot(Ay)=(Ax)^T(Ay)=x^TA^TAy. \]
+            .\end{align*}
+            Setting \(y=x\) gives \(\|Ax\|^2=x^TA^TAx\). The two copies of \(A\) appear because both vectors in the dot product have been transformed. The transpose comes from turning \(Ax\) into a row vector, \((Ax)^T=x^TA^T\).
+            \bigbreak \noindent 
+            That is, \(A^TA\) lets you measure how much \(A\) stretches a vector using its original input coordinates. The quantity \(x^TA^TAx\) is the squared length of the output \(Ax\).
         \item \textbf{Singular value decomposition (SVD)}: The singular value decomposition, or SVD, writes a matrix as
             \[
                 A=U\Sigma V^{T}.
