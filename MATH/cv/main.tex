@@ -1677,7 +1677,39 @@
             Setting \(y=x\) gives \(\|Ax\|^2=x^TA^TAx\). The two copies of \(A\) appear because both vectors in the dot product have been transformed. The transpose comes from turning \(Ax\) into a row vector, \((Ax)^T=x^TA^T\).
             \bigbreak \noindent 
             That is, \(A^TA\) lets you measure how much \(A\) stretches a vector using its original input coordinates. The quantity \(x^TA^TAx\) is the squared length of the output \(Ax\).
-        \item \textbf{Singular value decomposition (SVD)}: The singular value decomposition, or SVD, writes a matrix as
+            \bigbreak \noindent 
+            If \(x\) is a unit vector, its original length is \(1\). So \(\|Ax\|\) is exactly the stretch factor in the direction of \(x\). If that unit vector is also an eigenvector \(v\) of \(A^TA\), with eigenvalue \(\lambda\), the calculation simplifies:
+            \begin{align*}
+                \|Av\|^2=v^T(A^TAv)=v^T(\lambda v) =\lambda\underbrace{v^Tv}_{1}=\lambda
+            .\end{align*}
+            So an eigenvector of \(A^TA\) gives an input direction, and the square root of its eigenvalue gives the stretch factor in that direction
+        \item \textbf{Singular values}:         \item \textbf{Singular values}: For $A \in \mathbb{R}^{m\times n}$, its \textbf{singular values} are the numbers
+            \begin{align*}
+                \sigma_{1} \geq \sigma_{2} \geq \cdots \geq \sigma_{r} > 0 
+            ,\end{align*}
+            defined as the square roots of the eigenvalues of $A^{T}A$
+            \begin{align*}
+                \sigma_{i}(A) = \sqrt{\lambda_{i}(A^{T}A)}
+            .\end{align*}
+            If $A$ has rank $r$, then there are $r$ positive singular values. The rest are zero.
+        \item \textbf{Singular value decomposition (1)}: The Singular Value Decomposition (SVD) is a fundamental factorization in linear algebra that applies to any real or complex matrix, square or rectangular. For a matrix
+            \begin{align*}
+                A \in \mathbb{R}^{m\times n}
+            ,\end{align*}
+            The SVD expresses $A$ as 
+            \begin{align*}
+                A = U \Sigma V^{T}
+            \end{align*}
+            where
+            \begin{itemize}
+                \item $U \in \mathbb{R}^{m\times m} $ An orthogonal matrix ($U^{T}U = I$). Its columns are called \textbf{left singular vectors}.
+                \item $\sum \in \mathbb{R}^{m\times n} $ A diagonal (rectangular) matrix whose entries are the singular values
+                    \begin{align*}
+                        \sigma_{1} \geq \sigma_{2} \geq \cdots \geq 0
+                    \end{align*}
+                \item $V^{T} \in \mathbb{R}^{n\times m}$ An orthogonal matrix. Its columns are the \textbf{right singular vectors}
+            \end{itemize}
+        \item \textbf{Singular value decomposition (2)}: The singular value decomposition, or SVD, writes a matrix as
             \[
                 A=U\Sigma V^{T}.
             \]
@@ -1712,6 +1744,135 @@
                 Av_i=\sigma_i u_i.
             \]
             In other words, if you feed \(A\) the unit vector \(v_i\), the output points along \(u_i\) and has length \(\sigma_i\), provided \(\sigma_i>0\).
+        \item \textbf{A note about circles}: Consider some circle spanned by two orthonormal vectors $u_{1}, u_{2}$. Note that A circle is 1-dimensional: Even though a circle lives on a 2D plane, the curve itself only has one degree of freedom (one angle, \(\theta \)). You only need two orthogonal vectors to define the flat plane that the circle sits in. We call a circle 2D because it lives inside a 2D plane and people often casually use "circle" to mean the 2D disk (the boundary plus the interior area). Strictly speaking, a circle is just the curved boundary—a 1D manifold. You only need one parameter (like the angle \(\theta \) at fixed radius \(r\)) to pin down a point along the curve itself
+            \bigbreak \noindent 
+            We usually draw or define a circle in \(\mathbb{R}^{2}\) using two coordinates \((x, y)\) that satisfy \(x^2 + y^2 = r^2\), so people conflate the surrounding 2D plane with the curve itself.
+            \bigbreak \noindent 
+            To pinpoint any spot inside a disk, you need two independent numbers: an angle \(\theta \) to pick the direction and a radial distance \(r\) (where \(0 \le r \le R\)) to tell you how far out from the center to go. So, 2D. The radius $R$ is not a degree of freedom because it cannot vary; it is not free.
+            \bigbreak \noindent 
+            When you take two orthogonal (perpendicular) unit vectors \(\mathbf{u}\) and \(\mathbf{v}\) in 3D space and combine them using sines and cosines:
+            \begin{align*}
+                \mathbf{r}(\theta )=R\cos (\theta )\mathbf{u}+R\sin (\theta )\mathbf{v}
+            .\end{align*}
+            You trace out a 1D circle of radius \(R\) sitting inside the flat 2D plane spanned by \(\mathbf{u}\) and \(\mathbf{v}\).
+            \bigbreak \noindent 
+            Even though a circle lives on a 2D plane, the curve itself only has one degree of freedom (one angle, \(\theta \)). You only need two orthogonal vectors to define the flat plane that the circle sits in.
+            \bigbreak \noindent 
+            Recall that a circle in the $xy$-plane with radius $R$ centered at the origin is given by
+            \begin{align*}
+                x^{2} + y^{2} = R^{2}
+            .\end{align*}
+            From trigonometry,
+            \begin{align*}
+                x &= R\cos{\left(\theta \right)}, \\
+                y &= R\sin{\left(\theta \right)}
+            .\end{align*}
+            We can then write the vector as 
+            \begin{align*}
+                r(\theta ) = x\hat{i} + y\hat{j} = R\cos{\left(\theta \right)}\hat{i} + R\sin{\left(\theta \right)}\hat{j}
+            .\end{align*}
+            If the basis vectors are instead $\mathbf{u}, \mathbf{v}$:
+            \begin{align*}
+               r(\theta ) = R\cos{\left(\theta \right)}\mathbf{u} + R\sin{\left(\theta \right)}\mathbf{v}
+            .\end{align*}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/13.png}
+            \bigbreak \noindent 
+            To parameterize a 2D sphere in 3D space, you need an orthonormal basis of three mutually perpendicular vectors (\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)):
+            \begin{align*}
+                \mathbf{r}(\theta ,\phi )=R\sin (\phi )\cos (\theta )\mathbf{u}+R\sin (\phi )\sin (\theta )\mathbf{v}+R\cos (\phi )\mathbf{w}
+            .\end{align*}
+            \bigbreak \noindent 
+            \begin{itemize}
+                \item \(\mathbf{u}\) and \(\mathbf{v}\) define the "equator" (a circle).
+                \item \(\mathbf{w}\) points toward the "north pole," giving the sphere its third spatial dimension so it can curve up and down.
+            \end{itemize}
+            To turn a flat circle into a 2D sphere, you stack infinitely many circles of varying sizes along a third perpendicular axis, controlled by the angle \(\phi \).
+            \bigbreak \noindent 
+            Recall that two perpendicular vectors \(\mathbf{u}\) and \(\mathbf{v}\) define a flat plane (like the floor). When \(\phi = 90^\circ\) (\(\frac{\pi }{2}\) radians), \(\sin(\phi) = 1\) and \(\cos(\phi) = 0\). Plugging this into the 3D sphere formula gives:
+            \begin{align*}
+                \mathbf{r}(\theta ,90^{\circ })=R\cos (\theta )\mathbf{u}+R\sin (\theta )\mathbf{v}+0\mathbf{w}
+            .\end{align*}
+            This is just your original flat circle of radius \(R\)—the equator of the sphere.
+            \bigbreak \noindent 
+            The angle \(\phi \) (measured down from the North Pole \(\mathbf{w}\), from \(0^{\circ }\) to \(180^{\circ }\)) splits the sphere's radius \(R\) into two right-triangle components:
+            \bigbreak \noindent 
+            \fig{.4}{./figures/12.png}
+            \bigbreak \noindent 
+            Replace the fixed radius \(R\) of your flat circle with the shrinking slice radius \(R\sin(\phi)\), and add the vertical lift \(R\cos(\phi)\mathbf{w}\):
+            \begin{align*}
+                \mathbf{r}(\theta ,\phi )=\underbrace{\big(R\sin (\phi )\big)\cos (\theta )\mathbf{u}+\big(R\sin (\phi )\big)\sin (\theta )\mathbf{v}}_{\text{Horizontal\ circle\ of\ radius\ }R\sin (\phi )}+\underbrace{R\cos (\phi )\mathbf{w}}_{\text{Height\ along\ }\mathbf{w}}
+            .\end{align*}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/14.png}
+        \item \textbf{Orthogonal matrices and rotation matrices}: Not all orthogonal matrices are rotation matrices. Every rotation matrix is orthogonal, but orthogonal matrices also include reflections and rotoreflections (combinations of rotations and reflections)
+            \begin{itemize}
+                \item \textbf{Orthogonal matrices (\(O(n)\)):} Real square matrices \(Q\) where \(Q^{-1} = Q^T\) (or \(Q^T Q = I\)). They preserve vector lengths, angles, and dot products, and their determinant is either \(+1\) or \(-1\).
+                \item \textbf{Rotation matrices (\(SO(n)\)):} A subset of orthogonal matrices with a determinant of +1. They preserve orientation in addition to lengths and angles.
+                \item \textbf{Reflection \& other orthogonal matrices:} Orthogonal matrices with a determinant of -1 reverse orientation. For example, a 2D reflection matrix across an axis has \(\det = -1\), and in higher dimensions, orthogonal transformations can combine rotations and reflections
+            \end{itemize}
+            Note that rotation transformations are also called \textbf{unitary transformations}.
+        \item \textbf{Singular value decomposition (3)}: Consider some matrix $A$ acting on some vector $v$. The result of the transformation is nothing more than a rotation and a stretch (or compress).
+            \bigbreak \noindent 
+            Consider again some circle spanned by vectors $\mathbf{v}_{1}, \mathbf{v}_{2}$ (an orthonormal set). Under a matrix operation $A$, that circle gets transformed into an ellipse spanned by $\mathbf{u}_{1}, \mathbf{u}_{2}$. Consider $\mathbf{u}_{i}$ orthonormal, and the stretch by $A$ using factors $\sigma_{1}, \sigma_{2}$. That is, we really have
+            \begin{align*}
+                \sigma_{1}\mathbf{u}_{1}, \quad \sigma_{2}\mathbf{u}_{2}
+            .\end{align*}
+            Note that $\mathbf{u}_{1}, \mathbf{u}_{2}$ form the principal axes for the ellipse. In general, an $n$-dim sphere gets transformed into an $n$-dim hyper-ellipse.
+            \bigbreak \noindent 
+            Note that $\left\{\mathbf{v}_{i}\right\}$ and $\left\{\mathbf{u}_{i}\right\}$ form orthonormal sets describing the spaces. The transformation can be seen as
+            \begin{align*}
+                A\mathbf{v}_{i} = \sigma_{j}\mathbf{u}_{j}, \quad j=1,2,\dots, n
+            .\end{align*}
+            We can describe this as 
+            \begin{align*}
+                \begin{pmatrix}  A \end{pmatrix} \begin{pmatrix} \mathbf{v}_{1} & \mathbf{v}_{2} & \dots & \mathbf{v}_{n} \end{pmatrix} = \begin{pmatrix} \mathbf{u}_{2} & \mathbf{u}_{2} & \dots & \mathbf{u}_{n} \end{pmatrix}\begin{pmatrix} \sigma_{1} & 0 & \dots & 0 \\ 0 & \sigma_{2} & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & \sigma_{n} \end{pmatrix}
+            .\end{align*}
+            That is,
+            \begin{align*}
+               AV = U\Sigma 
+            .\end{align*}
+            Note that
+            \begin{align*}
+                A \in \mathbb{R}^{m\times n}, \quad V \in \mathbb{R}^{n\times n}, \quad U \in \mathbb{R}^{m\times m}, \quad \Sigma \in \mathbb{R}^{m\times n}
+            .\end{align*}
+            Further note that $V$ and $U$ are orthonormal, and $\Sigma$ is diagonal.
+            \bigbreak \noindent 
+            Notice 
+            \begin{align*}
+                AV = U\Sigma \implies A = U\Sigma V^{T}
+            .\end{align*}
+            Note that in the dimensions
+            \begin{align*}
+                A \in \mathbb{R}^{m\times n}, \quad V \in \mathbb{R}^{n\times n}, \quad U \in \mathbb{R}^{m\times n}, \quad \Sigma \in \mathbb{R}^{n\times n}
+            \end{align*}
+            we have what is called \textbf{reduced svd}. To get to the standard SVD, we all \textbf{silent rows / columns} to yield the previously mentioned dimensions.
+        \item \textbf{Theorem}: Every matrix $A\in \mathbb{C}^{m\times n}$ has a SVD.
+            \begin{itemize}
+                \item Singular values $\left\{\sigma_{j}\right\}$ are uniquely determined, and if $A$ is square, $\sigma_{j}$ are distinct
+                \item $\left\{\mathbf{u}_{j}\right\}$ and $\left\{\mathbf{v}_{i}\right\} $ are also unique up to a complex sign
+            \end{itemize}
+        \item \textbf{Up to a complex sign}: "Uniqueness up to a complex sign" means a solution or object is unique once you account for multiplying it by a complex number of unit length—that is, a complex phase factor \(e^{i\theta }\) (where \(\vert{}e^{i\theta}\vert{} = 1\), which includes $\pm 1$ as special cases)
+            \bigbreak \noindent 
+            If someone strictly means $\pm 1$, they usually say "up to sign." Saying "up to a complex sign" (or "up to a complex phase" / "up to a unit complex scalar") broadens that allowed factor from \(\{\pm 1\}\) to all \(c \in \mathbb{C}\) with \(\vert{}c\vert{} = 1\).
+            \bigbreak \noindent 
+            A complex number has magnitude 1 when its distance from the origin \((0,0)\) in the complex plane is equal to 1—meaning it sits directly on the unit circle.
+            \bigbreak \noindent 
+            Because multiplying by such a number never stretches or shrinks anything, it acts purely as a rotation.
+            \bigbreak \noindent 
+            For a complex number written as \(z = a + bi\), its magnitude (or modulus), written \(\vert{}z\vert{}\), is calculated using the Pythagorean theorem:
+            \begin{align*}
+                |{}z|{}=\sqrt{a^{2}+b^{2}}
+            .\end{align*} 
+            Setting \(\vert{}z\vert{} = 1\) gives the condition: 
+            \begin{align*}
+                a^{2}+b^{2}=1
+            .\end{align*}
+        \item \textbf{Computing $U,V$}: Consider $A^{T}A$
+            \begin{align*}
+                A^{T}A = (U\Sigma V^{T})^{T}(U\Sigma V^{T}) = V\Sigma U^{T}U\Sigma V^{T}
+            .\end{align*}
+
 
         \item \textbf{Affine transformations}: An affine transformation (or more simply an affinity) is a non-singular linear transformation followed by a translation. It has the matrix representation
             \begin{align*}
