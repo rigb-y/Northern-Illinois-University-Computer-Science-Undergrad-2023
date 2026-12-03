@@ -1683,7 +1683,75 @@
                 \|Av\|^2=v^T(A^TAv)=v^T(\lambda v) =\lambda\underbrace{v^Tv}_{1}=\lambda
             .\end{align*}
             So an eigenvector of \(A^TA\) gives an input direction, and the square root of its eigenvalue gives the stretch factor in that direction
-        \item \textbf{Singular values}:         \item \textbf{Singular values}: For $A \in \mathbb{R}^{m\times n}$, its \textbf{singular values} are the numbers
+        \item \textbf{Note about transpose}: For a matrix $A$,
+            \begin{align*}
+                (Ax)^{T}y = x^{T}(A^{T}y)
+            .\end{align*}
+            Taking the transpose of a transformation matrix A creates the adjoint transformation \(A^{T}\), which reverses the direction of the mapping between spaces while preserving its geometric relationship with dot products.
+            \bigbreak \noindent 
+            While A maps vectors from an input space \(\mathbb{R}^{n}\) to an output space \(\mathbb{R}^{m}\), \(A^{T}\) maps vectors backward from \(\mathbb{R}^{m}\) to \(\mathbb{R}^{n}\).
+            \bigbreak \noindent 
+            Unlike the inverse $A^{-1}$, \(A^{T}\) generally does not "undo" $A$. Instead, it is defined by how it interacts with dot products (angles and projections):
+            \bigbreak \noindent
+            Measuring how much $Ax$ aligns with $y$ in the output space gives the exact same number as measuring how much $x$ aligns with \(A^{T}y\) in the input space.
+        \item \textbf{Eigenvalues for a diagonal matrix}: Consider
+            \begin{align*}
+                D = \begin{pmatrix} d_{1} & 0 & \dots & 0 \\ 0 & d_{2} & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots  \\ 0 & 0 & \dots & d_{n}\end{pmatrix}
+            .\end{align*}
+            Further consider
+            \begin{align*}
+               Dx = \lambda x, \quad x\ne 0 
+            .\end{align*}
+            Then,
+            \begin{align*}
+                (D-\lambda I)x &= 0 \implies \det(D - \lambda I) = \begin{pmatrix} d_{1} - \lambda & 0 & \dots & 0 \\ 0 & d_{2} -\lambda & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots  \\ 0 & 0 & \dots & d_{n} - \lambda\end{pmatrix} = 0
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                (d_{1} - \lambda)(d_{2} - \lambda)\dots(d_{n} - \lambda) = 0
+            .\end{align*}
+            So the eigenvalues are precisely the entries along the diagonal.
+        \item \textbf{Diagonalizing a matrix}: Consider some matrix $A \in \mathbb{R}^{2\times 2}$ with eigenvalues $\lambda_{1}, \lambda_{2}$ and corresponding eigenvectors $\mathbf{v}_{1}, \mathbf{v}_{2}$. We then have
+            \begin{align*}
+                A\mathbf{v}_{1} &= \lambda_{1}\mathbf{v}_{1}, \\
+                A\mathbf{v}_{2} &= \lambda_{2}\mathbf{v}_{2}
+            .\end{align*}
+            Thus
+            \begin{align*}
+                A\begin{pmatrix} \mathbf{v}_{1} & \mathbf{v}_{2} \end{pmatrix}  = \begin{pmatrix} \mathbf{v}_{1} & \mathbf{v}_{2}\end{pmatrix} \begin{pmatrix} \lambda_{1} & 0\\0 & \lambda_{2} \end{pmatrix}
+            .\end{align*}
+            Let 
+            \begin{align*}
+                V = \begin{pmatrix} \mathbf{v}_{1} & \mathbf{v}_{2} \end{pmatrix}, \quad \Lambda = \begin{pmatrix} \lambda_{1} & 0\\0&\lambda_{2} \end{pmatrix}
+            .\end{align*}
+            Then,
+            \begin{align*}
+                AV &= V\Lambda
+            .\end{align*}
+            If the eigenvectors $\mathbf{v}_{1}, \mathbf{v}_{2}$ span the space, then an eigenbasis is formed. Thus, $V$ is nonsingular and
+            \begin{align*}
+                A &= V\Lambda V^{-1}
+            .\end{align*}
+            \begin{itemize}
+                \item \textbf{Real symmetric matrices (\(A^T = A\)):} By the spectral theorem, any real symmetric matrix has an orthonormal
+            \end{itemize}
+            Let's look at $V$. If $A$ is diagonalizable, then $V$ forms a eigenbasis. Take some vector $u$ is the eigenbasis represented by $V$,
+            \begin{align*}
+                Vu = \begin{pmatrix} v_{1} & v_{2} \end{pmatrix}\begin{pmatrix} u_{1} \\ u_{2} \end{pmatrix} = u_{1}v_{1} + u_{2}v_{2}
+            .\end{align*}
+            Thus, $u$ is sent from the eigenbasis to the standard basis, and $V^{-1}$ sends from the standard basis to the eigenbasis.
+            \bigbreak \noindent 
+            So,
+            \begin{align*}
+                Au = (V\Lambda V^{-1})u
+            \end{align*}
+            Converts to the eigenbasis, then stretched / compressed in  that basis by $\Lambda $, and finally sent back to the standard basis.
+            \bigbreak \noindent 
+            if \(u\) holds coordinates written in the eigenbasis, multiplying \(Vu\) converts it to the standard basis
+            \bigbreak \noindent 
+            Each column of \(V\) is an eigenvector written in standard coordinates.
+
+        \item \textbf{Singular values}: For $A \in \mathbb{R}^{m\times n}$, its \textbf{singular values} are the numbers
             \begin{align*}
                 \sigma_{1} \geq \sigma_{2} \geq \cdots \geq \sigma_{r} > 0 
             ,\end{align*}
@@ -1868,9 +1936,87 @@
             \begin{align*}
                 a^{2}+b^{2}=1
             .\end{align*}
+        \item \textbf{$A^{T}A$}: Is symmetric and positive semidefinite. Recall that for a symmetric matrix $A$:
+            \begin{align*}
+                A^{T}A
+            .\end{align*}
+            If $A$ is positive semidefinite, then
+            \begin{align*}
+                x^{T}Ax \geq 0
+            \end{align*}
+            for all $x$. Notice that
+            \begin{align*}
+                (A^{T}A)^{T} = A^{T}A
+            ,\end{align*}
+            and 
+            \begin{align*}
+                x^{T}A^{T}Ax = (Ax)^{T}Ax = \norm{Ax}^{2} \geq 0
+            .\end{align*}
+            Thus, symmetric positive semidefinite. Similarly for $AA^{T}$:
+            \begin{align*}
+                (AA^{T})^{T} = AA^{T}
+            ,\end{align*}
+            and
+            \begin{align*}
+                x^{T}AA^{T}x = (A^{T}x)^{T}A^{T}x = \norm{A^{T}x}^{2} \geq 0
+            .\end{align*}
+            So, the same applies for $AA^{T}$. Consider an eigenvector for $A^{T}A$:
+            \begin{align*}
+                A^{T}Ax = \lambda x
+            .\end{align*}
+            Thus, we can say that
+            \begin{align*}
+                x^{T}A^{T}Ax = x^{T}\lambda x = (Ax)^{T}Ax = \norm{Ax}^{2} = \lambda x^{T}x = \lambda \norm{x}^{2}
+            .\end{align*}
+            Similarly,
+            \begin{align*}
+                AA^{T}x = \lambda x
+            .\end{align*}
+            So,
+            \begin{align*}
+                x^{T}AA^{T}x = x^{T}\lambda x = (A^{T}x)^{T}A^{T}x = \norm{A^{T}x}^{2}= \lambda \norm{x}^{2}
+            .\end{align*}
+            Hence, the eigenvalues are non-negative in all cases.
+            \bigbreak \noindent 
+            Now, consider an eigenvalue $\lambda$ for $A^{T}A $
+            \begin{align*}
+                A^{T}Ax = \lambda x
+            .\end{align*}
+            So,
+            \begin{align*}
+                AA^{T}Ax AA^{T}(Ax) = A\lambda x = \lambda(Ax)
+            .\end{align*}
+            Thus, $\lambda$ also appears as an eigenvalue for $AA^{T}$.
+            \bigbreak \noindent 
+            \(A^TA\) and \(AA^T\) have the same nonzero eigenvalues, with the same multiplicities. Every eigenvalue is nonnegative. Zero can occur, and the two matrices can have different numbers of zero eigenvalues.
+            \bigbreak \noindent 
+            We say "non-zero" because \(A^{T}A\) and \(AA^{T}\) have different matrix sizes when \(A\) is rectangular, which forces the larger matrix to have extra zero eigenvalues to fill out its spectrum.
+            \bigbreak \noindent 
+            If \(A\) is an \(m \times n\) matrix with \(m \neq n\):
+            \begin{itemize}
+                \item \(AA^{T}\) is \(m \times m\), so it has \(m\) total eigenvalues.
+                \item \(A^{T}A\) is \(n \times n\), so it has \(n\) total eigenvalues.
+            \end{itemize}
+            Because \(m \neq n\), the two lists of eigenvalues cannot be identical—one list is literally longer than the other. All the "extra" slots in the larger matrix are filled with zeros.
+            \bigbreak \noindent 
+            If \(\lambda = 0\): Then \(A^T A x = 0\), which forces \(Ax = 0\) (because \(\Vert{}Ax\Vert{}^2 = x^T A^T A x = 0\)). The mapping collapses \(x\) into the zero vector, so it fails to produce an eigenvector for \(AA^{T}\).
+            \bigbreak \noindent 
+            A square matrix \(A\) can still have zero eigenvalues in \(A^{T}A\) and \(AA^{T}\); being square only guarantees that both products have the exact same complete set of eigenvalues (including any zeros).
+
+
         \item \textbf{Computing $U,V$}: Consider $A^{T}A$
             \begin{align*}
-                A^{T}A = (U\Sigma V^{T})^{T}(U\Sigma V^{T}) = V\Sigma U^{T}U\Sigma V^{T}
+                A^{T}A = (U\Sigma V^{T})^{T}(U\Sigma V^{T}) = V\Sigma^{T} U^{T}U\Sigma V^{T} = V(\Sigma^{T}\Sigma) V^{T}
+            .\end{align*}
+            Notice that this is the diagonal form for $A^{T}A$. Thus, $V$ holds eigenvectors for $A^{T}A$. In this case, the entries of $\Sigma^{T}\Sigma^{T}$ ($\sigma^{2}$) are the eigenvalues. Thus,
+            \begin{align*}
+               \sigma^{2}_{i} = \lambda_{i}(A^{T}A) \implies \sigma_{i} = \sqrt{\lambda_{i}(A^{T}A)} 
+            \end{align*}
+            As desired. For $U$, we instead look at $AA^{T}$ to get that $U$ holds the eigenvectors for $AA^{T}$. But, For any real m × n matrix A, \(A^{T}A\) and \(AA^{T}\) share the exact same non-zero eigenvalues, and all of their eigenvalues are non-negative ($\lambda \geq 0$). Their zero eigenvalues can differ in multiplicity depending on the dimensions $m$ and $n$
+            \bigbreak \noindent 
+            Since $A^{T}A$ and $AA^{T}$ have the same nonzero eigenvalues,
+            \begin{align*}
+                \sigma_{i} = \sqrt{\lambda_{i}(AA^{T})} = \sqrt{\lambda_{i}(AA^{T})}
             .\end{align*}
 
 
