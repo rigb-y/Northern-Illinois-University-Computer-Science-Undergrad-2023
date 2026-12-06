@@ -47,7 +47,7 @@
                 
            \vspace{0.8cm}
          
-           \includegraphics[width=0.4\textwidth]{~/niu/seal.png}
+           \includegraphics[width=0.4\textwidth]{tilde/niu/seal.png}
                 
            Computer Science \\
            Northern Illinois University\\
@@ -2018,8 +2018,9 @@
             \begin{align*}
                 \sigma_{i} = \sqrt{\lambda_{i}(AA^{T})} = \sqrt{\lambda_{i}(AA^{T})}
             .\end{align*}
+            \textbf{Note:} Both \(U\) and \(V^{T}\) can be reflections (or rotations, or combinations of both) in a Singular Value Decomposition
 
-
+        \item \textbf{Isotropic}: Isotropic means having the same physical, mechanical, or mathematical properties regardless of the direction in which they are measured.
         \item \textbf{Affine transformations}: An affine transformation (or more simply an affinity) is a non-singular linear transformation followed by a translation. It has the matrix representation
             \begin{align*}
                 \begin{pmatrix} x^{\prime} \\ y^{\prime} \\ 1 \end{pmatrix} = \begin{pmatrix} a_{11} & a_{12} & t_{x} \\ a_{21} & a_{22} & t_{y} \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}
@@ -2044,7 +2045,239 @@
             ,\end{align*}
            since $U$ and $V$ are orthogonal matrices. The affine matrix $A$ is hence seen to be the concatenation of a rotation (by $\varphi $); a scaling by $\lambda _{1}$ and $\lambda _{2}$ respectively in the (rotated) $x$ and $y$ directions; a rotation back (by $-\varphi $); and finally another rotation (by $\theta $). The only “new” geometry, compared to a similarity, is the non-isotropic scaling. This accounts for the two extra degrees of freedom possessed by an affinity over a similarity. They are the angle $\varphi $ specifying the scaling direction, and the ratio of the scaling parameters $\lambda _{1}:\lambda _{2}$. The essence of an affinity is this scaling in orthogonal directions, oriented at a particular angle
            \bigbreak \noindent 
+           Inserting \(V^{T}V\) acts as multiplying by the identity matrix (\(I\)), which groups the terms so the non-isotropic scaling is performed in the original coordinate basis rather than arbitrarily rotating the axes twice.
+           \bigbreak \noindent 
+           In the raw SVD (\(UDV^{T}\)), \(V^{T}\) rotates the input space so the scaling axes align with the standard \(x\) and \(y\) axes, \(D\) scales along them, and \(U\) rotates the result to the final orientation.
+           \bigbreak \noindent 
+           By inserting \(V^{T}V\), we pair \(V\) with \(DV^{T}\) to form \(VDV^{T}\) (which corresponds to \(R(-\phi)DR(\phi)\)). This represents a self-contained "change-of-basis" sandwich:
+           \begin{itemize}
+               \item \(R(\phi)\) rotates the object to align its target stretch directions with the standard axes.
+               \item \(D\) applies the non-isotropic scaling (\(\lambda_1, \lambda_2\)).
+               \item \(R(-\phi)\) un-rotates the object back to its original orientation.
+           \end{itemize}
+           Without inserting \(V^{T}V\), the scaling wouldn't be isolated as a standalone directional stretch in the original coordinate frame.
+           \bigbreak \noindent 
+           Pairing \(U\) with \(V^{T}\) forms \(UV^{T}\) (which corresponds to \(R(\theta)\)). Because both \(U\) and \(V^{T}\) are orthogonal matrices, their product is also an orthogonal matrix—meaning it represents a pure rotation (assuming \(\det(UV^T) = +1\)).
+           \bigbreak \noindent 
+           This cleanly separates the affine transformation into two intuitive physical stages:
+           \begin{itemize}
+               \item \textbf{\(VDV^{T}\):} Stretch the shape along a specific angle \(\phi \), then put it back where it was.
+               \item \textbf{\(UV^{T}\):} Take that stretched shape and rotate it by an angle \(\theta \) to its final pose.
+           \end{itemize}
+           Affine transformations between images usually preserve orientation (you aren't looking at the scene in a mirror), so \(\det(A) > 0\) is implicitly assumed. If \(\det(A) < 0\), \(UV^{T}\) cannot be written as \(R(\theta)\) alone—it must be written as a rotation combined with a reflection, such as \(R(\theta)\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\).
+           \bigbreak \noindent 
+           \textbf{Note}:  A rotation by \(\pi \) (\(180^{\circ }\)) is a proper rotation with a determinant of \(+1\), whereas a reflection has a determinant of \(-1\) and flips the "handedness" of space.
+           \bigbreak \noindent 
+           It is very easy to confuse the two in 1D or along a single axis, because rotating a point \((x, y)\) by \(\pi \) sends it to \((-x, -y)\)—which negates the coordinates just like a reflection. However, in 2D space, negating both coordinates is fundamentally different from negating one.
+       \item \textbf{Stretching depends on the orientation}: Stretching \textbf{non-uniformly} (stretching or squishing by different amounts in different directions) \textbf{depends on the direction of scaling}
+           \bigbreak \noindent 
+           To stretch along a tilted axis (say, along the diagonal \(\langle 1, 1 \rangle\)), you rotate the space so that axis lines up with a coordinate axis, scale along it, and rotate back. That takes the form \(QDQ^{\top }\) for an orthogonal rotation matrix $Q$ and diagonal scaling matrix $D$
+           \bigbreak \noindent 
+           By contrast, uniform (isotropic) scaling (cI, multiplying every coordinate by the same scalar c) does not depend on direction—every vector stretches or shrinks by the exact same factor c regardless of where it points
+           \bigbreak \noindent 
+           Non-isotropic (anisotropic) scaling depends on orientation because different directions are multiplied by different numbers—so which direction gets the "big" stretch versus the "small" stretch completely changes the output.
+           \bigbreak \noindent 
+           You only "must" rotate the space if you are trying to use a diagonal matrix to do the job. Here is why that happens:
+           \bigbreak \noindent 
+            A Diagonal Matrix is Hard-Wired to Your Coordinate Axes. A diagonal scaling matrix like:
+            \begin{align*}
+                D=\left[\begin{matrix}3&0\\ 0&1\end{matrix}\right]
+            .\end{align*}
+            only knows how to scale the standard basis vectors: it multiplies the $x$-component by 3 and the $y$-component by 1. It has no built-in way to measure how much of a vector points along a diagonal line like $45^{\circ}$.
+            \bigbreak \noindent 
+            If you apply $D$ directly to a tilted vector, it stretches its $x$-part and leaves its $y$-part alone—which pulls the vector closer to the x-axis rather than stretching it straight along its own direction.
+        \item \textbf{Invariants of affine transformation}: Because an affine transformation includes non-isotropic scaling, the similarity invariants of length ratios and angles between lines are not preserved under an affinity. Three important invariants are:
+            \begin{enumerate}[label=(\roman*)]
+                \item \textbf{Parallel lines}: Consider two parallel lines. These intersect at a point $(x_{1}, x_{2}, 0)^{\mathsf{T}}$ at infinity. Under an affine transformation this point is mapped to another point at infinity. Consequently, the parallel lines are mapped to lines which still intersect at infinity, and so are parallel after the transformation. 
+                \item \textbf{Ratio of lengths of parallel line segments}: The length scaling of a line segment depends only on the angle between the line direction and scaling directions. Suppose the line is at angle $\alpha $ to the $x$-axis of the orthogonal scaling direction, then the scaling magnitude is 
+                    \begin{align*}
+                        \sqrt{\lambda _{1}^{2}\cos ^{2}\alpha +\lambda _{2}^{2}\sin ^{2}\alpha }
+                    .\end{align*}
+                    This scaling is common to all lines with the same direction, and so cancels out in a ratio of parallel segment lengths. 
+                \item \textbf{Ratio of areas}: This invariance can be deduced directly from the decomposition (2.12). Rotations and translations do not affect area, so only the scalings by $\lambda _{1}$ and $\lambda _{2}$ matter here. The effect is that area is scaled by $\lambda _{1}\lambda _{2}$ which is equal to det A. Thus the area of any shape is scaled by det A, and so the scaling cancels out for a ratio of areas. It will be seen that this does not hold for a projective transformation
+            \end{enumerate}
+            An affinity is orientation-preserving or -reversing according to whether $\det(A)$ is positive or negative respectively. Since $\det \mathtt{A}=\lambda _{1}\lambda _{2}$ the property depends only on the sign of the scalings.
+           \bigbreak \noindent 
            \fig{.4}{./figures/11.png}
+        \item \textbf{Projective transformations}: It is a general non-singular linear transformation of homogeneous coordinates. This generalizes an affine transformation, which is the composition of a general non-singular linear transformation of inhomogeneous coordinates and a translation.
+            \begin{align*}
+                \mathbf{x}^{\prime} = H_{p}\mathbf{x} = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{v}^{T} & v \end{pmatrix}\mathbf{x}
+            .\end{align*}
+            where the vector $\mathbf{v}=(v_{1}, v_{2})^{\mathsf{T}}$. The matrix has nine elements with only their ratio significant, so the transformation is specified by eight parameters. Note, it is not always possible to scale the matrix such that $v$ is unity since $v$ might be zero. A projective transformation between two planes can be computed from four point correspondences, with no three collinear on either plane.
+            \bigbreak \noindent 
+            Unlike the case of affinities, it is not possible to distinguish between orientation preserving and orientation reversing projectivities in $\mathbb{P}^{2}$, more on this later.
+        \item \textbf{Foreshortening}: Foreshortening is a visual technique used in art and photography where an object or figure appears shorter than it actually is because it is angled toward or away from the viewer
+        \item \textbf{Invariants of projective transformations}: The most fundamental projective invariant is the cross ratio of four collinear points: a ratio of lengths on a line is invariant under affinities, but not under projectivities. However, a ratio of ratios or cross ratio of lengths on a line is a projective invariant. More on this later.
+            \bigbreak \noindent 
+            the bottom row \(\left(\begin{matrix}\mathbf{v}^{T}&v\end{matrix}\right)\) governs perspective distortion and controls how points are mapped relative to the line at infinity.
+            \bigbreak \noindent 
+            While the upper two rows (\(A\) and \(\mathbf{t}\)) perform linear deformations and translations just like an affine map, this bottom row is what makes the transformation strictly projective rather than affine.
+            \bigbreak \noindent 
+            When you multiply \(H_{p}\) by a 2D homogeneous point \(\mathbf{x} = (x, y, 1)^T\), the output is:
+            \begin{align*}
+                \mathbf{x}^{\prime }=\left(\begin{matrix}A&\mathbf{t}\\ \mathbf{v}^{T}&v\end{matrix}\right)\left(\begin{matrix}x\\ y\\ 1\end{matrix}\right) = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{v}^{T} & v \end{pmatrix}\begin{pmatrix} \mathbf{x} \\ 1 \end{pmatrix}=\left(\begin{matrix}A\mathbf{x}+\mathbf{t}\\ \mathbf{v}^{T}\mathbf{x}+v\end{matrix}\right)=\left(\begin{matrix}A\left(\begin{matrix}x\\ y\end{matrix}\right)+\mathbf{t}\\ v_{1}x+v_{2}y+v\end{matrix}\right)
+            .\end{align*}
+            To convert \(\mathbf{x}^{\prime }\) back into standard 2D inhomogeneous coordinates \((x', y')\), you divide the top two components by the third component:
+            \begin{align*}
+                \left(\begin{matrix}x^{\prime }\\ y^{\prime }\end{matrix}\right)=\frac{A\left(\begin{matrix}x\\ y\end{matrix}\right)+\mathbf{t}}{v_{1}x+v_{2}y+v}
+            .\end{align*}
+        \item \textbf{Summary and comparison}: Affinities (6 dof) occupy the middle ground between similarities (4 dof) and projectivities (8 dof). They generalize similarities in that angles are not preserved, so that shapes are skewed under the transformation. On the other hand their action is homogeneous over the plane: for a given affinity the det A scaling in area of an object (e.g. a square) is the same anywhere on the plane; and the orientation of a transformed line depends only on its initial orientation, not on its position on the plane. In contrast, for a given projective transformation, area scaling varies with position (e.g. under perspective a more distant square on the plane has a smaller image than one that is nearer, as in figure 2.6); and the orientation of a transformed line depends on both the orientation and position of the source line
+            \bigbreak \noindent 
+            The key difference between a projective and affine transformation is that the vector $\mathbf{v}$ is not null for a projectivity. This is responsible for the non-linear effects of the projectivity. Compare the mapping of an ideal point $(x_{1}, x_{2}, 0)^{\mathsf{T}}$ under an affinity and projectivity: First the affine transformation
+            \begin{align*}
+                \begin{pmatrix} A & \mathbf{t} \\ 0^{T} & 1 \end{pmatrix}\begin{pmatrix} x_{1} \\ y_{1} \\ 0  \end{pmatrix} = \begin{pmatrix} A\begin{pmatrix} x_{1} \\ x_{2} \end{pmatrix} \\ 0 \end{pmatrix}
+            .\end{align*}
+            Second the projective transformation
+            \begin{align*}
+                \begin{pmatrix} A & \mathbf{t} \\ \mathbf{v}^{T} & v \end{pmatrix}\begin{pmatrix} x_{1} \\ x_{2} \\ 0 \end{pmatrix} = \begin{pmatrix} A\begin{pmatrix} x_{1} \\ x_{2} \end{pmatrix} \\ v_{1}x_{1}  +v_{2}x_{2}\end{pmatrix}
+            .\end{align*}
+            In the first case the ideal point remains ideal (i.e. at infinity). In the second it is mapped to a finite point. It is this ability which allows a projective transformation to model vanishing points
+        \item \textbf{Decomposition of a projective transformation}: A projective transformation can be decomposed into a chain of transformations, where each matrix in the chain represents a transformation higher in the hierarchy than the previous one.
+            \begin{align*}
+                H = H_{S}H_{A}H_{P} = \begin{pmatrix} sR & \mathbf{t} \\ 0^{T} & 1 \end{pmatrix}\begin{pmatrix} K & 0 \\ 0^{T} & 1 \end{pmatrix}\begin{pmatrix} I & 0 \\ \mathbf{v}^{T} & v \end{pmatrix} = \begin{pmatrix} A & \mathbf{t}\mathbf{v} \\ \mathbf{v}^{T} & v \end{pmatrix}
+            .\end{align*}
+            with $A$ a non-singular matrix given by $\mathtt{A}=sRK + \mathbf{t}\mathbf{v}^{T}$, and $K$ an upper-triangular matrix normalized as $det K = 1$. This decomposition is valid provided $v\ne 0$, and is unique if $s$ is chosen positive.
+            \bigbreak \noindent 
+            Each of the matrices $\mathtt{H}_{\mathrm{S}}, \mathtt{H}_{\mathrm{A}}, \mathtt{H}_{\mathrm{P}}$ is the “essence” of a transformation of that type (as indicated by the subscripts $S$, $A$, $P$).
+            \bigbreak \noindent 
+            $\mathtt{H}_{\mathrm{P}}$ (2 dof) moves the line at infinity; $\mathtt{H}_{\mathrm{A}}$ (2 dof) affects the affine properties, but does not move the line at infinity; and finally, $\mathtt{H}_{\mathrm{S}}$ is a general similarity transformation (4 dof) which does not affect the affine or projective properties. The transformation $\mathtt{H}_{\mathrm{P}}$ is an elation
+            \bigbreak \noindent 
+            For example, The projective transformation 
+            \[
+                \mathtt{H} = \begin{bmatrix} 
+                    1.707 & 0.586 & 1.0 \\ 
+                    2.707 & 8.242 & 2.0 \\ 
+                    1.0 & 2.0 & 1.0 
+                \end{bmatrix}
+            \] 
+            may be decomposed as 
+            \[
+                \mathtt{H} = \begin{bmatrix} 
+                    2\cos 45^{\circ} & -2\sin 45^{\circ} & 1 \\ 
+                    2\sin 45^{\circ} & 2\cos 45^{\circ} & 2 \\ 
+                    0 & 0 & 1 
+                \end{bmatrix} 
+                \begin{bmatrix} 
+                    0.5 & 1 & 0 \\ 
+                    0 & 2 & 0 \\ 
+                    0 & 0 & 1 
+                \end{bmatrix} 
+                \begin{bmatrix} 
+                    1 & 0 & 0 \\ 
+                    0 & 1 & 0 \\ 
+                    1 & 2 & 1 
+                \end{bmatrix}
+            \]
+            This decomposition can be employed when the objective is to only partially determine the transformation. For example, if one wants to measure length ratios from the perspective image of a plane, then it is only necessary to determine (rectify) the transformation up to a similarity.
+            \bigbreak \noindent 
+            Taking the inverse of $\mathtt{H}$ in (2.16) gives $\mathtt{H}^{-1} = \mathtt{H}_{\mathrm{P}}^{-1} \mathtt{H}_{\mathrm{A}}^{-1} \mathtt{H}_{\mathrm{S}}^{-1}$. Since $\mathtt{H}_{\mathrm{P}}^{-1}$, $\mathtt{H}_{\mathrm{A}}^{-1}$ and $\mathtt{H}_{\mathrm{S}}^{-1}$ are still projective, affine and similarity transformations respectively, a general projective transformation may also be decomposed in the form
+            \[
+                \mathtt{H} = \mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}}\mathtt{H}_{\mathrm{S}} = 
+                \begin{pmatrix}
+                    \mathtt{I} & \mathbf{0} \\
+                    \mathbf{v}^{\mathsf{T}} & 1
+                \end{pmatrix}
+                \begin{pmatrix}
+                    \mathtt{K} & \mathbf{0} \\
+                    \mathbf{0}^{\mathsf{T}} & 1
+                \end{pmatrix}
+                \begin{pmatrix}
+                    s\mathtt{R} & \mathbf{t} \\
+                    \mathbf{0}^{\mathsf{T}} & 1
+                \end{pmatrix}
+            \]
+            Note that the actual values of K, R, $\mathbf{t}$ and $\mathbf{v}$ will be different from the previous decomposition
+
+        \item \textbf{Perspective collineation}: A perspective collineation (also called a central collineation) is a projective transformation (a collineation) of a projective plane onto itself that leaves every point on a fixed line—called the axis—unchanged, and every line passing through a fixed point—called the center—invariant. In short, each point and its image line up along a ray through the center, while corresponding lines meet along the axis.
+        \item \textbf{The number of invariants}: The question naturally arises as to how many invariants there are for a given geometric configuration under a particular transformation. First the term “number” needs to be made more precise, for if a quantity is invariant, such as length under Euclidean transformations, then any function of that quantity is invariant. Consequently, we seek a counting argument for the number of functionally independent invariants. By considering the number of transformation parameters that must be eliminated in order to form an invariant, it can be seen that
+        \item \textbf{Result 2.16}: The number of functionally independent invariants is equal to, or greater than, the number of degrees of freedom of the configuration less the number of degrees of freedom of the transformation.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/15.png}
+            \bigbreak \noindent 
+            For example, a configuration of four points in general position has 8 degrees of freedom (2 for each point), and so 4 similarity, 2 affinity and zero projective invariants since these transformations have respectively 4, 6 and 8 degrees of freedom.
+        \item \textbf{The projective geometry of 1D}: 
+            The development of the projective geometry of a line, $\mathbb{P}^1$, proceeds in much the same way as that of the plane. A point $\mathbf{x}$ on the line is represented by homogeneous coordinates $(x_{1}, x_{2})^{\mathsf{T}}$, and a point for which $x_{2}=0$ is an ideal point of the line. We will use the notation $\bar{\mathbf{x}}$ to represent the 2-vector $(x_{1}, x_{2})^{\mathsf{T}}$. A projective transformation of a line is represented by a $2\times 2$ homogeneous matrix,
+            \[
+                \bar{\mathbf{x}}' = \mathtt{H}_{2\times 2}\bar{\mathbf{x}}
+            \]
+            and has 3 degrees of freedom corresponding to the four elements of the matrix less one for overall scaling. A projective transformation of a line may be determined from three corresponding points
+            \bigbreak \noindent 
+            You need three points because homogeneous equality only fixes the ratio of coordinates, meaning each point pair gives you just 1 independent equation instead of 2.
+            \bigbreak \noindent 
+            Two homogeneous vectors represent the same point if they differ by a non-zero scalar multiple \(\lambda \):
+            \begin{align*}
+                \left(\begin{matrix}x_{1}^{\prime }\\ x_{2}^{\prime }\end{matrix}\right)=\lambda \left(\begin{matrix}h_{11}&h_{12}\\ h_{21}&h_{22}\end{matrix}\right)\left(\begin{matrix}x_{1}\\ x_{2}\end{matrix}\right)
+            .\end{align*}
+            When you plug in a single point correspondence \(\bar{\mathbf{x}} \leftrightarrow \bar{\mathbf{x}}'\), you get two component equations, plus an unknown scale factor \(\lambda _{i}\) unique to that point:
+            \begin{enumerate}
+                \item \(x_1' = \lambda_i (h_{11}x_1 + h_{12}x_2)\)
+                \item \(x_2' = \lambda_i (h_{21}x_1 + h_{22}x_2)\)
+            \end{enumerate}
+            Because each point introduces its own unknown \(\lambda _{i}\), you have to eliminate it to relate the matrix entries directly to the coordinates.
+            \bigbreak \noindent 
+            Divide the first equation by the second 
+            \begin{align*}
+                \frac{x_{1}^{\prime }}{x_{2}^{\prime }}=\frac{h_{11}x_{1}+h_{12}x_{2}}{h_{21}x_{1}+h_{22}x_{2}}
+            .\end{align*}
+            This leaves you with one linear constraint on the entries of \(\mathtt{H}\):
+            \begin{align*}
+                x_{2}^{\prime }(h_{11}x_{1}+h_{12}x_{2})-x_{1}^{\prime }(h_{21}x_{1}+h_{22}x_{2})=0
+            .\end{align*}
+            If you keep the \(\lambda _{i}\) variables in the system, 2 points give 4 equations, but you now have 6 unknowns (\(h_{11}, h_{12}, h_{21}, h_{22}, \lambda_1, \lambda_2\)). With 3 points, you get 6 equations and 7 unknowns (\(h_{ij}\) plus \(\lambda_1, \lambda_2, \lambda_3\)), which solves the system uniquely up to the single overall scale factor of \(\mathtt{H}\).
+            \bigbreak \noindent 
+            You must include \(\lambda \) because homogeneous coordinates represent rays (equivalence classes of vectors), not single fixed vectors.
+            \bigbreak \noindent 
+            When you measure or write down a point \(\bar{\mathbf{x}}' = (x_1', x_2')^{\mathsf{T}}\) in projective space \(\mathbb{P}^{1}\), its representation is only defined up to an arbitrary non-zero scalar. For example, the physical point \(x = 3\) on a 1D line is typically written as \((3, 1)^{\mathsf{T}}\), while \((6, 2)^{\mathsf{T}}\) and \((-15, -5)^{\mathsf{T}}\) represent the exact same point.
+            \bigbreak \noindent 
+            When you apply the matrix \(\mathtt{H}\) to an input vector \(\={\mathbf{x}}\), the matrix-vector product outputs some valid homogeneous representative of the transformed point—not necessarily the specific one you wrote down as \(\={\mathbf{x}}^{\prime }\).
+            \bigbreak \noindent 
+            You might write the target point with its second coordinate normalized to \(1\):
+            \begin{align*}
+                \={\mathbf{x}}^{\prime }=\left(\begin{matrix}x^{\prime }\\ 1\end{matrix}\right)
+            .\end{align*}
+            What the matrix actually produces: Multiplying \(\mathtt{H}\bar{\mathbf{x}}\) generally produces a non-unit second coordinate:
+            \begin{align*}
+                \mathtt{H}\={\mathbf{x}}=\left(\begin{matrix}h_{11}x_{1}+h_{12}x_{2}\\ h_{21}x_{1}+h_{22}x_{2}\end{matrix}\right)=\left(\begin{matrix}\tilde{x}_{1}\\ \tilde{x}_{2}\end{matrix}\right)
+            .\end{align*}
+            Because \(\tilde{x}_{2}\) is rarely equal to \(1\), strict vector equality (\(\bar{\mathbf{x}}' = \mathtt{H}\bar{\mathbf{x}}\)) fails. Instead, the two vectors are projectively equivalent (they lie on the same ray through the origin in \(\mathbb{R}^{2}\)), which means one is a scalar multiple \(\lambda \) of the other:
+            \begin{align*}
+                {\mathbf{x}}^{\prime }=\lambda \mathtt{H}\={\mathbf{x}}\quad \text{where}\quad \lambda =\frac{1}{\tilde{x}_{2}}
+            .\end{align*}
+            Hartley and Zisserman omit \(\lambda \) because in projective geometry, the equals sign (\(=\)) between homogeneous vectors is defined by convention to mean equality up to a non-zero scalar factor.
+            \bigbreak \noindent 
+            When writing equations involving homogeneous coordinates (\(\={\mathbf{x}}\) or \(\mathbf{x}\)), the symbol \(=\) actually denotes projective equivalence (often written as \(\sim \) or \(\equiv \) in other math texts):
+            \begin{align*}
+                {\mathbf{x}}^{\prime }=\mathtt{H}_{2\times 2}\={\mathbf{x}}\quad \iff \quad \={\mathbf{x}}^{\prime }\sim \mathtt{H}_{2\times 2}\={\mathbf{x}}
+            .\end{align*}
+            When you transition from abstract projective geometry to writing down concrete component equations to solve for numbers, you must re-introduce the explicit scalar \(\lambda \) (or eliminate it via cross-products/ratios) because standard vector algebra in \(\mathbb{R}^{2}\) requires exact component-by-component equality.
+        \item \textbf{The cross ratio}: The cross ratio is the basic projective invariant of $\mathbb{P}^{1}$. Given 4 points $\bar{\mathbf{x}}_{i}$ the cross ratio is defined as
+            \begin{align*}
+                \mathrm{Cross}(\bar{\mathbf{x}}_{1} \hookrightarrow \bar{\mathbf{x}}_{2} \hookrightarrow \bar{\mathbf{x}}_{3} \hookrightarrow \bar{\mathbf{x}}_{4}) = \frac{|\bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{2}||\bar{\mathbf{x}}_{3}\bar{\mathbf{x}}_{4}|}{|\bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{3}||\bar{\mathbf{x}}_{2}\bar{\mathbf{x}}_{4}|}
+            .\end{align*}
+            \begin{enumerate}
+                \item[(i)] The value of the cross ratio is not dependent on which particular homogeneous representative of a point $\bar{\mathbf{x}}_{i}$ is used, since the scale cancels between numerator and denominator.
+                \item[(ii)] If each point $\bar{\mathbf{x}}_{i}$ is a finite point and the homogeneous representative is chosen such that $x_{2}=1$, then $|\bar{\mathbf{x}}_{i}\bar{\mathbf{x}}_{j}|$ represents the signed distance from $\bar{\mathbf{x}}_{i}$ to $\bar{\mathbf{x}}_{j}$.
+                \item[(iii)] The definition of the cross ratio is also valid if one of the points $\bar{\mathbf{x}}_{i}$ is an ideal point.
+                \item[(iv)] The value of the cross ratio is invariant under any projective transformation of the line: if $\bar{\mathbf{x}}'=\mathtt{H}_{2\times 2}\bar{\mathbf{x}}$ then
+                    \[
+                        \mathrm{Cross}(\bar{\mathbf{x}}_{1}', \bar{\mathbf{x}}_{2}', \bar{\mathbf{x}}_{3}', \bar{\mathbf{x}}_{4}') = \mathrm{Cross}(\bar{\mathbf{x}}_{1}, \bar{\mathbf{x}}_{2}, \bar{\mathbf{x}}_{3}, \bar{\mathbf{x}}_{4})
+                    \]
+            \end{enumerate}
+            Under a projective transformation of the plane, a 1D projective transformation is induced on any line in the plane.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/16.png}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2120,6 +2353,59 @@
                 x^{\prime} = H_{A}x = \begin{pmatrix} A & t \\ 0^{T} & 1 \end{pmatrix}x
             \end{align*}
             with $A$ a $2\times 2$ non-singular matrix. A planar affine transformation has six degrees of freedom corresponding to the six matrix elements. The transformation can be computed from three point correspondences.
+        \item \textbf{Projective transformations}: It is a general non-singular linear transformation of homogeneous coordinates. This generalizes an affine transformation, which is the composition of a general non-singular linear transformation of inhomogeneous coordinates and a translation.
+            \begin{align*}
+                \mathbf{x}^{\prime} = H_{p}\mathbf{x} = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{v}^{T} & v \end{pmatrix}\mathbf{x}
+            .\end{align*}
+        \item \textbf{Foreshortening}: Foreshortening is a visual technique used in art and photography where an object or figure appears shorter than it actually is because it is angled toward or away from the viewer
+        \item \textbf{Singular value decomposition}: For any matrix $A \in \mathbb{R}^{m\times n}$:
+            \begin{align*}
+                A = U\Sigma V^{T}
+            \end{align*}
+            Where $U \in \mathbb{R}^{m\times m}, \Sigma \in \mathbb{R}^{m\times n}, V^{T} \in \mathbb{R}^{n\times n}$. 
+            \bigbreak \noindent 
+            $\Sigma$ is a diagonal matrix composed of the singular values of $A$ (decreasing), where
+            \begin{align*}
+                \sigma_{i} = \sqrt{\lambda_{i}(A^{T}A)} = \sqrt{\lambda_{i}(AA^{T})}
+            .\end{align*}
+        \item \textbf{Theorem}: Every matrix $A\in \mathbb{C}^{m\times n}$ has a SVD.
+            \begin{itemize}
+                \item Singular values $\left\{\sigma_{j}\right\}$ are uniquely determined, and if $A$ is square, $\sigma_{j}$ are distinct
+                \item $\left\{\mathbf{u}_{j}\right\}$ and $\left\{\mathbf{v}_{i}\right\} $ are also unique up to a complex sign
+            \end{itemize}
+        \item \textbf{Isometries, similarities, affinities, and homographies}:
+            \begin{itemize}
+                \item \textbf{Isometries}: 3 degrees of freedom with the usual Euclidean invariants
+                    \begin{itemize}
+                        \item Angles 
+                        \item Distance
+                        \item Area
+                        \item Parallel lines
+                    \end{itemize}
+                \item \textbf{Similarities}: 4 degrees of freedom with invariants
+                    \begin{itemize}
+                        \item Angles
+                        \item Parallel lines
+                        \item Ratio of lengths and areas
+                    \end{itemize}
+                \item \textbf{Affinities}: 6 degrees of freedom with invariants
+                    \begin{itemize}
+                        \item Parallel lines
+                        \item Ratio of lengths of parallel line segments
+                        \item Ratio of area
+                    \end{itemize}
+                \item \textbf{Homographies}: 8 degrees of freedom with invariants
+                    \begin{itemize}
+                        \item Cross ratio of four collinear points
+                        \item Ratio of ratios
+                    \end{itemize}
+            \end{itemize}
+        \item \textbf{Decomposition of a projective transformation}: A projective transformation can be decomposed into a chain of transformations, where each matrix in the chain represents a transformation higher in the hierarchy than the previous one.
+            \begin{align*}
+                H = H_{S}H_{A}H_{P} = \begin{pmatrix} sR & \mathbf{t} \\ 0^{T} & 1 \end{pmatrix}\begin{pmatrix} K & 0 \\ 0^{T} & 1 \end{pmatrix}\begin{pmatrix} I & 0 \\ \mathbf{v}^{T} & v \end{pmatrix} = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{v}^{T} & v \end{pmatrix}
+            .\end{align*}
+            with $A$ a non-singular matrix given by $\mathtt{A}=sRK + \mathbf{t}\mathbf{v}^{T}$, and $K$ an upper-triangular matrix normalized as $det K = 1$. This decomposition is valid provided $v\ne 0$, and is unique if $s$ is chosen positive.
+        \item \textbf{Result 2.16}: The number of functionally independent invariants is equal to, or greater than, the number of degrees of freedom of the configuration less the number of degrees of freedom of the transformation.
 
 
 
