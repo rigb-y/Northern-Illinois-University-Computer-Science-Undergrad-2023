@@ -47,7 +47,7 @@
                 
            \vspace{0.8cm}
          
-           \includegraphics[width=0.4\textwidth]{tilde/niu/seal.png}
+           \includegraphics[width=0.4\textwidth]{~/niu/seal.png}
                 
            Computer Science \\
            Northern Illinois University\\
@@ -1672,7 +1672,7 @@
             \bigbreak \noindent 
             \(A^TA\) lets you compute the dot product of the transformed vectors \(Ax\) and \(Ay\) directly from the original vectors \(x\) and \(y\)
             \begin{align*}
-                \[ (Ax)\cdot(Ay)=(Ax)^T(Ay)=x^TA^TAy. \]
+                (Ax)\cdot(Ay)=(Ax)^T(Ay)=x^TA^TAy
             .\end{align*}
             Setting \(y=x\) gives \(\|Ax\|^2=x^TA^TAx\). The two copies of \(A\) appear because both vectors in the dot product have been transformed. The transpose comes from turning \(Ax\) into a row vector, \((Ax)^T=x^TA^T\).
             \bigbreak \noindent 
@@ -2252,7 +2252,7 @@
             When you transition from abstract projective geometry to writing down concrete component equations to solve for numbers, you must re-introduce the explicit scalar \(\lambda \) (or eliminate it via cross-products/ratios) because standard vector algebra in \(\mathbb{R}^{2}\) requires exact component-by-component equality.
         \item \textbf{The cross ratio}: The cross ratio is the basic projective invariant of $\mathbb{P}^{1}$. Given 4 points $\bar{\mathbf{x}}_{i}$ the cross ratio is defined as
             \begin{align*}
-                \mathrm{Cross}(\bar{\mathbf{x}}_{1} \hookrightarrow \bar{\mathbf{x}}_{2} \hookrightarrow \bar{\mathbf{x}}_{3} \hookrightarrow \bar{\mathbf{x}}_{4}) = \frac{|\bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{2}||\bar{\mathbf{x}}_{3}\bar{\mathbf{x}}_{4}|}{|\bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{3}||\bar{\mathbf{x}}_{2}\bar{\mathbf{x}}_{4}|}
+                \mathrm{Cross}(\bar{\mathbf{x}}_{1} , \bar{\mathbf{x}}_{2} , \bar{\mathbf{x}}_{3} , \bar{\mathbf{x}}_{4}) = \frac{|\bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{2}||\bar{\mathbf{x}}_{3}\bar{\mathbf{x}}_{4}|}{|\bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{3}||\bar{\mathbf{x}}_{2}\bar{\mathbf{x}}_{4}|}
             .\end{align*}
             \begin{enumerate}
                 \item[(i)] The value of the cross ratio is not dependent on which particular homogeneous representative of a point $\bar{\mathbf{x}}_{i}$ is used, since the scale cancels between numerator and denominator.
@@ -2266,6 +2266,302 @@
             Under a projective transformation of the plane, a 1D projective transformation is induced on any line in the plane.
             \bigbreak \noindent 
             \fig{.4}{./figures/16.png}
+        \item \textbf{Invariant result}: The value of the cross ratio is invariant under any projective transformation of the line: if $\bar{\mathbf{x}}'=\mathtt{H}_{2\times 2}\bar{\mathbf{x}}$ then
+            \[
+                \mathrm{Cross}(\bar{\mathbf{x}}_{1}', \bar{\mathbf{x}}_{2}', \bar{\mathbf{x}}_{3}', \bar{\mathbf{x}}_{4}') = \mathrm{Cross}(\bar{\mathbf{x}}_{1}, \bar{\mathbf{x}}_{2}, \bar{\mathbf{x}}_{3}, \bar{\mathbf{x}}_{4})
+            \]
+            \textbf{\textit{Proof}}: Consider 
+            \begin{align*}
+                \text{Cross}(\bar{\mathbf{x}}_{1}, \bar{\mathbf{x}}_{2}, \bar{\mathbf{x}}_{3}, \bar{\mathbf{x}}_{4}) = \frac{\left\lvert \bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{2} \right\rvert\left\lvert \bar{\mathbf{x}}_{3}\bar{\mathbf{x}}_{4} \right\rvert}{\left\lvert \bar{\mathbf{x}}_{1}\bar{\mathbf{x}}_{3} \right\rvert \left\lvert \bar{\mathbf{x}}_{2}\bar{\mathbf{x}}_{4}\right\rvert}
+            \end{align*}
+            and the homography
+            \begin{align*}
+                \bar{\mathbf{x}}^{\prime} = H\bar{\mathbf{x}}
+            .\end{align*}
+            The cross ratio then becomes
+            \begin{align*}
+                \text{Cross}(\bar{\mathbf{x}}_{1}^{\prime}, \bar{\mathbf{x}}_{2}^{\prime}, \bar{\mathbf{x}}_{3}^{\prime}, \bar{\mathbf{x}}_{4}^{\prime}) &= \text{Cross}(H\bar{\mathbf{x}}_{1}, H\bar{\mathbf{x}}_{2}, H\bar{\mathbf{x}}_{3}, H\bar{\mathbf{x}}_{4}) \\
+                                                                                                                                                         &= \frac{\left\lvert H\bar{\mathbf{x}}_{1}H\bar{\mathbf{x}}_{2} \right\rvert\left\lvert H\bar{\mathbf{x}}_{3}H\bar{\mathbf{x}}_{4} \right\rvert}{\left\lvert H\bar{\mathbf{x}}_{1}H\bar{\mathbf{x}}_{3} \right\rvert \left\lvert H\bar{\mathbf{x}}_{2}H\bar{\mathbf{x}}_{4}\right\rvert} 
+                = \frac{\det\begin{pmatrix} H\bar{\mathbf{x}}_{1} & H\bar{\mathbf{x}}_{2} \end{pmatrix}\det\begin{pmatrix} H\bar{\mathbf{x}}_{3} & H\bar{\mathbf{x}}_{4} \end{pmatrix}}{\det\begin{pmatrix} H\bar{\mathbf{x}}_{1} & H\bar{\mathbf{x}}_{3} \end{pmatrix} \det\begin{pmatrix} H\bar{\mathbf{x}}_{2} & H\bar{\mathbf{x}}_{4}\end{pmatrix}}  \\
+                                                                  &= \frac{\det\begin{pmatrix} H(\bar{\mathbf{x}}_{1} & \bar{\mathbf{x}}_{2}) \end{pmatrix}\det\begin{pmatrix} H(\bar{\mathbf{x}}_{3} & \bar{\mathbf{x}}_{4}) \end{pmatrix}}{\det\begin{pmatrix} H(\bar{\mathbf{x}}_{1} & \bar{\mathbf{x}}_{3}) \end{pmatrix} \det\begin{pmatrix} H(\bar{\mathbf{x}}_{2} & \bar{\mathbf{x}}_{4})\end{pmatrix}}  
+                = \frac{\det(H)\det\begin{pmatrix} \bar{\mathbf{x}}_{1} & \bar{\mathbf{x}}_{2} \end{pmatrix}\det(H)\det\begin{pmatrix} \bar{\mathbf{x}}_{3} & \bar{\mathbf{x}}_{4} \end{pmatrix}}{\det(H)\det\begin{pmatrix} \bar{\mathbf{x}}_{1} & \bar{\mathbf{x}}_{3} \end{pmatrix} \det(H)\det\begin{pmatrix} \bar{\mathbf{x}}_{2} & \bar{\mathbf{x}}_{4}\end{pmatrix}}   \\
+                                                                        &= \frac{\det\begin{pmatrix} \bar{\mathbf{x}}_{1} & \bar{\mathbf{x}}_{2} \end{pmatrix}\det\begin{pmatrix} \bar{\mathbf{x}}_{3} & \bar{\mathbf{x}}_{4} \end{pmatrix}}{\det\begin{pmatrix} \bar{\mathbf{x}}_{1} & \bar{\mathbf{x}}_{3} \end{pmatrix} \det\begin{pmatrix} \bar{\mathbf{x}}_{2} & \bar{\mathbf{x}}_{4}\end{pmatrix}}  
+                                                                        =\text{Cross}(\bar{\mathbf{x}}_{1}, \bar{\mathbf{x}}_{2}, \bar{\mathbf{x}}_{3}, \bar{\mathbf{x}}_{4})
+            .\end{align*}
+            $\endpf$
+        \item \textbf{Concurrent lines}: Concurrent lines are three or more lines in a plane or space that cross at the exact same single point, called the point of concurrency
+            \bigbreak \noindent 
+            A configuration of concurrent lines is dual to collinear points on a line. This means that concurrent lines on a plane also have the geometry $P^{1}$. In particular four concurrent lines have a cross ratio
+            \bigbreak \noindent 
+            Two crossing lines are simply called intersecting lines—it takes at least three lines meeting at one spot to be concurrent. Parallel lines never meet, so they aren't concurrent.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/17.png}
+            \bigbreak \noindent 
+            Note how figure 2.9b may be thought of as representing projection of points in $P^{2}$ into a 1-dimensional image. In particular, if $\mathbf{c}$ represents a camera centre, and the line $\mathbf{\ell}$ represents an image line (1D analogue of the image plane), then the points $\bar{\mathbf{x}}_{i}$ are the projections of points $\mathbf{x}_{i}$ into the image. The cross ratio of the points $\bar{\mathbf{x}}_{i}$ characterizes the projective configuration of the four image points. Note that the actual position of the image line is irrelevant as far as the projective configuration of the four image points is concerned – different choices of image line give rise to projectively equivalent configurations of image points.
+        \item \textbf{Topology of the projective plane}: We have seen that the projective plane $\mathbb{P}^2$ may be thought of as the set of all homogeneous $3$-vectors. A vector of this type $\mathbf{x} = (x_1, x_2, x_3)^{\mathsf{T}}$ may be normalized by multiplication by a non-zero factor so that $x_1^2 + x_2^2 + x_3^2 = 1$.
+            \bigbreak \noindent 
+            Recall that 
+            \begin{align*}
+                (x_{1}, x_{2}, x _{3})^{T} = \left(\frac{x_{1}}{x_{3}}, \frac{x_{2}}{x_{3}}, 1\right)^{T}
+            .\end{align*}
+            Now, consider the norm
+            \begin{align*}
+                \norm{\left(\frac{x_{1}}{x_{3}}, \frac{x_{2}}{x_{3}}, 1\right)^{T}} &= \left(\frac{x_{1}}{x_{3}}\right)^{2} + \left(\frac{x_{2}}{x_{3}}\right)^{2} + 1^{2} = k
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                \frac{x_{1}^{2}}{x_{3}^{2}} + \frac{x_{2}^{2}}{x_{3}^{2}} + 1 &= k \implies x_{1}^{2} + x_{2}^{2} + x_{3}^{2} = kx_{3}^{2}
+            .\end{align*}
+            Notice that we can choose $x_{3}$ such that
+            \begin{align*}
+                kx_{3}^{2} = 1
+            .\end{align*}
+            Hence, points satisfy
+            \begin{align*}
+                x_{1}^{2} + x_{2}^{2} + x_{3}^{2} = 1
+            .\end{align*}
+            Such a point lies on the unit sphere in $\mathbb{R}^3$. However, any vector $\mathbf{x}$ and $-\mathbf{x}$ represent the same point in $\mathbb{P}^2$, since they differ by a multiplicative factor, $-1$. Thus, there is a two-to-one correspondence between the unit sphere $S^2$ in $\mathbb{R}^3$ and the projective plane $\mathbb{P}^2$. The projective plane may be pictured as the unit sphere with opposite points identified. In this representation, a line in $\mathbb{P}^2$ is modelled as a great circle on the unit sphere (as ever, with opposite points identified). One may verify that any two distinct (non-antipodal) points on the sphere lie on exactly one great circle, and any two great circles intersect in one point (since antipodal points are identified).
+            \bigbreak \noindent 
+            Identifying antipodal points means treating a pair of opposite points on the sphere as a single point in \(\mathbb{P}^{2}\).
+            \bigbreak \noindent 
+            In the language of topology, the sphere $S^{2}$ is a 2-sheeted covering space of $\mathbb{P}^{2}$. This implies that $\mathbb{P}^{2}$ is not simply-connected, which means that there are loops in $\mathbb{P}^{2}$ which cannot be contracted to a point inside $\mathbb{P}^{2}$. To be technical, the fundamental group of $\mathbb{P}^{2}$ is the cyclic group of order 2.
+            \bigbreak \noindent 
+            In the model for the projective plane as a sphere with opposite points identified one may dispense with the lower hemisphere of $S^{2}$, since points in this hemisphere are the same as the opposite points in the upper hemisphere. In this case, $\mathbb{P}^{2}$ may be constructed from the upper hemisphere by identifying opposite points on the equator. Since the upper hemisphere of $S^{2}$ is topologically the same as a disk, $IP^{2}$ is simply a disk with opposite points on its boundary identified, or glued together. This is not physically possible. Constructing topological spaces by gluing the boundary of a disk is a common method in topology, and in fact any 2-manifold may be constructed in this way.
+            \bigbreak \noindent 
+            \fig{.5}{./figures/18.png}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/19.png}
+            \fc{Construction of a sphere with a sheet of paper}
+            \bigbreak \noindent 
+            A notable feature of the projective plane $\mathbb{P}^{2}$ is that it is non-orientable. This means that it is impossible to define a local orientation (represented for instance by a pair of oriented coordinate axes) that is consistent over the whole surface.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/20.png}
+        \item \textbf{Metric space and metric properties}: A metric space is a set of points paired with a metric (or distance function) that tells you how far apart any two points are. In math, it is usually written as an ordered pair \((M, d)\), where \(M\) is the set and \(d(x, y)\) gives the distance between points \(x\) and \(y\)
+            \bigbreak \noindent 
+            For a distance function \(d\) to count as a true metric, it must follow four basic rules for all points \(x\), \(y\), and \(z\) in the set
+            \begin{itemize}
+                \item \textbf{Non-negativity:} Distance is never negative (\(d(x, y) \ge 0\)).
+                \item \textbf{Identity of indiscernibles:} Distance is zero if and only if the two points are the exact same point (\(d(x, y) = 0 \iff x = y\)).
+                \item \textbf{Symmetry:} Distance going one way equals distance coming back (\(d(x, y) = d(y, x)\)).
+                \item \textbf{Triangle inequality:} Going straight from \(x\) to \(z\) is never longer than taking a detour through \(y\) (\(d(x, z) \le d(x, y) + d(y, z)\))
+            \end{itemize}
+            These four axioms are called the \textbf{metric properties}
+        \item \textbf{Topology of $\mathbb{P}^{1}$}: In a similar manner, the $1$-dimensional projective line may be identified as a $1$-sphere $S^{1}$ (that is, a circle) with opposite points identified. If we omit the lower half of the circle, as being duplicated by the top half, then the top half of a circle is topologically equivalent to a line segment. Thus $\mathbb{P}^1$ is topologically equivalent to a line segment with the two endpoints identified -- namely a circle, $S^{1}$.
+        \item \textbf{Recovery of affine and metric properties from images}: We return to the example of projective rectification where the aim was to remove the projective distortion in the perspective image of a plane to the extent that similarity properties (angles, ratios of lengths) could be measured on the original plane. In that example the projective distortion was completely removed by specifying the position of four reference points on the plane (a total of 8 degrees of freedom), and explicitly computing the transformation mapping the reference points to their images. In fact this overspecifies the geometry – a projective transformation has only 4 degrees of freedom more than a similarity, so it is only necessary to specify 4 degrees of freedom (not 8) in order to determine metric properties. In projective geometry these 4 degrees of freedom are given physical substance by being associated with geometric objects: the line at infinity $\mathbf{\ell}_{\infty}$ (2 dof), and the two circular points (2 dof) on $\mathbf{\ell}_{\infty}$. This association is often a more intuitive way of reasoning about the problem than the equivalent description in terms of specifying matrices in the decomposition chain
+            \bigbreak \noindent 
+            When you take a perspective photo of a flat surface (like a tiled floor or a building facade), a general 2D projective transformation (homography, \(\mathbf{H}\)) maps the real-world plane to your image.
+            \begin{itemize}
+                \item \textbf{Full Homography (\(\mathbf{H}\)):} Has 8 degrees of freedom (a \(3 \times 3\) matrix up to scale). If you match 4 known points on the floor to 4 points in the photo (\(4 \text{ points} \times 2 \text{ coordinates} = 8\)), you solve for \(\mathbf{H}\) completely. This locks down the exact scale, rotation, and position of the floor.
+                \item \textbf{Similarity Transformation (\(\mathbf{H}_{S}\)):} Has 4 degrees of freedom (1 scale, 1 rotation, 2 translations). A similarity transformation preserves all metric properties: angles and ratios of lengths.
+            \end{itemize}
+            If your only goal is to measure angles (like checking if a corner is \(90^{\circ }\)) or ratios of lengths (like finding the aspect ratio of a window), you do not care about the overall scale, rotation, or position. You only need to remove the 4 degrees of freedom that distort angles and length ratios.
+            \bigbreak \noindent 
+            As you recall from the matrix decomposition chain (\(\mathbf{H} = \mathbf{H}_S \mathbf{H}_A \mathbf{H}_P\)), those 4 extra degrees of freedom split cleanly into two stages:
+            \begin{enumerate}
+                \item \textbf{Pure Projective Distortion (\(\mathbf{H}_{P}\) — 2 dof):} This is the "foreshortening" or perspective convergence (e.g., parallel train tracks appearing to meet at a vanishing point).
+                \item \textbf{Affine Distortion (\(\mathbf{H}_{A}\) — 2 dof):} Even after parallel lines are made parallel again, the image is still stretched or sheared (e.g., a square tile looks like a parallelogram or a rectangle).
+            \end{enumerate}
+            In the following it is shown that the projective distortion may be removed once the image of $\mathbf{\ell}_{\infty }$ is specified, and the affine distortion removed once the image of the circular points is specified. Then the only remaining distortion is a similarity
+        \item \textbf{Inverse of the affine transformation matrix $H_{A}$}: Consider
+            \begin{align*}
+                H_{A} = \begin{pmatrix} A & \mathbf{t} \\ 0^{T} & 1 \end{pmatrix}
+            .\end{align*}
+            We require
+            \begin{align*}
+                H_{A}^{-1}H_{A} = \begin{pmatrix} I & \mathbf{0} \\ \mathbf{0}^{T} & 1 \end{pmatrix}
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                \begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix}\begin{pmatrix} A & \mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix} = \begin{pmatrix} I & \mathbf{0} \\ \mathbf{0}^{T} & 1 \end{pmatrix}
+            .\end{align*}
+            Hence,
+            \begin{align*}
+                \begin{pmatrix} \alpha \\ \gamma \end{pmatrix}A + \begin{pmatrix} \beta \\ \delta \end{pmatrix}\mathbf{0}^{T} &= \begin{pmatrix} I \\ 0 \end{pmatrix}, \\
+                \begin{pmatrix} \alpha \\ \gamma \end{pmatrix}\mathbf{t} + \begin{pmatrix} \beta \\ \delta \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+            ,\end{align*}
+            and we see
+            \begin{align*}
+                \alpha A &= I = \implies \alpha = A^{-1}, \quad \gamma = 0 \\
+                -\alpha\mathbf{t} &= \beta \implies -A^{-1}\mathbf{t} = \beta, \quad (0)\mathbf{t} + \delta = 1 \implies \delta = 1
+            .\end{align*}
+            We therefore have that
+            \begin{align*}
+                H_{A}^{-1} = \begin{pmatrix} A^{-1} & -A^{1}\mathbf{t} \\ \mathbf{0}^{T} & 1\end{pmatrix}
+            .\end{align*}
+            Note that for an isometry,
+            \begin{align*}
+                H_{E}^{-1} = \begin{pmatrix} R^{T} & -R^{T}\mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix}
+            ,\end{align*}
+            since $R^{T} = R^{-1}$.
+        \item \textbf{The line at infinity}: Under a projective transformation ideal points may be mapped to finite points (2.15), and consequently $\mathbf{\ell}_{\infty }$ is mapped to a finite line. However, if the transformation is an affinity, then $\mathbf{\ell}_{\infty }$ is not mapped to a finite line
+            \begin{align*}
+                \mathbf{\ell}_{\infty}' = \mathsf{H}_{\mathrm{A}}^{-\mathsf{T}} \mathbf{\ell}_{\infty} = \begin{pmatrix} \mathsf{A}^{-\mathsf{T}} & \mathbf{0} \\ -\mathbf{t}^{\mathsf{T}} \mathsf{A}^{-\mathsf{T}} & 1 \end{pmatrix} \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} = \mathbf{\ell}_{\infty}
+            .\end{align*}
+            The converse is also true, i.e. an affine transformation is the most general linear transformation that fixes $\mathbf{\ell}_{\infty}$, and may be seen as follows. We require that a point at infinity, say $\mathbf{x}=(1, 0, 0)^{\mathsf{T}}$, be mapped to a point at infinity. This requires that $h_{31}=0$. Similarly, $h_{32}=0$, so the transformation is an affinity.
+        \item \textbf{Result 2.17}. The line at infinity, $\mathbf{\ell}_{\infty }$, is a fixed line under the projective transformation H if and only if H is an affinity.
+            \bigbreak \noindent 
+            However, $\mathbf{\ell}_{\infty}$ is not fixed pointwise under an affine transformation
+            \bigbreak \noindent 
+            Recall
+            \begin{align*}
+                \begin{pmatrix} A & \mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix}\begin{pmatrix} x_{1} \\ x_{2} \\ 0 \end{pmatrix} = \begin{pmatrix} A\begin{pmatrix} x_{1} \\ x_{2} \end{pmatrix} \\ 0 \end{pmatrix}
+            .\end{align*}
+            Thus, under an affinity a point on $\mathbf{\ell}_{\infty }$ (an ideal point) is mapped to a point on $\mathbf{\ell}_{\infty }$, but it is not the same point unless $\mathbf{A}(x_{1}, x_{2})^{\mathsf{T}} = k(x_{1}, x_{2})^{\mathsf{T}}$. It will now be shown that identifying $\mathbf{\ell}_{\infty}$ allows the recovery of affine properties (parallelism, ratio of areas).
+        \item \textbf{Recovery of affine properties from images}: Once the imaged line at infinity is identified in an image of a plane, it is then possible to make affine measurements on the original plane. For example, lines may be identified as parallel on the original plane if the imaged lines intersect on the imaged $\mathbf{\ell}_{\infty }$. This follows because parallel lines on the Euclidean plane intersect on $\mathbf{\ell}_{\infty }$, and after a projective transformation the lines still intersect on the imaged $\mathbf{\ell}_{\infty }$ since intersections are preserved by projectivities. 
+            \bigbreak \noindent 
+            Similarly, once $\mathbf{\ell}_{\infty }$ is identified a length ratio on a line may be computed from the cross ratio of the three points specifying the lengths together with the intersection of the line with $\mathbf{\ell}_{\infty }$ (which provides the fourth point for the cross ratio), and so forth.
+            \bigbreak \noindent 
+            However, a less tortuous path which is better suited to computational algorithms is simply to transform the identified $\mathbf{\ell}_{\infty }$ to its canonical position of $\mathbf{\ell}_{\infty }=(0, 0, 1)^{\mathsf{T}}$. The (projective) matrix which achieves this transformation can be applied to every point in the image in order to affinely rectify the image, i.e. after the transformation, affine measurements can be made directly from the rectified image.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/21.png}
+            \bigbreak \noindent 
+            If the imaged line at infinity is the line $\mathbf{\ell}=(l_{1}, l_{2}, l_{3})^{\mathsf{T}}$, then provided $l_{3}\ne 0$ a suitable projective point transformation which will map $\mathbf{\ell}$ back to $\mathbf{\ell}_{\infty }=(0, 0, 1)^{\mathsf{T}}$ is
+            \begin{align*}
+                \mathtt{H}=\mathtt{H}_{\mathrm{A}}\begin{bmatrix}1&0&0\\0&1&0\\l_{1}&l_{2}&l_{3}\end{bmatrix}
+            .\end{align*}
+            Let's isolate the right-hand matrix in your formula and call it \(\mathtt{H}_{\mathrm{P}}\):
+            \begin{align*}
+                \mathtt{H}_{\mathrm{P}}=\left[\begin{matrix}1&0&0\\ 0&1&0\\ l_{1}&l_{2}&l_{3}\end{matrix}\right]
+            .\end{align*}
+            To see where \(\mathtt{H}_{\mathrm{P}}\) sends the imaged line \(\mathbf{\ell} = (l_1, l_2, l_3)^{\mathsf{T}}\), we compute \(\mathbf{\ell}' = \mathtt{H}_{\mathrm{P}}^{-\mathsf{T}}\mathbf{\ell}\).
+            \bigbreak \noindent 
+            Rather than inverting \(\mathtt{H}_{\mathrm{P}}\) directly, it is much easier to check the equivalent relation \(\mathtt{H}_{\mathrm{P}}^{\mathsf{T}}\mathbf{\ell}' = \mathbf{\ell}\) using the target line \(\mathbf{\ell}' = \mathbf{\ell}_{\infty} = (0, 0, 1)^{\mathsf{T}}\):
+            \begin{align*}
+                \mathtt{H}_{\mathrm{P}}^{\mathsf{T}}\mathbf{\ell }_{\infty }=\left[\begin{matrix}1&0&l_{1}\\ 0&1&l_{2}\\ 0&0&l_{3}\end{matrix}\right]\left[\begin{matrix}0\\ 0\\ 1\end{matrix}\right]=\left[\begin{matrix}l_{1}\\ l_{2}\\ l_{3}\end{matrix}\right]=\mathbf{\ell }
+            .\end{align*}
+            Because \(\mathtt{H}_{\mathrm{P}}^{\mathsf{T}}\mathbf{\ell}_{\infty} = \mathbf{\ell}\), multiplying both sides by \(\mathtt{H}_{\mathrm{P}}^{-\mathsf{T}}\) proves that:
+            \begin{align*}
+                \mathtt{H}_{\mathrm{P}}^{-\mathsf{T}}\mathbf{\ell }=\mathbf{\ell }_{\infty }
+            .\end{align*}
+            The matrix \(\mathtt{H}_{\mathrm{P}}\) maps the imaged line at infinity \(\mathbf{\ell }\) directly back to \((0, 0, 1)^{\mathsf{T}}\).
+            \bigbreak \noindent 
+            Notice that \(\mathtt{H}_{\mathrm{P}}\) alone is enough to send \(\mathbf{\ell }\) back to \(\mathbf{\ell }_{\infty }\). Why, then, is it multiplied on the left by an arbitrary affine transformation \(\mathtt{H}_{\mathrm{A}}\)
+            \bigbreak \noindent 
+            If we apply \(\mathtt{H}_{\mathrm{A}}\) to \(\mathbf{\ell }_{\infty }\) (using \(\mathtt{H}_{\mathrm{A}}^{\mathsf{T}}\mathbf{\ell}_{\infty}\)), we get:
+            \begin{align*}
+                \mathtt{H}_{\mathrm{A}}^{\mathsf{T}}\mathbf{\ell }_{\infty }=\left[\begin{matrix}\mathtt{A}^{\mathsf{T}}&\mathbf{0}\\ \mathbf{t}^{\mathsf{T}}&1\end{matrix}\right]\left[\begin{matrix}0\\ 0\\ 1\end{matrix}\right]=\left[\begin{matrix}0\\ 0\\ 1\end{matrix}\right]=\mathbf{\ell }_{\infty }
+            .\end{align*}
+            Because every affine transformation fixes \(\mathbf{\ell }_{\infty }\) as a set, multiplying \(\mathtt{H}_{\mathrm{P}}\) by any \(\mathtt{H}_{\mathrm{A}}\) still maps \(\mathbf{\ell} \mapsto \mathbf{\ell}_{\infty}\):
+            \bigbreak \noindent 
+            Just like \(+C\) represents the family of functions that vanish under differentiation, \(\mathtt{H}_{\mathrm{A}}\) represents the family of transformations that leave \(\mathbf{\ell }_{\infty }\) unchanged.
+            \bigbreak \noindent 
+            \textbf{Note:} The matrix \(\mathtt{H}\) transforms points, not lines. If you multiply \(\mathtt{H}\mathbf{\ell}\) directly without the inverse transpose, the geometry breaks.
+            \bigbreak \noindent 
+            \(\mathtt{H} = \mathtt{H}_{\mathrm{A}}\mathtt{H}_{\mathrm{P}}\) is built to take homogeneous point coordinates \(\mathbf{x} = (x_1, x_2, x_3)^{\mathsf{T}}\) from the distorted image and map them to rectified point coordinates \(\mathbf{x}^{\prime }\):
+            \begin{align*}
+                \mathbf{x}^{\prime }=\mathtt{H}\mathbf{x}
+            .\end{align*}
+            To find where \(\mathtt{H}\) sends a line, you must use the dual transformation \(\mathbf{\ell}' = \mathtt{H}^{-\mathsf{T}}\mathbf{\ell}\) (which rearranges to \(\mathtt{H}^{\mathsf{T}}\mathbf{\ell}' = \mathbf{\ell}\)).
+            \bigbreak \noindent 
+            where $\mathtt{H}_{\mathrm{A}}$ is any affine transformation (the last row of H is $\mathbf{\ell}^{\mathsf{T}}$). One can verify that under the line transformation $\mathtt{H}^{-\mathsf{T}}(l_{1}, l_{2}, l_{3})^{\mathsf{T}}=(0, 0, 1)^{\mathsf{T}}=\mathbf{\ell}_{\infty }$
+        \item \textbf{Affine rectification}: In a perspective image of a plane, the line at infinity on the world plane is imaged as the vanishing line of the plane.
+            \bigbreak \noindent 
+            As illustrated in figure 2.13 the vanishing line $\mathbf{\ell}$ may be computed by intersecting imaged parallel lines. The image is then rectified by applying a projective warping such that $\mathbf{\ell}$ is mapped to its canonical position $\mathbf{\ell}_{\infty }=(0, 0, 1)^{\mathsf{T}}$
+            \bigbreak \noindent 
+            \fig{.4}{./figures/22.png}
+            \bigbreak \noindent 
+            This example shows that affine properties may be recovered by simply specifying a line (2 dof). It is equivalent to specifying only the projective component of the transformation decomposition chain.
+            \bigbreak \noindent 
+            Conversely if affine properties are known, these may be used to determine points and the line at infinity. This is illustrated in the following example.
+        \item \textbf{Computing a vanishing point from a length ratio}: Given two intervals on a line with a known length ratio, the point at infinity on the line may be determined. A typical case is where three points $\mathbf{a}'$, $\mathbf{b}'$ and $\mathbf{c}'$ are identified on a line in an image. Suppose a, $\mathbf{b}$ and $\mathbf{c}$ are the corresponding collinear points on the world line, and the length ratio $d(\mathbf{a}, \mathbf{b}):d(\mathbf{b}, \mathbf{c})=a:b$ is known (where $d(\mathbf{x}, \mathbf{y})$ is the Euclidean distance between the points $\mathbf{x}$ and $\mathbf{y}$). It is possible to find the vanishing point using the cross ratio.
+            \bigbreak \noindent 
+            Equivalently, one may proceed as follows:
+            \begin{enumerate}
+                \item[(i)] Measure the distance ratio in the image $d(\mathbf{a}', \mathbf{b}') : d(\mathbf{b}', \mathbf{c}') = a' : b'$.
+                \item[(ii)] Points $\mathbf{a}'$, $\mathbf{b}'$, $\text{and}$ $\mathbf{c}'$ may be represented as coordinates $0$, $a'$, $\text{and}$ $a' + b'$ in a coordinate frame on the line $\langle \mathbf{a}', \mathbf{b}', \mathbf{c}' \rangle$. For computational purposes these points are represented by homogeneous 2-vectors $(0, 1)^{\mathsf{T}}$, $(a', 1)^{\mathsf{T}}$, and $(a' + b', 1)^{\mathsf{T}}$. Similarly $\mathbf{a}$, $\mathbf{b}$, and $\mathbf{c}$ have coordinates $0$, $a$, and $a + b$ which may also be expressed as homogeneous vectors.
+                \item[(iii)] Relative to these coordinate frames, compute the 1D projective transformation $\mathtt{H}_{2 \times 2}$ $\mathrm{mapping}$ $\mathbf{a} \mapsto \mathbf{a}'$, $\mathbf{b} \mapsto \mathbf{b}'$, $\text{and}$ $\mathbf{c} \mapsto \mathbf{c}'$.
+                \item[(iv)] The image of the point at infinity with coordinates $(1, 0)^{\mathsf{T}}$ under $\mathtt{H}_{2 \times 2}$ is the vanishing point on the line $\langle \mathbf{a}', \mathbf{b}', \mathbf{c}' \rangle$.
+            \end{enumerate}
+            \bigbreak \noindent 
+            \fig{.5}{./figures/23.png}
+            A 1D projective transformation (\(\mathtt{H}_{2\times 2}\)) has 3 degrees of freedom (a \(2 \times 2\) matrix has 4 entries, minus 1 for overall scale).
+            \bigbreak \noindent 
+            To solve for those 3 unknowns, you must match 3 corresponding points between the world line and the image line:
+            \begin{itemize}
+                \item \textbf{First point (\(\mathbf{a}\)):} Sets the origin (\(0\)) on both lines.
+                \item \textbf{Second point (\(\mathbf{b}\)):} Sets the unit scale on both lines.
+                \item \textbf{Third point (\(\mathbf{c}\)):} Reveals the projective distortion (foreshortening).
+            \end{itemize}
+            If you only had two points (\(\mathbf{a}\) and \(\mathbf{b}\)), you could stretch or compress the rest of the line in infinitely many ways while keeping \(\mathbf{a}\) and \(\mathbf{b}\) fixed. Each different stretch would pull the point at infinity to a different spot in the image.
+            \bigbreak \noindent 
+            The third point (\(\mathbf{c}\)) locks this down. By comparing the true world ratio (\(a:b\)) to the foreshortened image ratio (\(a':b'\)), the math measures how aggressively distances are shrinking as the line recedes away from the camera.
+            \bigbreak \noindent 
+            You cannot do it with just the points because a point in 1D projective space has no built-in coordinate—distances are what give the points their numerical values.
+            \begin{itemize}
+                \item \textbf{On the real-world line:} You use the known real-world distances (\(a\) and \(b\)) to assign the 1D coordinates \(0\), \(a\), and \(a+b\).
+                \item \textbf{On the image line:} You measure the pixel distances between your three clicked points (\(a^{\prime }\) and \(b^{\prime }\)) to assign the 1D coordinates \(0\), \(a^{\prime }\), and \(a'+b'\).
+            \end{itemize}
+            Now you feed those six numbers into the projective transformation equations:
+            \begin{itemize}
+                \item \(\mathtt{H}_{2 \times 2} \begin{pmatrix} 0 \\ 1 \end{pmatrix} \sim \begin{pmatrix} 0 \\ 1 \end{pmatrix}\)
+                \item \(\mathtt{H}_{2 \times 2} \begin{pmatrix} a \\ 1 \end{pmatrix} \sim \begin{pmatrix} a' \\ 1 \end{pmatrix}\)
+                \item \(\mathtt{H}_{2 \times 2} \begin{pmatrix} a+b \\ 1 \end{pmatrix} \sim \begin{pmatrix} a'+b' \\ 1 \end{pmatrix}\)
+            \end{itemize}
+            With only two points, there are infinitely many possible vanishing points, so you cannot find a single answer.
+            \bigbreak \noindent 
+            A 1D projective transformation matrix \(\mathtt{H}_{2\times 2}\) has 3 degrees of freedom (3 unknown numbers to solve for):
+            \begin{align*}
+                \mathtt{H}_{2\times 2}=\left(\begin{matrix}h_{11}&h_{12}\\ h_{21}&1\end{matrix}\right)
+            .\end{align*}
+            Each corresponding point gives you 1 equation. 
+            \begin{itemize}
+                \item \textbf{Point \[\mathbf{a}\] (\(0 \mapsto 0\)):} Forces \(h_{12} = 0\). (1 unknown solved, 2 left).
+                \item \textbf{Point \[\mathbf{b}\] (\(a \mapsto a'\)):} Links \[h_{11}\] and \[h_{21}\] together: \(h_{11} = \frac{a'}{a}(h_{21}a + 1)\). (1 unknown left).
+            \end{itemize}
+            In homogeneous coordinates, point \(\mathbf{b}\) on the world line is \(\left(\begin{matrix}a\\ 1\end{matrix}\right)\), and its image \(\mathbf{b}^{\prime }\) is \(\left(\begin{matrix}a^{\prime }\\ 1\end{matrix}\right)\).
+            \bigbreak \noindent 
+            Multiply \(\mathtt{H}_{2\times 2}\) by \(\mathbf{b}\):
+            \begin{align*}
+                \left(\begin{matrix}h_{11}&0\\ h_{21}&1\end{matrix}\right)\left(\begin{matrix}a\\ 1\end{matrix}\right)=\left(\begin{matrix}h_{11}a+0\\ h_{21}a+1\end{matrix}\right)=\left(\begin{matrix}h_{11}a\\ h_{21}a+1\end{matrix}\right)
+            .\end{align*}
+            In 1D homogeneous coordinates, a vector \(\left(\begin{matrix}X\\ W\end{matrix}\right)\) represents the regular 1D coordinate \(x = \frac{X}{W}\).
+            \bigbreak \noindent 
+            Since this transformed point must land at \(a^{\prime }\) in the image, we divide the top entry by the bottom entry and set it equal to \(a^{\prime }\):
+            \begin{align*}
+                \frac{h_{11}a}{h_{21}a+1}=a^{\prime }
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                h_{11} = \frac{a^{\prime}}{a}(h_{21}a + 1)
+            .\end{align*}
+            If we don't convert to inhomogeneous, we must actually set 
+            \begin{align*}
+                \begin{pmatrix} h_{11}a \\ h_{21}a + 1 \end{pmatrix} = \lambda \begin{pmatrix} a^{\prime} \\ 1 \end{pmatrix} = \begin{pmatrix} \lambda a^{\prime} \\ \lambda \end{pmatrix}
+            .\end{align*}
+            Thus, letting $\lambda = h_{21}a + 1 $ yields
+            \begin{align*}
+                h_{11}a = \lambda a^{\prime} = a^{\prime}(h_{21}a  +1)
+            \end{align*}
+            as desired. In homogeneous coordinates, a matrix multiplication doesn't have to produce the exact vector \(\left(\begin{matrix}a^{\prime }\\ 1\end{matrix}\right)\)—it only has to produce a scalar multiple of it, \(\lambda \begin{pmatrix} a' \\ 1 \end{pmatrix}\).
+            \bigbreak \noindent 
+            Because projective points are equivalent up to scale (\(\sim \)), setting the components directly equal to \(a^{\prime }\) and \(1\) skips that unknown scale factor \(\lambda \) and accidentally forces the transformation to be purely affine (no perspective).
+            \bigbreak \noindent 
+            When you plug the point at infinity \((1, 0)^{\mathsf{T}}\) into this partially solved matrix, the vanishing point's coordinate in the image comes out to:
+            \begin{align*}
+                v^{\prime }=\frac{h_{11}}{h_{21}}=\frac{a^{\prime }}{a}\left(a+\frac{1}{h_{21}}\right)
+            .\end{align*}
+            You can place the vanishing point anywhere along the line (except right on top of \(\mathbf{a}^{\prime }\) or \(\mathbf{b}^{\prime }\)), and there will always be a valid projective transformation that still maps \(\mathbf{a} \mapsto \mathbf{a}'\) and \(\mathbf{b} \mapsto \mathbf{b}'\).
+            \bigbreak \noindent 
+            Imagine looking at two dots painted on a long straight road:
+            \begin{itemize}
+                \item If you look straight down at the road from a drone (no perspective tilt), the vanishing point is at infinity (\(h_{21} = 0\)).
+                \item If you crouch low to the ground looking down the road (extreme perspective tilt), the vanishing point drops close to your two dots (\(h_{21}\) is large).
+            \end{itemize}
+            A vanishing point is the specific finite pixel location in an image where the point at infinity of a 3D line lands.
+            \bigbreak \noindent 
+            In everyday terms, it is the dot on the horizon where parallel lines—like train tracks or the edges of a straight road—appear to meet and disappear.
+            \begin{itemize}
+                \item Every step you take puts you further down the 3D line.
+                \item In your camera's 2D image, each step looks smaller and moves closer to a specific spot on the horizon.
+                \item If you walked infinitely far down that road, your 3D position would reach the point at infinity—represented in 1D homogeneous coordinates as \((1, 0)^{\mathsf{T}}\).
+                \item When the camera projects that infinitely distant point onto the flat image plane, it lands at a finite, measurable spot: the vanishing point.
+            \end{itemize}
+            In the real 3D world, parallel lines never intersect—except at their shared point at infinity (since they point in the exact same direction).
+            \begin{itemize}
+                \item Because two parallel 3D lines share that exact same point at infinity, their 2D projections must also share its image.
+                \item Therefore, all parallel lines in 3D space converge at the exact same vanishing point in the 2D image.
+            \end{itemize}
+        \item \textbf{Geometric construction of vanishing points from a length ratio}: 
 
 
 
@@ -2273,15 +2569,6 @@
 
 
 
-
-
-
-
-
-
-
-
-        
     \end{itemize}
 
     \pagebreak 
@@ -2305,6 +2592,41 @@
             \begin{align*}
                 \mathtt{C}^{\ast\prime}=\mathtt{HC}^{\ast}\mathtt{H}^{\mathsf{T}}
             .\end{align*}
+        \item \textbf{The line at infinity}: We want to find a line \(\mathbf{\ell}_{\infty} = (a, b, c)^{\mathsf{T}}\) that contains every ideal point \(\mathbf{x}_{\infty }\). Using the incidence condition \(\mathbf{\ell}_{\infty}^{\mathsf{T}} \mathbf{x}_{\infty} = 0\):
+            \begin{align*}
+                \left(\begin{matrix}a&b&c\end{matrix}\right)\left(\begin{matrix}x_{1}\\ x_{2}\\ 0\end{matrix}\right)=ax_{1}+bx_{2}+c(0)=0
+            .\end{align*}
+            For this equation to hold true for all possible directions \((x_1, x_2)\) at infinity:
+            \begin{itemize}
+                \item \(a\) must be \(0\)
+                \item \(b\) must be \(0\)
+                \item \(c\) can be any non-zero scalar (since homogeneous vectors are scale-invariant)
+            \end{itemize}
+            Choosing the simplest non-zero value \(c = 1\) gives the standard representation for the line at infinity:
+            \begin{align*}
+                \mathbf{\ell}_{\infty} = \begin{pmatrix}  0\\ 0 \\ 1 \end{pmatrix}
+            .\end{align*}
+            If you visualize \(\mathbb{P}^{2}\) as the set of lines through the origin in \(\mathbb{R}^{3}\) intersecting the image plane \(x_3 = 1\):
+            \begin{itemize}
+                \item Finite lines are planes through the origin in \(\mathbb{R}^{3}\) that slice through the \(x_3 = 1\) plane, creating a visible 2D line.
+                \item The line at infinity corresponds to the \(x_{1}x_{2}\)-plane itself (the plane defined by the equation \(0x_1 + 0x_2 + 1x_3 = 0\), or simply \(x_3 = 0\)). Because this plane is completely parallel to the \(x_3 = 1\) image plane, it never intersects it at any finite distance—it only meets it "at infinity."
+            \end{itemize}
+            Imagine a flat sheet of glass floating horizontally at height x₃ = 1 (parallel to the floor). This sheet of glass is your standard 2D world—like a camera sensor or a piece of paper.
+            \begin{itemize}
+                \item \textbf{How 2D points appear:} A ray shoots out from the origin (0,0,0). Wherever that ray pierces the sheet of glass at x₃ = 1, it leaves a dot. That dot is your 2D point (x, y).
+                \item \textbf{How 2D lines appear:} A flat plane passes through the origin (0,0,0) at an angle. Where that tilted plane slices through your horizontal sheet of glass, the intersection forms a straight line.
+            \end{itemize}
+            Now, imagine taking one of those 3D planes passing through the origin and slowly tilting it flatter and flatter:
+            \begin{itemize}
+                \item When the plane is steep, it slices the $x_{3} = 1$ glass close to the center.
+                \item As you tilt the plane flatter (more horizontal), the intersection line on the glass slides further and further away toward the edges of the room.
+                \item The closer the plane gets to being completely flat, the further away that line moves—10 meters, 1,000 meters, a million miles away.
+            \end{itemize}
+            Finally, tilt the plane until it is completely horizontal—lying flat on the "floor" where height $x_{3} = 0$.
+            \bigbreak \noindent 
+            Every point on this floor has a height of zero (x₃ = 0), which is written in full as 0x₁ + 0x₂ + 1x₃ = 0. Taking those coefficients gives the vector \((0, 0, 1)^{\mathsf{T}}\).
+            \bigbreak \noindent 
+            Because this floor plane ($x_{3} = 0$) and your sheet of glass ($x_{3} = 1$) are strictly parallel, they never touch anywhere in finite 3D space. Any ray lying flat on the $x_{3} = 0$ floor shoots out horizontally forever without ever rising to pierce the $x_{3} = 1$ glass—meaning those rays represent points at infinity, and the flat floor holding all of them is the line at infinity.
         \item \textbf{Perspectivity}: In projective geometry, a perspectivity is a geometric mapping between two lines (or two planes) formed by projecting points from one onto the other using straight lines that all pass through a single fixed point, called the center of perspectivity (or eye/camera).
             \bigbreak \noindent 
             A general projectivity between two lines becomes a perspectivity if and only if the intersection point of the two lines is mapped to itself (a fixed point).
@@ -2406,6 +2728,36 @@
             .\end{align*}
             with $A$ a non-singular matrix given by $\mathtt{A}=sRK + \mathbf{t}\mathbf{v}^{T}$, and $K$ an upper-triangular matrix normalized as $det K = 1$. This decomposition is valid provided $v\ne 0$, and is unique if $s$ is chosen positive.
         \item \textbf{Result 2.16}: The number of functionally independent invariants is equal to, or greater than, the number of degrees of freedom of the configuration less the number of degrees of freedom of the transformation.
+        \item \textbf{Invariant result}: The value of the cross ratio is invariant under any projective transformation of the line: if $\bar{\mathbf{x}}'=\mathtt{H}_{2\times 2}\bar{\mathbf{x}}$ then
+            \[
+                \mathrm{Cross}(\bar{\mathbf{x}}_{1}', \bar{\mathbf{x}}_{2}', \bar{\mathbf{x}}_{3}', \bar{\mathbf{x}}_{4}') = \mathrm{Cross}(\bar{\mathbf{x}}_{1}, \bar{\mathbf{x}}_{2}, \bar{\mathbf{x}}_{3}, \bar{\mathbf{x}}_{4})
+            \]
+            As a remark:
+            \begin{align*}
+                \text{Cross}(s_{1}x_{1}, s_{2}x_{2}, s_{3}x_{3}, s_{4}x_{4}) = \text{Cross}(x_{1}, x_{2}, x_{3}, x_{4})
+            .\end{align*}
+        \item \textbf{Concurrent lines}: Concurrent lines are three or more lines in a plane or space that cross at the exact same single point, called the point of concurrency
+            \bigbreak \noindent 
+            A configuration of concurrent lines is dual to collinear points on a line. This means that concurrent lines on a plane also have the geometry $P^{1}$. In particular four concurrent lines have a cross ratio
+        \item \textbf{Topology of the projective plane}: We have seen that the projective plane $\mathbb{P}^2$ may be thought of as the set of all homogeneous $3$-vectors. A vector of this type $\mathbf{x} = (x_1, x_2, x_3)^{\mathsf{T}}$ may be normalized by multiplication by a non-zero factor so that $x_1^2 + x_2^2 + x_3^2 = 1$.
+            \bigbreak \noindent 
+            Such a point lies on the unit sphere in $\mathbb{R}^3$. However, any vector $\mathbf{x}$ and $-\mathbf{x}$ represent the same point in $\mathbb{P}^2$, since they differ by a multiplicative factor, $-1$. Thus, there is a two-to-one correspondence between the unit sphere $S^2$ in $\mathbb{R}^3$ and the projective plane $\mathbb{P}^2$. The projective plane may be pictured as the unit sphere with opposite points identified. In this representation, a line in $\mathbb{P}^2$ is modelled as a great circle on the unit sphere (as ever, with opposite points identified). One may verify that any two distinct (non-antipodal) points on the sphere lie on exactly one great circle, and any two great circles intersect in one point (since antipodal points are identified).
+        \item \textbf{Metric space and metric properties}: A metric space is a set of points paired with a metric (or distance function) that tells you how far apart any two points are. In math, it is usually written as an ordered pair \((M, d)\), where \(M\) is the set and \(d(x, y)\) gives the distance between points \(x\) and \(y\)
+            \bigbreak \noindent 
+            For a distance function \(d\) to count as a true metric, it must follow four basic rules for all points \(x\), \(y\), and \(z\) in the set
+            \begin{itemize}
+                \item \textbf{Non-negativity:} Distance is never negative (\(d(x, y) \ge 0\)).
+                \item \textbf{Identity of indiscernibles:} Distance is zero if and only if the two points are the exact same point (\(d(x, y) = 0 \iff x = y\)).
+                \item \textbf{Symmetry:} Distance going one way equals distance coming back (\(d(x, y) = d(y, x)\)).
+                \item \textbf{Triangle inequality:} Going straight from \(x\) to \(z\) is never longer than taking a detour through \(y\) (\(d(x, z) \le d(x, y) + d(y, z)\))
+            \end{itemize}
+            These four axioms are called the \textbf{metric properties}
+        \item \textbf{Topology of $\mathbb{P}^{1}$}: In a similar manner, the $1$-dimensional projective line may be identified as a $1$-sphere $S^{1}$ (that is, a circle) with opposite points identified. If we omit the lower half of the circle, as being duplicated by the top half, then the top half of a circle is topologically equivalent to a line segment. Thus $\mathbb{P}^1$ is topologically equivalent to a line segment with the two endpoints identified -- namely a circle, $S^{1}$.
+        \item \textbf{Inverse of the affine transformation matrix $H_{A}$}: 
+            \begin{align*}
+                H_{A}^{-1} = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix}^{-1} = \begin{pmatrix} A^{-1} & -A^{-1}\mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix}
+            .\end{align*}
+        \item \textbf{Result 2.17}. The line at infinity, $\mathbf{\ell}_{\infty }$, is a fixed line under the projective transformation H if and only if H is an affinity.
 
 
 
