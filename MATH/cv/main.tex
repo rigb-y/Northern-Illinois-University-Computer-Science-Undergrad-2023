@@ -2776,6 +2776,315 @@
 
     \end{itemize}
 
+    \pagebreak 
+    \unsect{Additional geometry}
+    \begin{itemize}
+        \item \textbf{Moving axes}: Moving axes are coordinate axes attached to the object. Imagine drawing an \(x\)-arrow on a model plane that points toward its nose. When you turn the plane, the arrow turns with it. That arrow is the plane’s \(+x\)-axis.
+            \bigbreak \noindent 
+            Now imagine a second \(x\)-arrow taped to the floor. That arrow is the room’s \(+x\)-axis, and it stays fixed.
+            \bigbreak \noindent 
+            At the start, the plane’s nose points along the room’s \(+x\)-axis, so both arrows point the same way. After a \(90^\circ\) yaw, the plane’s nose points along the room’s \(+y\)-axis. The same direction is now \(+x\) in the plane’s coordinates and \(+y\) in the room’s coordinates.
+            \bigbreak \noindent 
+            Imagine a model plane with its nose pointing along the room’s \(+x\)-axis and its left wing pointing along \(+y\). Set pitch to zero and use \(90^\circ\) for both turns.
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}XXX@{}}
+                    \toprule
+                    & \textbf{Using the room's fixed axes} & \textbf{Using the plane's moving axes} \\
+                    \midrule
+                    First turn & Roll about the room's \(x\)-axis. The nose stays along \(+x\), and the left wing points up. & Yaw about the room's \(z\)-axis. The nose now points along \(+y\), and the left wing points along \(-x\). \\[2ex]
+                       Second Turn & Yaw about the room's \(z\)-axis. The nose turns to \(+y\), and the left wing stays up. & Roll about the \textbf{nose's current direction}, \(+y\). The nose stays along \(+y\), and the left wing points up. \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+            Starting with the plane’s axes aligned with the room’s axes, these two sequences produce the same final orientation for the same three angles.
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}XXXX@{}}
+                    \toprule
+                    \textbf{Axes used}&	\textbf{First}&	\textbf{Second}&	\textbf{Third} \\
+                    \midrule
+                    Fixed room axes	&Roll about room \(x\)	&Pitch about room \(y\)	&Yaw about room \(z\) \\[2ex]
+                    Moving plane axes	&Yaw about plane \(z\)	&Pitch about plane’s current \(y\)	&Roll about plane’s current \(x\) \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+            Both give \(R=R_z(\psi)R_y(\theta)R_x(\phi)\). In the fixed-axis sequence, you read the factors right to left. In the moving-axis sequence, you read them left to right, with each turn using the plane’s axes as they stand at that moment.
+            \bigbreak \noindent 
+            The plane can pass through different orientations along the way. The two sequences agree at the end.
+
+        \item \textbf{Euler angles}: Euler angles describe a 3D orientation using three successive rotations
+            \bigbreak \noindent 
+            Imagine starting with an object aligned with the \(x\), \(y\), and \(z\) axes. In one common yaw–pitch–roll convention, you rotate it about its own moving axes in this order:
+            \begin{enumerate}
+                \item Yaw \(\psi\) about its \(z\)-axis.
+                \item Pitch \(\theta\) about its new \(y\)-axis.
+                \item Roll \(\phi\) about its new \(x\)-axis.
+            \end{enumerate}
+            For column vectors and right-handed active rotations, this convention gives the rotation matrix
+            \begin{align*}
+                R=R_z(\psi)R_y(\theta)R_x(\phi).
+            .\end{align*}
+            The order matters because each step can change where the next axis points. For example, yawing a plane \(90^\circ\) changes which way its nose points. After the yaw, a positive pitch angle lowers the nose, and a negative pitch angle raises it. The same three angles can therefore describe different orientations under different conventions.
+            \bigbreak \noindent 
+            Use \(R\) to turn coordinates measured along the plane’s axes into coordinates measured along the room’s axes:
+            \[
+                \mathbf v_{\text{room}}
+                =
+                \underbrace{R_z(\psi)R_y(\theta)R_x(\phi)}_{R}
+                \,\mathbf v_{\text{plane}}.
+            \]
+            For example, \(\mathbf v_{\text{plane}}=(0,1,0)^T\) points along the plane’s left wing. Multiplying by \(R\) tells you where that wing points in the room after all three turns.
+            \bigbreak \noindent 
+            The moving axes matter when you build \(R\). Say you’ve already yawed and pitched, so the plane’s orientation is \(Q=R_z(\psi)R_y(\theta)\). The columns of \(Q\) tell you where the plane’s current \(x,y,z\) axes point in the room. Now roll about the plane’s current \(x\)-axis. To find where the wing ends up, you can do the calculation in two steps:
+            \begin{enumerate}
+                \item Compute \(R_x(\phi)\mathbf v_{\text{plane}}\). This describes the rolled wing using the plane’s pre-roll axes.
+                \item Multiply by \(Q\) to express that result using the room’s axes.
+            \end{enumerate}
+            For a concrete example, set pitch to zero and yaw and roll to \(90^\circ\). After the yaw, the nose points along the room’s \(+y\) and the left wing points along the room’s \(-x\). Rolling about that nose brings the wing straight up. The calculation gives exactly that:
+            \[
+                R_z(90^\circ)
+                \underbrace{R_x(90^\circ)
+                \begin{pmatrix}0\\1\\0\end{pmatrix}}_{\displaystyle
+            \begin{pmatrix}0\\0\\1\end{pmatrix}\ \text{in the pre-roll axes}}
+            =
+            \begin{pmatrix}0\\0\\1\end{pmatrix}_{\!\text{room}}.
+            \]
+            So \(R_x\) is the first multiplication you perform on the vector. You do it first because the roll is easiest to express in the plane’s pre-roll coordinates. The outer matrix \(Q\) then places that result in the room.
+        \item \textbf{Axes and where they land after rotations about axes}: Consider a 90 degree rotation about $x$:
+            \begin{itemize}
+                \item The $y$-axis now points along $+z$
+                \item The $z$-axis now points along $-y$
+            \end{itemize}
+            To see this, picture the $x$ axes pointing forward, $y$ to the left and $z$ straight up. Consider a wheel whose axle points along $x$. If a spoke points along $+y$, it now points along $+z$ after the rotation. Similarly, $+z$ also stays in the $yz$-plane, but now points along $-y $
+            \bigbreak \noindent 
+            Thus,
+            \begin{align*}
+                R_{x} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0  \end{pmatrix}
+            .\end{align*}
+            The columns represent where the axes land after the rotation.
+        \item \textbf{Euler's rotation theorem}: Euler’s rotation theorem states that every rotation in three-dimensional space that fixes a point can be represented as a single rotation through some angle about an axis passing through that point.
+            \bigbreak \noindent 
+            Equivalently, if \(R\) is a \(3\times3\) rotation matrix, there is a unit vector \(\hat{\mathbf n}\) such that
+            \begin{align*}
+                R\mathbf{\hat{n}} = \mathbf{\hat{n}}
+            .\end{align*}
+            The vector \(\hat{\mathbf n}\) points along the rotation axis. For the identity rotation, every axis through the fixed point works.
+            \bigbreak \noindent 
+            This is why three successive rotations specified by Euler angles can be expressed as one axis–angle rotation.
+        \item \textbf{"Fixes a point"}: A rotation fixes a point if it leaves that point in exactly the same location. If the transformation is $T$ and the point is $P$, then
+            \begin{align*}
+                T(P) = P
+            .\end{align*}
+            For example, a \(90^\circ\) rotation about the \(z\)-axis moves \((1,0,0)\) to \((0,1,0)\). But \((0,0,5)\) stays at \((0,0,5)\) because it lies on the rotation axis. In fact, every point on the axis stays put.
+            \bigbreak \noindent 
+            In Euler’s theorem, the fixed point is a point that stays put under the overall transformation. The theorem says that the overall transformation can be expressed as one rotation about an axis through that point. When we write a rotation as \(T(\mathbf x)=R\mathbf x\), the origin is a fixed point because \(R\mathbf 0=\mathbf 0\).
+        \item \textbf{Moving vs fixed}: Changing which axes you use changes which side of the matrix you multiply on. That is what lets you reverse the sequence of turns and still get the same final orientation.
+            \bigbreak \noindent 
+            Let \(Q\) be the plane’s current orientation. It converts plane coordinates into room coordinates.
+            \begin{itemize}
+                \item Turn about the room’s fixed \(x\)-axis. First use \(Q\) to find where a plane vector points in the room. Then apply \(R_x\) in room coordinates. The updated orientation is \(R_xQ\).
+                \item Turn about the plane’s current \(x\)-axis. Apply \(R_x\) in the plane’s pre-turn coordinates. Then use \(Q\) to express the result in the room. The updated orientation is \(QR_x\).
+                    \bigbreak \noindent 
+                    The plane’s current \(x\)-axis is its nose direction. You can understand a turn about that axis using the fixed-axis rotation you already know.
+                    \bigbreak \noindent 
+                    Suppose the plane has already yawed \(90^\circ\), so its nose points along the room’s \(+y\). Now roll the plane about its nose. In room coordinates, that roll is a rotation about \(+y\). You could apply \(R_y\) directly to each wing vector written in room coordinates.
+                    \bigbreak \noindent 
+                    Why, then, can we write the updated orientation as \(QR_x\)? Look at the columns of \(Q\). Call them \(\mathbf n,\mathbf l,\mathbf u\), the directions of the plane’s nose, left wing, and top, all measured in the room:
+                    \[
+                        Q=\begin{bmatrix}\mathbf n&\mathbf l&\mathbf u\end{bmatrix}.
+                    \]
+                    During a positive \(90^\circ\) roll about the nose, the nose keeps pointing along \(\mathbf n\), the left wing swings to where the top was pointing (\(\mathbf u\)), and the top swings to where the right wing was pointing (\(-\mathbf l\)). So the new orientation must be
+                    \[
+                        Q_{\text{new}}=\begin{bmatrix}\mathbf n&\mathbf u&-\mathbf l\end{bmatrix}.
+                    \]
+                    Now look at what multiplying \(Q\) on the right actually does:
+                    \[
+                        QR_x(90^\circ)
+                        =
+                        \begin{bmatrix}\mathbf n&\mathbf l&\mathbf u\end{bmatrix}
+                        \begin{pmatrix}
+                            1&0&0\\
+                            0&0&-1\\
+                            0&1&0
+                        \end{pmatrix}
+                        =
+                        \begin{bmatrix}\mathbf n&\mathbf u&-\mathbf l\end{bmatrix}.
+                    \]
+                    That is the meaning of the second point. Right multiplication builds the new plane axes out of the old plane axes. Here it preserves the first column of \(Q\), so the axis of the roll is whatever direction the nose already points. In the yawed example, that direction is the room’s \(+y\). Consequently, for this example, \(R_y(90^\circ)Q=QR_x(90^\circ)\). Both expressions describe the same physical roll.
+            \end{itemize}
+            Starting with the plane aligned with the room, follow where each new factor goes:
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}XXXX@{}}
+                    \toprule
+                    \textbf{Sequence of turns} & \textbf{After the first turn} & \textbf{After the second turn} & \textbf{After the third turn} \\
+                    \midrule
+                    Fixed axes: roll, pitch, yaw & \(R_x\) & \(R_y R_x\) & \(R_z R_y R_x\) \\[2ex]
+                    Moving axes: yaw, pitch, roll & \(R_z\) & \(R_z R_y\) & \(R_z R_y R_x\) \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+            The idea is this: Imagine an arrow painted on the wing. As the plane turns, the arrow keeps the same coordinates in the plane’s frame because it stays attached to the wing. Its coordinates in the room change because the plane carries it around.
+            \bigbreak \noindent 
+            You can track that arrow in either of two ways:
+            \begin{itemize}
+                \item Track the arrow in room coordinates. Apply each fixed-axis turn directly to the arrow’s current room coordinates.
+                \item Track the plane’s axes in room coordinates. Keep the arrow’s plane coordinates constant, update the plane’s orientation after each moving-axis turn, then use the final orientation matrix to find where the arrow points in the room.
+                    \bigbreak \noindent 
+                    Imagine an arrow painted on the plane’s nose. Wherever the plane turns, the arrow still points straight ahead from the plane’s point of view. That’s what it means to keep its plane coordinates constant.
+                    \bigbreak \noindent 
+                    Suppose the nose starts by pointing toward the east wall. After the plane turns \(90^\circ\) to the left, the nose points toward the north wall. The arrow still means “straight ahead” on the plane, but straight ahead now means north in the room.
+                    \bigbreak \noindent 
+                    The orientation matrix keeps track of where the plane’s directions point in the room. Applying the final matrix to the arrow answers, “Where does the plane’s straight ahead point now?”
+            \end{itemize}
+            If you hold the arrow still in the room and rotate only the coordinate axes you use to measure it, its coordinates change by the \textbf{inverse} rotation. 
+        \item \textbf{Note about the right hand rule}: Consider a rotation about $x$, with $y$ pointing left. Orient your right thumb in the direction of $x$, and curl fingers forward. Notice your fingers curl up on the left and down on the right. Thus, a rotation about $x$ for $y$ brings $y$ up towards $+z$.
+        \item \textbf{The idea is this}:  For moving-axis yaw, pitch, and roll, you can update the plane’s orientation after each turn. If \(\mathbf v\) is an arrow painted on the plane, its coordinates in the plane stay constant. Its direction in the room changes with every turn.
+            \bigbreak \noindent 
+            Let \(\mathbf v=(0,1,0)^T\) represent the left wing in plane coordinates. Starting with the plane aligned with the room, you can track that wing at every step:
+            \bigbreak \noindent 
+            yaw the plane, pitch about its newly oriented wing axis, then roll about its newly oriented nose axis. The arrow rides along, and \(Q\mathbf v\) tells you where it points at whichever step you choose.
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}XXX@{}}
+                    \toprule
+                    \textbf{After this turn}	&\textbf{Plane’s orientation}	&\textbf{Wing direction in the room} \\
+                    \midrule
+                    Yaw about the plane’s \(z\)-axis	&\(Q_1=R_z\)	&\(Q_1\mathbf v\) \\[2ex]
+                    Pitch about the plane’s current \(y\)-axis	&\(Q_2=Q_1R_y\)	&\(Q_2\mathbf v\) \\[2ex]
+                    Roll about the plane’s current \(x\)-axis	&\(Q_3=Q_2R_x\)	&\(Q_3\mathbf v\) \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center} 
+            You can also rotate the room-coordinate vector one turn at a time. The detail is which axis you rotate it about. For example, after a \(90^\circ\) yaw, the plane’s \(+y\)-axis points along the room’s \(-x\). So the next physical turn, pitch, is about that \(-x\) direction in the room. Writing \(Q_1R_y\) accounts for this automatically because \(R_y\) refers to the plane’s current \(y\)-axis.
+            \bigbreak \noindent 
+            For fixed axes, imagine the three axes painted on the room. First turn the plane about the room’s \(x\)-axis, then about the room’s \(y\)-axis, then about the room’s \(z\)-axis. At each step, apply the next rotation to the vector’s current room coordinates.
+            \bigbreak \noindent 
+            If \(\mathbf v_0\) is the initial wing direction in room coordinates, you update it directly after each turn:
+            \[
+                \mathbf v_1=R_x\mathbf v_0,\qquad
+                \mathbf v_2=R_y\mathbf v_1,\qquad
+                \mathbf v_3=R_z\mathbf v_2.
+            \]
+            Substitution gives \(\mathbf v_3=R_zR_yR_x\mathbf v_0\). In this fixed-axis sequence, the rightmost factor \(R_x\) is also the first physical turn
+            \bigbreak \noindent 
+            Essentially, its just 
+            \[
+                \underbrace{\bigl((R_zR_y)R_x\bigr)}_{\text{final orientation}}\mathbf v
+                =
+                R_z\bigl(R_y(R_x\mathbf v)\bigr).
+            \]
+            On the left, you can track the plane’s orientation after each moving-axis turn. After yaw it is \(R_z\), after pitch it is \(R_zR_y\), and after roll it is \((R_zR_y)R_x\). Multiplying that final orientation by \(\mathbf v\) tells you where the attached arrow points in the room. (Because the columns of \(Q_3\) tell you where the plane’s nose, left wing, and top point in room coordinates after the third turn.)
+            \bigbreak \noindent 
+            On the right, you can track the arrow directly through the fixed-axis sequence. Its room coordinates are first \(R_x\mathbf v\), then \(R_y(R_x\mathbf v)\), then \(R_z(R_y(R_x\mathbf v))\).
+        \item \textbf{Vector projection}: Recall the geometric definition of the dot product
+            \begin{align*}
+                v^{T}u = \norm{v}\norm{u}\cos{\left(\theta \right)}
+            .\end{align*}
+            Imagine two vectors \(\mathbf{u} = \langle u_1, u_2 \rangle\) and \(\mathbf{v} = \langle v_1, v_2 \rangle\) starting at the origin, separated by an angle \(\theta \). The third side connecting their tips is the difference vector \(\mathbf{u} - \mathbf{v}\).
+            \bigbreak \noindent 
+            For any triangle with side lengths \(a\), \(b\), and \(c\), where \(\theta \) is the angle opposite side \(c\), the Law of Cosines states:
+            \begin{align*}
+                c^{2}=a^{2}+b^{2}-2ab\cos \theta 
+            .\end{align*}
+            Replacing the side lengths with our vector magnitudes (\(\Vert\mathbf{u}\Vert\), \(\Vert\mathbf{v}\Vert\), and \(\Vert\mathbf{u} - \mathbf{v}\Vert\)):
+            \begin{align*}
+                \|\mathbf{u}-\mathbf{v}\|^{2}=\|\mathbf{u}\|^{2}+\|\mathbf{v}\|^{2}-2\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta 
+            .\end{align*}
+            Now, rewrite the squared magnitudes in terms of their vector components (\(\Vert\mathbf{u}\Vert^2 = u_1^2 + u_2^2\)):
+            \begin{align*}
+                (u_{1}-v_{1})^{2}+(u_{2}-v_{2})^{2}=(u_{1}^{2}+u_{2}^{2})+(v_{1}^{2}+v_{2}^{2})-2\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta 
+            .\end{align*}
+            Expand the squared binomials on the left-hand side:
+            \begin{align*}
+                u_{1}^{2}-2u_{1}v_{1}+v_{1}^{2}+u_{2}^{2}-2u_{2}v_{2}+v_{2}^{2}=u_{1}^{2}+u_{2}^{2}+v_{1}^{2}+v_{2}^{2}-2\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta 
+            .\end{align*}
+            Subtract \(u_{1}^{2}\), \(u_{2}^{2}\), \(v_{1}^{2}\), and \(v_{2}^{2}\) from both sides:
+            \bigbreak \noindent 
+            \begin{align*}
+                -2u_{1}v_{1}-2u_{2}v_{2}=-2\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta 
+            .\end{align*}
+            Divide every term by \(-2\):
+            \begin{align*}
+                u_{1}v_{1}+u_{2}v_{2}=\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta 
+            .\end{align*}
+            Because the left-hand side is the algebraic definition of the dot product (\(\mathbf{u} \cdot \mathbf{v}\)), we arrive at the identity:
+            \begin{align*}
+                \mathbf{u}\cdot \mathbf{v}=\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta 
+            .\end{align*}
+            Thus if we use triangles to determine that the length of the vector $v$ projected onto $u$ is 
+            \begin{align*}
+                \norm{v}\cos{\left(\theta \right)}
+            .\end{align*}
+            Then, with
+            \begin{align*}
+                v^{T}u = \norm{v}\norm{u}\cos{\left(\theta \right)}
+            ,\end{align*}
+            we get
+            \begin{align*}
+                \mathbf{\ell} = \frac{v^{T}u}{\norm{u}}u
+            \end{align*}
+            where $\mathbf{\ell}$ is the projection.
+
+        \item \textbf{Back to Euler angels and the Euler rotation theorem}: Euler angles describe how to reach an orientation in three turns. Euler’s rotation theorem says that the same final orientation can be reached in one turn about a suitable axis. The connection is the matrix we’ve been calling \(Q_3\).
+            \bigbreak \noindent 
+            In the plane example, the Euler angles are yaw \(\psi\), pitch \(\theta\), and roll \(\phi\). Starting with the plane aligned with the room, these three angles determine
+            \[
+                Q_3=R_z(\psi)R_y(\theta)R_x(\phi).
+            \]
+            You’ve seen two ways to reach this orientation: yaw–pitch–roll about the plane’s moving axes, or roll–pitch–yaw about the room’s fixed axes. Euler’s theorem gives a third way: rotate the plane once about a single axis.
+            \bigbreak \noindent 
+            Take your example of \(90^\circ\) yaw, zero pitch, and \(90^\circ\) roll. The final matrix sends each starting direction to the next:
+            \[
+                \mathbf e_x\longmapsto\mathbf e_y,\qquad
+                \mathbf e_y\longmapsto\mathbf e_z,\qquad
+                \mathbf e_z\longmapsto\mathbf e_x.
+            \]
+            Now consider the diagonal direction \(\mathbf d=\mathbf e_x+\mathbf e_y+\mathbf e_z\). Applying \(Q_3\) gives
+            \[
+                Q_3\mathbf d=\mathbf e_y+\mathbf e_z+\mathbf e_x=\mathbf d.
+            \]
+            So the diagonal points in exactly the same direction after the turns. That diagonal is the axis from Euler’s theorem. A single \(120^\circ\) rotation about the direction \((1,1,1)\) cycles the three axes in precisely the same way.
+            \bigbreak \noindent 
+            The rotation axis is the line along a nonzero vector \(\mathbf n\) whose direction the rotation preserves:
+            \[
+                Q_3\mathbf n=\mathbf n.
+            \]
+            In your example, \(Q_3\) cycles the three unit vectors: \(\mathbf e_x\) goes to \(\mathbf e_y\), \(\mathbf e_y\) goes to \(\mathbf e_z\), and \(\mathbf e_z\) goes to \(\mathbf e_x\). That makes their sum a natural candidate. Rotating the sum just rearranges its terms:
+            \[
+                Q_3(\mathbf e_x+\mathbf e_y+\mathbf e_z)
+                =\mathbf e_y+\mathbf e_z+\mathbf e_x
+                =\mathbf e_x+\mathbf e_y+\mathbf e_z.
+            \]
+            So the axis in this case runs along \((1,1,1)\). For comparison, consider a \(90^\circ\) yaw alone. Its axis is \(\mathbf e_z=(0,0,1)\). The diagonal \((1,1,1)\) rotates to \((-1,1,1)\), so it moves. The particular rotation determines which direction stays fixed.
+            \bigbreak \noindent 
+            Picture \(\mathbf n\) as an axle through the origin. If \(Q_3\mathbf n=\mathbf n\), then every point on that axle stays put, because
+            \[
+                Q_3(t\mathbf n)=tQ_3\mathbf n=t\mathbf n
+            \]
+            for every real \(t\).
+            \bigbreak \noindent 
+            To rotate a vector \(\mathbf v\) about \(\mathbf n\), choose a rotation angle \(\theta\) and let \(\hat{\mathbf n}=\mathbf n/\|\mathbf n\|\) be the unit vector along the axis. Positive angles follow the right-hand rule, with your thumb pointing along \(\hat{\mathbf n}\).
+            \bigbreak \noindent 
+            First split \(\mathbf v\) into a part along the axis and a part perpendicular to it: 
+            \[
+                \mathbf v_{\parallel}=(\mathbf v\cdot\hat{\mathbf n})\hat{\mathbf n},
+                \qquad
+                \mathbf v_{\perp}=\mathbf v-\mathbf v_{\parallel}.
+            \]
+            Think of \(\mathbf v_{\perp}\) as the spoke of the wheel. The vector \(\hat{\mathbf n}\times\mathbf v_{\perp}\) is that same spoke turned a positive \(90^\circ\). Those two directions let you rotate the spoke through any angle using the familiar 2D cosine-and-sine formula. Then add back the part along the axle:
+            \[
+                \boxed{
+                    \mathbf v_{\text{rotated}}
+                    =
+                    \mathbf v_{\parallel}
+                    +\cos\theta\,\mathbf v_{\perp}
+                    +\sin\theta\,(\hat{\mathbf n}\times\mathbf v_{\perp})
+                }
+            \]
+            This is Rodrigues’ rotation formula.
+
+
+
+    \end{itemize}
+
 
 
 
