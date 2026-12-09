@@ -1639,7 +1639,7 @@
             \bigbreak \noindent 
             The same rule holds in 3D for any rotation axis \(\^{\mathbf{n}}\):
             \begin{align*}
-                R(\^{\mathbf{n}},\theta )^{T}=R(\^{\mathbf{n}},\theta )^{-1}=R(\^{\mathbf{n}},-\theta )=R(-\^{\mathbf{n}},\theta )
+                R(\hat{\mathbf{n}},\theta )^{T}=R(\hat{\mathbf{n}},\theta )^{-1}=R(\hat{\mathbf{n}},-\theta )=R(-\hat{\mathbf{n}},\theta )
             .\end{align*}
             For a standard 2D counterclockwise rotation matrix
             \begin{align*}
@@ -2229,25 +2229,25 @@
             \bigbreak \noindent 
             When you measure or write down a point \(\bar{\mathbf{x}}' = (x_1', x_2')^{\mathsf{T}}\) in projective space \(\mathbb{P}^{1}\), its representation is only defined up to an arbitrary non-zero scalar. For example, the physical point \(x = 3\) on a 1D line is typically written as \((3, 1)^{\mathsf{T}}\), while \((6, 2)^{\mathsf{T}}\) and \((-15, -5)^{\mathsf{T}}\) represent the exact same point.
             \bigbreak \noindent 
-            When you apply the matrix \(\mathtt{H}\) to an input vector \(\={\mathbf{x}}\), the matrix-vector product outputs some valid homogeneous representative of the transformed point—not necessarily the specific one you wrote down as \(\={\mathbf{x}}^{\prime }\).
+            When you apply the matrix \(\mathtt{H}\) to an input vector \({\mathbf{x}}\), the matrix-vector product outputs some valid homogeneous representative of the transformed point—not necessarily the specific one you wrote down as \({\mathbf{x}}^{\prime }\).
             \bigbreak \noindent 
             You might write the target point with its second coordinate normalized to \(1\):
             \begin{align*}
-                \={\mathbf{x}}^{\prime }=\left(\begin{matrix}x^{\prime }\\ 1\end{matrix}\right)
+                {\mathbf{x}}^{\prime }=\left(\begin{matrix}x^{\prime }\\ 1\end{matrix}\right)
             .\end{align*}
             What the matrix actually produces: Multiplying \(\mathtt{H}\bar{\mathbf{x}}\) generally produces a non-unit second coordinate:
             \begin{align*}
-                \mathtt{H}\={\mathbf{x}}=\left(\begin{matrix}h_{11}x_{1}+h_{12}x_{2}\\ h_{21}x_{1}+h_{22}x_{2}\end{matrix}\right)=\left(\begin{matrix}\tilde{x}_{1}\\ \tilde{x}_{2}\end{matrix}\right)
+                \mathtt{H}{\mathbf{x}}=\left(\begin{matrix}h_{11}x_{1}+h_{12}x_{2}\\ h_{21}x_{1}+h_{22}x_{2}\end{matrix}\right)=\left(\begin{matrix}\tilde{x}_{1}\\ \tilde{x}_{2}\end{matrix}\right)
             .\end{align*}
             Because \(\tilde{x}_{2}\) is rarely equal to \(1\), strict vector equality (\(\bar{\mathbf{x}}' = \mathtt{H}\bar{\mathbf{x}}\)) fails. Instead, the two vectors are projectively equivalent (they lie on the same ray through the origin in \(\mathbb{R}^{2}\)), which means one is a scalar multiple \(\lambda \) of the other:
             \begin{align*}
-                {\mathbf{x}}^{\prime }=\lambda \mathtt{H}\={\mathbf{x}}\quad \text{where}\quad \lambda =\frac{1}{\tilde{x}_{2}}
+                {\mathbf{x}}^{\prime }=\lambda \mathtt{H}{\mathbf{x}}\quad \text{where}\quad \lambda =\frac{1}{\tilde{x}_{2}}
             .\end{align*}
             Hartley and Zisserman omit \(\lambda \) because in projective geometry, the equals sign (\(=\)) between homogeneous vectors is defined by convention to mean equality up to a non-zero scalar factor.
             \bigbreak \noindent 
-            When writing equations involving homogeneous coordinates (\(\={\mathbf{x}}\) or \(\mathbf{x}\)), the symbol \(=\) actually denotes projective equivalence (often written as \(\sim \) or \(\equiv \) in other math texts):
+            When writing equations involving homogeneous coordinates (\({\mathbf{x}}\) or \(\mathbf{x}\)), the symbol \(=\) actually denotes projective equivalence (often written as \(\sim \) or \(\equiv \) in other math texts):
             \begin{align*}
-                {\mathbf{x}}^{\prime }=\mathtt{H}_{2\times 2}\={\mathbf{x}}\quad \iff \quad \={\mathbf{x}}^{\prime }\sim \mathtt{H}_{2\times 2}\={\mathbf{x}}
+                {\mathbf{x}}^{\prime }=\mathtt{H}_{2\times 2}{\mathbf{x}}\quad \iff \quad {\mathbf{x}}^{\prime }\sim \mathtt{H}_{2\times 2}{\mathbf{x}}
             .\end{align*}
             When you transition from abstract projective geometry to writing down concrete component equations to solve for numbers, you must re-introduce the explicit scalar \(\lambda \) (or eliminate it via cross-products/ratios) because standard vector algebra in \(\mathbb{R}^{2}\) requires exact component-by-component equality.
         \item \textbf{The cross ratio}: The cross ratio is the basic projective invariant of $\mathbb{P}^{1}$. Given 4 points $\bar{\mathbf{x}}_{i}$ the cross ratio is defined as
@@ -2623,9 +2623,9 @@
                 \item Finite lines are planes through the origin in \(\mathbb{R}^{3}\) that slice through the \(x_3 = 1\) plane, creating a visible 2D line.
                 \item The line at infinity corresponds to the \(x_{1}x_{2}\)-plane itself (the plane defined by the equation \(0x_1 + 0x_2 + 1x_3 = 0\), or simply \(x_3 = 0\)). Because this plane is completely parallel to the \(x_3 = 1\) image plane, it never intersects it at any finite distance—it only meets it "at infinity."
             \end{itemize}
-            Imagine a flat sheet of glass floating horizontally at height x₃ = 1 (parallel to the floor). This sheet of glass is your standard 2D world—like a camera sensor or a piece of paper.
+            Imagine a flat sheet of glass floating horizontally at height $x_3 = 1$ (parallel to the floor). This sheet of glass is your standard 2D world—like a camera sensor or a piece of paper.
             \begin{itemize}
-                \item \textbf{How 2D points appear:} A ray shoots out from the origin (0,0,0). Wherever that ray pierces the sheet of glass at x₃ = 1, it leaves a dot. That dot is your 2D point (x, y).
+                \item \textbf{How 2D points appear:} A ray shoots out from the origin (0,0,0). Wherever that ray pierces the sheet of glass at $x_3 = 1$, it leaves a dot. That dot is your 2D point (x, y).
                 \item \textbf{How 2D lines appear:} A flat plane passes through the origin (0,0,0) at an angle. Where that tilted plane slices through your horizontal sheet of glass, the intersection forms a straight line.
             \end{itemize}
             Now, imagine taking one of those 3D planes passing through the origin and slowly tilting it flatter and flatter:
@@ -2636,7 +2636,7 @@
             \end{itemize}
             Finally, tilt the plane until it is completely horizontal—lying flat on the "floor" where height $x_{3} = 0$.
             \bigbreak \noindent 
-            Every point on this floor has a height of zero (x₃ = 0), which is written in full as 0x₁ + 0x₂ + 1x₃ = 0. Taking those coefficients gives the vector \((0, 0, 1)^{\mathsf{T}}\).
+            Every point on this floor has a height of zero ($x_{3} = 0$), which is written in full as $0x_{1} + 0x_{2} + 1x_{3} = 0$. Taking those coefficients gives the vector \((0, 0, 1)^{\mathsf{T}}\).
             \bigbreak \noindent 
             Because this floor plane ($x_{3} = 0$) and your sheet of glass ($x_{3} = 1$) are strictly parallel, they never touch anywhere in finite 3D space. Any ray lying flat on the $x_{3} = 0$ floor shoots out horizontally forever without ever rising to pierce the $x_{3} = 1$ glass—meaning those rays represent points at infinity, and the flat floor holding all of them is the line at infinity.
         \item \textbf{Perspectivity}: In projective geometry, a perspectivity is a geometric mapping between two lines (or two planes) formed by projecting points from one onto the other using straight lines that all pass through a single fixed point, called the center of perspectivity (or eye/camera).
@@ -3022,6 +3022,31 @@
                 \mathbf{\ell} = \frac{v^{T}u}{\norm{u}}u
             \end{align*}
             where $\mathbf{\ell}$ is the projection.
+        \item \textbf{Note}: any vector \(\mathbf{u}\) in an inner product space (such as Euclidean \(\mathbb{R}^{n}\)) can be uniquely decomposed into a component parallel to a non-zero reference vector \(\mathbf{v}\) (or a subspace) and a component normal (orthogonal/perpendicular) to it
+            \bigbreak \noindent 
+            Given a vector \(\mathbf{u}\) and a non-zero direction vector \(\mathbf{v}\), write \(\mathbf{u}\) as a sum
+            \begin{align*}
+                \mathbf{u}=\mathbf{u}_{\parallel }+\mathbf{u}_{\perp }
+            .\end{align*}
+            \begin{itemize}
+                \item \textbf{Parallel component (\(\mathbf{u}_{\parallel }\)):} This is the vector projection of \(\mathbf{u}\) onto \(\mathbf{v}\):
+                    \begin{align*}
+                        \mathbf{u}_{\parallel }=\frac{\mathbf{u}\cdot \mathbf{v}}{\|{}\mathbf{v}\|{}^{2}}\mathbf{v}
+                    .\end{align*}
+                \item \textbf{Normal component (\(\mathbf{u}_{\perp }\)):} Subtract the parallel piece from \(\mathbf{u}\):
+                    \begin{align*}
+                        \mathbf{u}_{\perp }=\mathbf{u}-\mathbf{u}_{\parallel }
+                    .\end{align*}
+                    You can verify that \(\mathbf{u}_{\perp }\) is normal to \(\mathbf{v}\) by taking their dot product:
+                    \begin{align*}
+                        \mathbf{u}_{\perp }\cdot \mathbf{v}=(\mathbf{u}-\mathbf{u}_{\parallel })\cdot \mathbf{v}=\mathbf{u}\cdot \mathbf{v}-\frac{\mathbf{u}\cdot \mathbf{v}}{\|{}\mathbf{v}\|{}^{2}}(\mathbf{v}\cdot \mathbf{v})=\mathbf{u}\cdot \mathbf{v}-\mathbf{u}\cdot \mathbf{v}=0
+                    .\end{align*}
+            \end{itemize}
+            \begin{itemize}
+                \item \textbf{Zero vector \(\mathbf{u} = \mathbf{0}\):} It still decomposes cleanly into \(\mathbf{u}_{\parallel} = \mathbf{0}\) and \(\mathbf{u}_{\perp} = \mathbf{0}\), since the zero vector is parallel and orthogonal to every vector.
+                \item \textbf{Reference vector must be non-zero:} You need a non-zero \(\mathbf{v}\) (or a non-trivial subspace) to define a "parallel" direction; dividing by \(\Vert{}\mathbf{v}\Vert{}^2 = 0\) is undefined.
+                \item \textbf{Already parallel or normal:} If \(\mathbf{u}\) is already parallel to \(\mathbf{v}\), then \(\mathbf{u}_{\parallel} = \mathbf{u}\) and \(\mathbf{u}_{\perp} = \mathbf{0}\). If \(\mathbf{u}\) is already normal to \(\mathbf{v}\), then \(\mathbf{u}_{\parallel} = \mathbf{0}\) and \(\mathbf{u}_{\perp} = \mathbf{u}\).
+            \end{itemize}
 
         \item \textbf{Back to Euler angels and the Euler rotation theorem}: Euler angles describe how to reach an orientation in three turns. Euler’s rotation theorem says that the same final orientation can be reached in one turn about a suitable axis. The connection is the matrix we’ve been calling \(Q_3\).
             \bigbreak \noindent 
@@ -3080,6 +3105,47 @@
                 }
             \]
             This is Rodrigues’ rotation formula.
+        \item \textbf{Rodrigues rotation formula}: Consider a rotation of a vector $\mathbf{R}$  about an axis $\mathbf{n}$ by an angel $\varphi$. Consider that configuration
+            \bigbreak \noindent 
+            \fig{.5}{./figures/25.png}
+            \bigbreak \noindent 
+            Observe that the rotated vector is $\mathbf{R}^{\prime}$. Further notice that the vector $\mathbf{R}$ was split into the sum of parallel and orthogonal (to $\hat{n}$) components $\mathbf{R}_{\parallel}$, $\mathbf{R}_{\perp}$.
+            \bigbreak \noindent 
+            Notice that 
+            \begin{align*}
+                \mathbf{R}^{\prime} = \overrightarrow{OL} + \overrightarrow{LP} + \overrightarrow{PN}
+            .\end{align*}
+            We have that $\mathbf{R} = \mathbf{R}_\parallel + \mathbf{R}_\perp$, where $\mathbf{R}_\parallel$ is simply the projection of $\mathbf{R}$ onto $\hat{n}$. Thus,
+            \begin{align*}
+                \mathbf{R}_{\perp} = \mathbf{R} - \mathbf{R}^{T}\hat{n}\hat{n}
+            \end{align*}
+            With a remark that we take $\hat{n} = 1$. From this,
+            \begin{align*}
+                \hat{\mathbf{R}}_\perp =  \frac{\mathbf{R} - \mathbf{R}^{T}\hat{n}\hat{n}}{\norm{\mathbf{R}_{\perp}}}
+            .\end{align*}
+            Notice that 
+            \begin{align*}
+                \overrightarrow{OL} = \mathbf{R}_\parallel = \mathbf{R}^{T}\hat{n}\hat{n}
+            .\end{align*}
+            Further notice that
+            \begin{align*}
+                \norm{\mathbf{R}_\perp} = \norm{\overrightarrow{LM}} = \norm{\overrightarrow{LN}}
+            \end{align*}
+            since these rays both represent the radius of the circle. Notice that the triangle $OLM$ is right, with the angle $\alpha$ representing the angle between $\mathbf{R}$ and the axis of rotation. Thus,
+            \begin{align*}
+                \norm{\mathbf{R}_\perp} = \norm{\overrightarrow{LM}} = \norm{\overrightarrow{LN}} = \norm{\mathbf{R}}\sin{\left(\alpha\right)} = \norm{\hat{n}}\norm{\mathbf{\mathbf{R}}}\sin{\left(\right)} = \norm{\hat{n} \times \mathbf{R}}
+            .\end{align*}
+            Now,
+            \begin{align*}
+                \overrightarrow{LP} &= \norm{\overrightarrow{LN}}\cos{\left(\varphi\right)}\hat{\mathbf{R}}_\perp = (\mathbf{R} - \mathbf{R}^{T}\hat{n}\hat{n})\cos{\left(\varphi\right)}, \\
+                \overrightarrow{PN} &= \norm{\overrightarrow{LN}}\sin{\left(\varphi\right)}\frac{\hat{n}\times \mathbf{R}}{\norm{\hat{n} \times \mathbf{R}}} = (\hat{n}\times \mathbf{R})\sin{\left(\varphi\right)}
+            .\end{align*}
+            From these pieces,
+            \begin{align*}
+                \mathbf{R}^{\prime} &= \mathbf{R}^{T}\hat{n}\hat{n} + (\mathbf{R} - \mathbf{R}^{T}\hat{n}\hat{n})\cos{\left(\varphi\right)} + (\hat{n} \times \mathbf{R})\sin{\left(\varphi\right)} \\
+                &=(1-\cos{\left(\varphi\right)})(\mathbf{R}^{T}\hat{n})\hat{n} + \mathbf{R}\cos{\left(\varphi\right)} + (\hat{n} \times \mathbf{R})\sin{\left(\varphi\right)}
+            .\end{align*}
+
 
 
 
