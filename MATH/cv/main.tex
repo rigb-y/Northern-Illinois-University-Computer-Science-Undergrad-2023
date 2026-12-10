@@ -3048,7 +3048,7 @@
                 \item \textbf{Already parallel or normal:} If \(\mathbf{u}\) is already parallel to \(\mathbf{v}\), then \(\mathbf{u}_{\parallel} = \mathbf{u}\) and \(\mathbf{u}_{\perp} = \mathbf{0}\). If \(\mathbf{u}\) is already normal to \(\mathbf{v}\), then \(\mathbf{u}_{\parallel} = \mathbf{0}\) and \(\mathbf{u}_{\perp} = \mathbf{u}\).
             \end{itemize}
 
-        \item \textbf{Back to Euler angels and the Euler rotation theorem}: Euler angles describe how to reach an orientation in three turns. Euler’s rotation theorem says that the same final orientation can be reached in one turn about a suitable axis. The connection is the matrix we’ve been calling \(Q_3\).
+        \item \textbf{Back to Euler angles and the Euler rotation theorem}: Euler angles describe how to reach an orientation in three turns. Euler’s rotation theorem says that the same final orientation can be reached in one turn about a suitable axis. The connection is the matrix we’ve been calling \(Q_3\).
             \bigbreak \noindent 
             In the plane example, the Euler angles are yaw \(\psi\), pitch \(\theta\), and roll \(\phi\). Starting with the plane aligned with the room, these three angles determine
             \[
@@ -3105,7 +3105,7 @@
                 }
             \]
             This is Rodrigues’ rotation formula.
-        \item \textbf{Rodrigues rotation formula}: Consider a rotation of a vector $\mathbf{R}$  about an axis $\mathbf{n}$ by an angel $\varphi$. Consider that configuration
+        \item \textbf{Rodrigues rotation formula}: Consider a rotation of a vector $\mathbf{R}$  about an axis $\mathbf{n}$ by an angle $\varphi$. Consider that configuration
             \bigbreak \noindent 
             \fig{.5}{./figures/25.png}
             \bigbreak \noindent 
@@ -3145,7 +3145,149 @@
                 \mathbf{R}^{\prime} &= \mathbf{R}^{T}\hat{n}\hat{n} + (\mathbf{R} - \mathbf{R}^{T}\hat{n}\hat{n})\cos{\left(\varphi\right)} + (\hat{n} \times \mathbf{R})\sin{\left(\varphi\right)} \\
                 &=(1-\cos{\left(\varphi\right)})(\mathbf{R}^{T}\hat{n})\hat{n} + \mathbf{R}\cos{\left(\varphi\right)} + (\hat{n} \times \mathbf{R})\sin{\left(\varphi\right)}
             .\end{align*}
-
+        \item \textbf{Rotation matrix from the Rodrigues formula}: The formula above gives the rotated vector. \(Q_3\) is the matrix that produces that vector when you multiply it by \(\mathbf R\). To find \(Q_3\), rewrite each term so that \(\mathbf R\) appears on the right.
+            \bigbreak \noindent 
+            1. The projection term. The quantity \(\mathbf R^T\hat n\) is a scalar, the dot product of \(\mathbf R\) and \(\hat n\). Since \(\mathbf R^T\hat n=\hat n^T\mathbf R\), you can write
+            \[
+                (\mathbf R^T\hat n)\hat n
+                =\hat n(\hat n^T\mathbf R)
+                =(\hat n\hat n^T)\mathbf R.
+            \]
+            The last equality just regroups the multiplication. Here \(\hat n\) is a \(3\times1\) column and \(\hat n^T\) is a \(1\times3\) row, so \(\hat n\hat n^T\) is a \(3\times3\) matrix. Multiplying by this matrix projects \(\mathbf R\) onto the rotation axis.
+            \bigbreak \noindent 
+            2. The cosine term. Using the identity matrix \(I\), write
+            \[
+                \mathbf R\cos\varphi=(\cos\varphi\,I)\mathbf R.
+            \]
+            3. The cross-product term. Write \(\hat n=(n_x,n_y,n_z)^T\) and \(\mathbf R=(x,y,z)^T\). Expanding the cross product shows exactly where its matrix comes from:
+            \[
+                \hat n\times\mathbf R
+                =
+                \begin{pmatrix}
+                    n_yz-n_zy\\
+                    n_zx-n_xz\\
+                    n_xy-n_yx
+                \end{pmatrix}
+                =
+                \underbrace{
+                    \begin{pmatrix}
+                        0&-n_z&n_y\\
+                        n_z&0&-n_x\\
+                        -n_y&n_x&0
+                \end{pmatrix}
+            }_{[\hat n]_\times}
+                \begin{pmatrix}x\\y\\z\end{pmatrix}.
+            \]
+            Each row lists the coefficients of \(x,y,z\) in the corresponding component of the cross product.
+            \bigbreak \noindent 
+            Now substitute all three expressions into your formula and factor out \(\mathbf R\) on the right:
+            \[
+                \mathbf R_{\mathrm{rotated}}
+                =
+                \underbrace{\left[
+                        (1-\cos\varphi)\hat n\hat n^T
+                        +\cos\varphi\,I
+                        +\sin\varphi\,[\hat n]_\times
+                \right]}_{Q_3}
+                \mathbf R.
+            \]
+            The bracketed matrix depends only on the axis \(\hat n\) and angle \(\varphi\). Since it rotates every input vector \(\mathbf R\) about that axis by that angle, it is the rotation matrix \(Q_3\).
+            \bigbreak \noindent 
+            So, we see
+            \begin{align*}
+                Q_{3} &= (1-\cos\varphi)\hat n\hat n^T +\cos\varphi\,I +\sin\varphi 
+                \begin{pmatrix}
+                        0&-n_z&n_y\\
+                        n_z&0&-n_x\\
+                        -n_y&n_x&0
+                \end{pmatrix}
+            .\end{align*}
+        \item \textbf{atan2}: \(\operatorname{atan2}(y,x)\) gives the signed angle from the positive \(x\)-axis to the vector \((x,y)\). Picture an arrow from the origin to the point \((x,y)\). Counterclockwise angles are positive, and clockwise angles are negative. The function takes the \(y\)-coordinate first.
+            \bigbreak \noindent 
+            For example, the point \((1,1)\) lies in the upper right, so its angle is \(\operatorname{atan2}(1,1)=45^\circ\). The point \((-1,-1)\) lies in the lower left, so its angle is \(\operatorname{atan2}(-1,-1)=-135^\circ\). Both points have \(y/x=1\). Using \(\arctan(y/x)\) would give \(45^\circ\) for both, while atan2 uses the signs of the two coordinates to identify the quadrant.
+            \begin{align*}
+                \text{atan2}(y,x) = \begin{cases}
+                    \text{arctan}\left(\frac{y}{x}\right)      &\quad \text{if } x>0 \\
+                    \text{arctan}\left(\frac{y}{x}\right) +\pi     &\quad \text{if } x<0 \text{ and } y \geq 0  \\
+                    \text{arctan}\left(\frac{y}{x}\right)  -\pi    &\quad \text{if } x< 0 \text{ and } y < 0 \\
+                    +\frac{\pi}{2} &\quad \text{if } x = 0 \text{ and } y > 0 \\
+                    -\frac{\pi}{2} &\quad \text{if } x = 0 \text{ and } y < 0 \\
+                    \text{undefined } &\quad \text{if } x = 0 \text{ and } y = 0 
+                \end{cases}
+            .\end{align*}
+        \item \textbf{Euler angles from $Q_3$}: Consider
+            \begin{align*}
+                Q_{3} = Q_{z}(\psi)Q_y(\theta)Q_x(\phi)
+            .\end{align*}
+        \item \textbf{Euler angles from the rotation matrix found by Rodrigues}: We have
+            \begin{align*}
+                Q_{3} &= (1-\cos\varphi)\hat n\hat n^T +\cos\varphi\,I +\sin\varphi 
+                \begin{pmatrix}
+                        0&-n_z&n_y\\
+                        n_z&0&-n_x\\
+                        -n_y&n_x&0
+                \end{pmatrix}
+            .\end{align*}
+            Write \(q_{ij}\) for the entry in row \(i\), column \(j\) of \(Q_3\). We want angles satisfying
+            \[
+                Q_3=R_z(\psi)R_y(\theta)R_x(\phi),
+            \]
+            where \(\psi\) is yaw, \(\theta\) is pitch, and \(\phi\) is roll. For the usual choice \(-90^\circ<\theta<90^\circ\), the formulas are
+        \item \textbf{Finding rotation axis from Euler angles}: If your Euler angles give the rotation matrix \(Q_3\), the rotation axis is the direction that stays fixed when you apply \(Q_3\). So you find a nonzero vector \(\mathbf n\) satisfying
+            \[
+                Q_3\mathbf n=\mathbf n
+                \quad\Longleftrightarrow\quad
+                (Q_3-I)\mathbf n=\mathbf 0.
+            \]
+            In other words, the axis is an eigenvector of \(Q_3\) with eigenvalue \(1\)
+            \bigbreak \noindent 
+            Using the plane convention, let \(\psi\) be yaw, \(\theta\) pitch, and \(\phi\) roll. Starting with the plane aligned with the room, yaw about the current \(z\)-axis, pitch about the new \(y\)-axis, then roll about the new \(x\)-axis. To find the axis in room coordinates:
+            \begin{enumerate}
+                \item Form \(Q_3=R_z(\psi)R_y(\theta)R_x(\phi)\).
+                \item Row-reduce \(Q_3-I\) and solve for any nonzero vector \(\mathbf u\) in its null space.
+                \item Normalize it to get the unit axis \(\mathbf n=\mathbf u/\|\mathbf u\|\).
+            \end{enumerate}
+        \item \textbf{Understanding the rotation axis $\hat{n}$}: Imagine spinning a wheel around an axle through its center. Draw two arrows starting at the center. One points along the axle. The other points toward a mark on the rim. As the wheel turns, the mark traces a circle, so the second arrow changes direction. The first arrow keeps pointing along the axle. That is what it means for the rotation to fix a vector.
+            \bigbreak \noindent 
+            Mathematically, the rotation axis is a line through the origin, and \(\mathbf n\) is a unit vector pointing along that line. If \(Q\) is the rotation, then \(Q\mathbf n=\mathbf n\). By linearity,
+            \[
+                Q(t\mathbf n)=tQ\mathbf n=t\mathbf n.
+            \]
+            So finding one fixed vector identifies a whole line of fixed points. Every point off that line lies at a positive distance from the axis and moves around it in a circle as the angle increases. For a nonidentity rotation, those points end up somewhere different. That is why solving \(Q\mathbf n=\mathbf n\) picks out the axis.
+            \bigbreak \noindent 
+            In the yaw–pitch example, \(Q\) represents the combined rotation. The first turn can move \(\mathbf n\), and the second can bring it back. Euler’s rotation theorem says you can reach that same final orientation with a single turn about \(\mathbf n\). During that single turn, \(\mathbf n\) stays fixed throughout.
+            \bigbreak \noindent 
+            Suppose \(Q_3\mathbf n=\mathbf n\), where \(\mathbf n\) is a unit vector. You’ve identified a line of fixed points. To show that \(Q_3\) rotates about that line, we have to show what \(Q_3\) does to the points off the line.
+            \bigbreak \noindent 
+            Choose a new coordinate system with \(\mathbf n\) as its vertical axis. Pick a horizontal unit vector \(\mathbf u\), and let \(\mathbf v=\mathbf n\times\mathbf u\) be the other horizontal basis vector. Now track what happens to those three arrows under \(Q_3\).
+            \bigbreak \noindent 
+            \begin{enumerate}
+                \item The vertical arrow stays fixed. This is exactly \(Q_3\mathbf n=\mathbf n\).
+                \item The first horizontal arrow turns through some angle \(\theta\). Each of the three rotations preserves lengths and angles, so their composition does too. Since \(\mathbf u\) starts perpendicular to \(\mathbf n\), its image stays perpendicular to \(Q_3\mathbf n=\mathbf n\). Thus \(Q_3\mathbf u\) is still a horizontal unit vector. Call its signed angle from \(\mathbf u\) the angle \(\theta\).
+                \item The second horizontal arrow must turn through the same angle. Initially \(\mathbf v\) is \(90^\circ\) ahead of \(\mathbf u\), viewed from the tip of \(\mathbf n\). Rotations preserve both angles and handedness, so \(Q_3\mathbf v\) is still \(90^\circ\) ahead of \(Q_3\mathbf u\). If the first arrow ends at angle \(\theta\), the second ends at \(\theta+90^\circ\). Both have turned by \(\theta\).
+            \end{enumerate}
+            Now compare \(Q_3\) with a single rotation by \(\theta\) about \(\mathbf n\). They send all three basis arrows to exactly the same places. Every vector is a linear combination of those arrows, so the two transformations agree on every vector. That proves they are the same transformation.
+            \bigbreak \noindent 
+            Geometrically, picture a stack of horizontal sheets pierced by the fixed line. A point at height \(h\) can be written as \(h\mathbf n+\mathbf w\), where \(\mathbf w\) is the horizontal arrow from the line to the point. By linearity,
+            \[
+                Q_3(h\mathbf n+\mathbf w)=h\mathbf n+Q_3\mathbf w.
+            \]
+            The point stays on its sheet, and its horizontal arrow swings through \(\theta\) around the spot where the line pierces that sheet. That is precisely what rotating about the line means.
+        \item \textbf{Finding the angle to swing around $\hat{n}$}: For roll \(\phi\), pitch \(\theta\), and yaw \(\psi\), form \(Q_3=R_z(\psi)R_y(\theta)R_x(\phi)\) using your plane convention. The angle of the equivalent single rotation about the axis is
+            \[
+                \boxed{\alpha=\cos^{-1}\!\left(\frac{\operatorname{tr}(Q_3)-1}{2}\right)},
+            \]
+            where \(\operatorname{tr}(Q_3)\) is the sum of the three diagonal entries. This gives the angle between \(0^\circ\) and \(180^\circ\).
+            \bigbreak \noindent 
+            Why does the diagonal sum give the angle? Imagine choosing \(\mathbf n\) as your new \(z\)-axis. In these coordinates, the equivalent rotation swings the \(xy\)-plane through \(\alpha\) and fixes the \(z\)-axis. Its matrix is therefore
+            \[
+                \begin{pmatrix}
+                    \cos\alpha&-\sin\alpha&0\\
+                    \sin\alpha&\cos\alpha&0\\
+                    0&0&1
+                \end{pmatrix}.
+            \]
+            The diagonal entries add to \(2\cos\alpha+1\). Changing the coordinate basis preserves the trace, so you can read that same sum directly from your original \(Q_3\).
 
 
 
