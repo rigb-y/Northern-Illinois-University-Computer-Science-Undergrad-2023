@@ -3215,10 +3215,191 @@
                     \text{undefined } &\quad \text{if } x = 0 \text{ and } y = 0 
                 \end{cases}
             .\end{align*}
+        \item \textbf{Coterminal angles}: Coterminal angles are angles in standard position (starting on the positive x-axis) that share the exact same terminal side, differing only by a whole number of full circle rotations
+            \bigbreak \noindent 
+            \fig{.4}{./figures/26.png}
         \item \textbf{Euler angles from $Q_3$}: Consider
             \begin{align*}
                 Q_{3} = Q_{z}(\psi)Q_y(\theta)Q_x(\phi)
             .\end{align*}
+            with the standard right-handed matrices
+            \[
+                R_x(\phi)=
+                \begin{pmatrix}1&0&0\\0&\cos\phi&-\sin\phi\\0&\sin\phi&\cos\phi\end{pmatrix},
+                \quad
+                R_y(\theta)=
+                \begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix},
+            \]
+            \[
+                R_z(\psi)=
+                \begin{pmatrix}\cos\psi&-\sin\psi&0\\\sin\psi&\cos\psi&0\\0&0&1\end{pmatrix}.
+            \]
+            Write \(q_{ij}\) for the entry in row \(i\), column \(j\) of \(Q_3\). We can derive the needed entries without multiplying out every entry.
+            \bigbreak \noindent 
+            Yaw and pitch come from the first column. The first column is \(Q_3\mathbf e_x\), where \(\mathbf e_x=(1,0,0)^T\). Apply the rotations from right to left:
+            \[
+                \mathbf e_x
+                \xrightarrow{R_x(\phi)}
+                \begin{pmatrix}1\\0\\0\end{pmatrix}
+                \xrightarrow{R_y(\theta)}
+                \begin{pmatrix}\cos\theta\\0\\-\sin\theta\end{pmatrix}
+                \xrightarrow{R_z(\psi)}
+                \begin{pmatrix}
+                    \cos\psi\cos\theta\\
+                    \sin\psi\cos\theta\\
+                    -\sin\theta
+                \end{pmatrix}.
+            \]
+            Therefore,
+            \[
+                q_{11}=\cos\psi\cos\theta,\quad
+                q_{21}=\sin\psi\cos\theta,\quad
+                q_{31}=-\sin\theta.
+            \]
+            A rotation matrix tells you where each original coordinate axis ends up. Its first column is where the original \(x\)-axis unit vector
+            \[
+                \mathbf e_x=\begin{pmatrix}1\\0\\0\end{pmatrix}
+            \]
+            ends up, because multiplying \(Q_3\mathbf e_x\) selects the first column.
+
+            For
+            \[
+                Q_3=R_z(\psi)R_y(\theta)R_x(\phi),
+            \]
+            apply the rotations to \(\mathbf e_x\) from right to left:
+            \begin{itemize}
+                \item Roll \(R_x(\phi)\) leaves \(\mathbf e_x\) unchanged because it rotates around the \(x\)-axis.
+                \item Pitch tilts it, giving \((\cos\theta,0,-\sin\theta)^T\).
+                \item Yaw turns its horizontal part around the \(z\)-axis.
+            \end{itemize}
+            So the first column is
+            \[
+                Q_3\mathbf e_x=
+                \begin{pmatrix}
+                    \cos\psi\cos\theta\\
+                    \sin\psi\cos\theta\\
+                    -\sin\theta
+                \end{pmatrix}.
+            \]
+            Its horizontal direction gives yaw, and its vertical component gives pitch. Roll does not appear because the original \(x\)-axis lies along the roll axis. This assumes the body’s \(x\)-axis is its forward direction and this rotation order is being used.
+            \bigbreak \noindent 
+            Yaw is a turn around the vertical \(z\)-axis, so it changes which direction the forward arrow points across the horizontal plane. Pitch tilts the forward arrow up or down, so it changes how much of the arrow points vertically.
+            \bigbreak \noindent 
+            That’s why the arrow’s horizontal direction shows yaw, while its vertical tilt shows pitch.
+            \bigbreak \noindent 
+            The first two entries contain \(\cos\psi\) and \(\sin\psi\) with the same factor \(\cos\theta\). Also, because
+            \[
+                q_{11}^2+q_{21}^2=\cos^2\theta,
+            \]
+            and we choose \(-90^\circ<\theta<90^\circ\), their positive square root is \(\cos\theta\). Thus
+            \[
+                \psi=\operatorname{atan2}(q_{21},q_{11}),\qquad
+                \theta=\operatorname{atan2}\!\left(-q_{31},\sqrt{q_{11}^2+q_{21}^2}\right).
+            \]
+            Here \(\operatorname{atan2}(y,x)\) returns the angle whose cosine and sine point in the direction \((x,y)\).
+            \bigbreak \noindent 
+            The connection is that atan2 recovers an angle from its sine and cosine together:
+            \[
+                \operatorname{atan2}(\sin a,\cos a)=a
+            \]
+            (up to a full turn). Its inputs are ordered as \((y,x)\), so you give it sine first, cosine second.
+            \bigbreak \noindent 
+            Since \(-90^\circ<\theta<90^\circ\), \(\cos\theta>0\). That shared positive factor does not change the direction of the pair \((q_{11},q_{21})\). The pair points in the same direction as \((\cos\psi,\sin\psi)\), so
+            \[
+                \psi=\operatorname{atan2}(q_{21},q_{11}).
+            \]
+            For any angle \(\theta\) between \(-90^\circ\) and \(90^\circ\), its point on the unit circle is on the right half of the circle. The \(x\)-coordinate there is \(\cos\theta\), so it is positive. That lets us write
+            \[
+                \sqrt{q_{11}^2+q_{21}^2}=|\cos\theta|=\cos\theta.
+            \]
+            The range restriction also picks one standard pitch value for a given orientation.
+
+            For the atan2 identity, picture an angle \(a\) measured from the positive \(x\)-axis. On the unit circle, the point at that angle has coordinates
+            \[
+                (x,y)=(\cos a,\sin a).
+            \]
+            atan2(y,x) returns the angle of the point \((x,y)\). Therefore,
+            \[
+                \operatorname{atan2}(\sin a,\cos a)=a,
+            \]
+            as long as \(a\) is in the function’s output range. Otherwise, it returns the coterminal angle in that range.
+            \bigbreak \noindent 
+            So \((\cos\psi,\sin\psi)\) points in direction \(\psi\). The pair \((q_{11},q_{21})\) equals that vector multiplied by \(\cos\theta\). Because \(\cos\theta>0\), this only changes the vector’s length, not its direction. Thus its direction is still \(\psi\), which is why
+            \[
+                \psi=\operatorname{atan2}(q_{21},q_{11}).
+            \]
+            We restrict \(\theta\) as a choice of convention to get one standard set of Euler angles for a rotation. The same rotation matrix can be described by different triples of angles.
+            \bigbreak \noindent 
+            For example,
+            \[
+                (\psi,\theta,\phi)
+                \quad\text{and}\quad
+                (\psi+180^\circ,\ 180^\circ-\theta,\ \phi+180^\circ)
+            \]
+            describe the same rotation under this \(R_zR_yR_x\) convention. So if one description has pitch outside \((-90^\circ,90^\circ)\), another equivalent description can put pitch inside that range by adjusting yaw and roll.
+            \bigbreak \noindent 
+            Choosing \(-90^\circ<\theta<90^\circ\) makes \(\cos\theta\) positive, which lets the formulas recover yaw and pitch consistently. It is a way to select a standard description of the orientation, not a claim that other pitch values are impossible. At exactly \(\theta=\pm90^\circ\), yaw and roll cannot be recovered separately.
+            \bigbreak \noindent 
+            You can see it by substituting the changed angles into the rotation matrix. Let
+            \[
+                \psi'=\psi+180^\circ,\qquad
+                \theta'=180^\circ-\theta,\qquad
+                \phi'=\phi+180^\circ.
+            \]
+            Their sines and cosines change as follows:
+            \[
+                \begin{array}{c|cc}
+                    &\cos&\sin\\ \hline
+                    \psi'&-\cos\psi&-\sin\psi\\
+                    \theta'&-\cos\theta&\sin\theta\\
+                    \phi'&-\cos\phi&-\sin\phi
+                \end{array}
+            \]
+            For instance, the first-column entries stay the same:
+            \[
+                \cos\psi'\cos\theta'
+                =(-\cos\psi)(-\cos\theta)
+                =\cos\psi\cos\theta,
+            \]
+            \[
+                \sin\psi'\cos\theta'
+                =(-\sin\psi)(-\cos\theta)
+                =\sin\psi\cos\theta,
+                \qquad
+                -\sin\theta'=-\sin\theta.
+            \]
+            The other entries stay the same too: their sign changes also cancel when the sine and cosine values are substituted. Thus both triples produce exactly the same matrix \(R_zR_yR_x\), so they describe the same orientation.
+            \bigbreak \noindent 
+            The angles differ, but the final orientation is identical because Euler angles are one of several ways to describe a rotation.
+            \bigbreak \noindent 
+            Roll comes from the third row. The third row is \(\mathbf e_z^TQ_3\). Since a \(z\)-rotation leaves the \(z\)-coordinate unchanged,
+            \[
+                \mathbf e_z^T R_z(\psi)=(0,0,1).
+            \]
+            Then
+            \[
+                (0,0,1)R_y(\theta)=(-\sin\theta,0,\cos\theta),
+            \]
+            and multiplying by \(R_x(\phi)\) gives
+            \[
+                \mathbf e_z^TQ_3=
+                (-\sin\theta,\ \cos\theta\sin\phi,\ \cos\theta\cos\phi).
+            \]
+            So \(q_{32}=\cos\theta\sin\phi\) and \(q_{33}=\cos\theta\cos\phi\). Their shared factor cancels when finding the angle:
+            \[
+                \phi=\operatorname{atan2}(q_{32},q_{33}).
+            \]
+            These formulas assume \(\cos\theta\ne0\). At pitch \(+90^\circ\) or \(-90^\circ\), yaw and roll cannot be determined separately from \(Q_3\).
+            \bigbreak \noindent 
+            Thus, the formulas are 
+            \[
+                \begin{aligned}
+                    \psi   &= \operatorname{atan2}(q_{21},q_{11}),\\
+                    \theta &= \operatorname{atan2}\!\left(-q_{31},\sqrt{q_{11}^2+q_{21}^2}\right),\\
+                    \phi   &= \operatorname{atan2}(q_{32},q_{33}).
+                \end{aligned}
+            \]
+
         \item \textbf{Euler angles from the rotation matrix found by Rodrigues}: We have
             \begin{align*}
                 Q_{3} &= (1-\cos\varphi)\hat n\hat n^T +\cos\varphi\,I +\sin\varphi 
@@ -3228,11 +3409,7 @@
                         -n_y&n_x&0
                 \end{pmatrix}
             .\end{align*}
-            Write \(q_{ij}\) for the entry in row \(i\), column \(j\) of \(Q_3\). We want angles satisfying
-            \[
-                Q_3=R_z(\psi)R_y(\theta)R_x(\phi),
-            \]
-            where \(\psi\) is yaw, \(\theta\) is pitch, and \(\phi\) is roll. For the usual choice \(-90^\circ<\theta<90^\circ\), the formulas are
+            Use the formulas above using $Q_{3}$ to find the Euler angles.
         \item \textbf{Finding rotation axis from Euler angles}: If your Euler angles give the rotation matrix \(Q_3\), the rotation axis is the direction that stays fixed when you apply \(Q_3\). So you find a nonzero vector \(\mathbf n\) satisfying
             \[
                 Q_3\mathbf n=\mathbf n
@@ -3288,6 +3465,45 @@
                 \end{pmatrix}.
             \]
             The diagonal entries add to \(2\cos\alpha+1\). Changing the coordinate basis preserves the trace, so you can read that same sum directly from your original \(Q_3\).
+        \item \textbf{Translations}: A translation vector is handled separately from the Euler angles. The Euler angles describe the object’s orientation. The translation vector \(\mathbf t=(t_x,t_y,t_z)^T\) describes where it is positioned.
+            \bigbreak \noindent 
+            Together, a rotation \(Q_3\) and translation \(\mathbf t\) act on a point \(\mathbf p\) as
+            \[
+                \mathbf p'=Q_3\mathbf p+\mathbf t.
+            \]
+            In homogeneous coordinates, this is written
+            \[
+                \begin{pmatrix}\mathbf p'\\1\end{pmatrix}
+                =
+                \begin{pmatrix}
+                    Q_3&\mathbf t\\
+                    0&1
+                \end{pmatrix}
+                \begin{pmatrix}\mathbf p\\1\end{pmatrix}.
+            \]
+            To recover the Euler angles, use only the \(3\times3\) block \(Q_3\). The translation is the last column and does not affect the orientation.
+
+            If you compose transformations, their translations do combine with the rotations. For column vectors,
+            \[
+                (Q_2,\mathbf t_2)(Q_1,\mathbf t_1)
+                =
+                (Q_2Q_1,\;Q_2\mathbf t_1+\mathbf t_2).
+            \]
+            So the order of transformations affects the final position.
+            \bigbreak \noindent 
+            Suppose you apply transformation \(T_1\) first, then \(T_2\). Each one rotates a point and then translates it:
+            \[
+                \mathbf p_1=Q_1\mathbf p+\mathbf t_1,
+                \qquad
+                \mathbf p_2=Q_2\mathbf p_1+\mathbf t_2.
+            \]
+            Substitute the first result into the second:
+            \[
+                \mathbf p_2
+                =Q_2(Q_1\mathbf p+\mathbf t_1)+\mathbf t_2
+                =(Q_2Q_1)\mathbf p+(Q_2\mathbf t_1+\mathbf t_2).
+            \]
+            So the combined rotation is \(Q_2Q_1\), and the combined translation is \(Q_2\mathbf t_1+\mathbf t_2\). The \(Q_2\mathbf t_1\) appears because the second rotation also rotates the position shift made by the first transformation. With column vectors, the rightmost transformation acts first.
 
 
 
