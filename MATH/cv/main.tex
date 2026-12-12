@@ -2573,6 +2573,25 @@
             \end{enumerate}
             \fig{.4}{./figures/24.png}
         \item \textbf{The circular points and their dual}: 
+            Under any similarity transformation there are two points on $\mathbf{l}_{\infty}$ which are fixed. These are the circular points (also called the absolute points) $\mathbf{I}$ and $\mathbf{J}$, with canonical coordinates
+            \[
+                \mathbf{I} = \begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix}, \qquad
+                \mathbf{J} = \begin{pmatrix} 1 \\ -i \\ 0 \end{pmatrix}.
+            \]
+            The circular points are a pair of complex conjugate ideal points. To see that they are fixed under an orientation-preserving similarity:
+            \begin{align*}
+                \mathbf{I}' &= \mathtt{H}_{\mathrm{S}}\mathbf{I} \\
+                &= \begin{bmatrix} 
+                s\cos\theta & -s\sin\theta & t_x \\ 
+                s\sin\theta & s\cos\theta & t_y \\ 
+                0 & 0 & 1 
+                \end{bmatrix} \begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix} \\
+                &= se^{-i\theta}\begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix} = \mathbf{I}
+            \end{align*}
+            with an analogous proof for $\mathbf{J}$. A reflection swaps $\mathbf{I}$ and $\mathbf{J}$. The converse is also true, i.e., if the circular points are fixed then the linear transformation is a similarity. The proof is left as an exercise. To summarize:
+        \item \textbf{Result 2.21.} The circular points, $I,J$, are fixed points under the projective transformation $H$ if and only if $H$ is a similarity
+
+
 
 
 
@@ -2770,6 +2789,7 @@
                 H_{A}^{-1} = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix}^{-1} = \begin{pmatrix} A^{-1} & -A^{-1}\mathbf{t} \\ \mathbf{0}^{T} & 1 \end{pmatrix}
             .\end{align*}
         \item \textbf{Result 2.17}. The line at infinity, $\mathbf{\ell}_{\infty }$, is a fixed line under the projective transformation H if and only if H is an affinity.
+        \item \textbf{Result 2.21.} The circular points, $I,J$, are fixed points under the projective transformation $H$ if and only if $H$ is a similarity
 
 
 
@@ -3504,12 +3524,209 @@
                 =(Q_2Q_1)\mathbf p+(Q_2\mathbf t_1+\mathbf t_2).
             \]
             So the combined rotation is \(Q_2Q_1\), and the combined translation is \(Q_2\mathbf t_1+\mathbf t_2\). The \(Q_2\mathbf t_1\) appears because the second rotation also rotates the position shift made by the first transformation. With column vectors, the rightmost transformation acts first.
-
+            \bigbreak \noindent 
+            So the rotated point is
+            \[
+                z'=ze^{i\theta}.
+            \]
+            For example, a \(90^\circ\) counterclockwise rotation uses \(e^{i\pi/2}=i\). Multiplying gives
+            \[
+                i(x+iy)=-y+ix,
+            \]
+            so the point \((x,y)\) becomes \((-y,x)\).
+            \bigbreak \noindent 
+            This is the same operation as the rotation matrix
+            \[
+                \begin{pmatrix}x'\\y'\end{pmatrix}
+                =
+                \begin{pmatrix}
+                    \cos\theta&-\sin\theta\\
+                    \sin\theta&\cos\theta
+                \end{pmatrix}
+                \begin{pmatrix}x\\y\end{pmatrix}.
+            \]
+            Rotations compose especially simply: multiplying by \(e^{i\alpha}\) and then \(e^{i\beta}\) gives \(e^{i(\alpha+\beta)}\). A rotation about a point \(c\), rather than the origin, is
+            \[
+                z'=c+(z-c)e^{i\theta}.
+            \]
+        \item \textbf{$e^{i\theta} = \cos{\left(\theta \right)}  + i\sin{\left(\theta \right)}$}: The power series (Maclaurin series) for \(e^{x}\) is:
+            \begin{align*}
+                e^{x}=\sum _{n=0}^{\infty }\frac{x^{n}}{n!}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\frac{x^{4}}{4!}+\cdots 
+            .\end{align*}
+            This series converges for all real numbers \(x \in \mathbb{R}\) (and all complex numbers \(z \in \mathbb{C}\)), with an infinite radius of convergence (R = ∞)
+            \bigbreak \noindent 
+            Centered at \(x = 0\) (Maclaurin series), the power series for cosine and sine (with \(x\) in radians) are
+            \begin{align*}
+                \cos (x)&=\sum _{n=0}^{\infty }\frac{(-1)^{n}}{(2n)!}x^{2n}=1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\frac{x^{6}}{6!}+\cdots \\
+                \sin (x)&=\sum _{n=0}^{\infty }\frac{(-1)^{n}}{(2n+1)!}x^{2n+1}=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\frac{x^{7}}{7!}+\cdots 
+            .\end{align*}
+            Both series converge for every real number \(x \in (-\infty, \infty)\) (an infinite radius of convergence).
+            \bigbreak \noindent 
+            One way to see where the identity comes from is to use the power series for the exponential:
+            \[
+                e^{i\theta}
+                =1+i\theta+\frac{(i\theta)^2}{2!}+\frac{(i\theta)^3}{3!}+\cdots.
+            \]
+            Since powers of \(i\) cycle through \(1,i,-1,-i\), the even-power terms add up to \(\cos\theta\), while the odd-power terms add up to \(i\sin\theta\). Thus
+            \[
+                e^{i\theta}=\cos\theta+i\sin\theta.
+            \]
+            Geometrically, this complex number is the point \((\cos\theta,\sin\theta)\) on the unit circle. Multiplying another complex number by it rotates that number by \(\theta\).
+            \bigbreak \noindent 
+            A complex number \(a+ib\) is represented in the plane by the point \((a,b)\): its real part is the horizontal coordinate, and its imaginary part is the vertical coordinate.
+            \bigbreak \noindent 
+            That point lies on the unit circle because its distance from the origin is
+            \[
+                \sqrt{\cos^2\theta+\sin^2\theta}=1.
+            \]
+            The angle it makes with the positive horizontal axis is \(\theta\), since its coordinates on the unit circle are \((\cos\theta,\sin\theta)\).
+            \bigbreak \noindent 
+            Now take any nonzero complex number \(z\). Write it in polar form as
+            \[
+                z=r(\cos\phi+i\sin\phi),
+            \]
+            where \(r\) is its distance from the origin and \(\phi\) is its angle. Multiplying by \(e^{i\theta}\) gives
+            \[
+                ze^{i\theta}
+                =r(\cos\phi+i\sin\phi)(\cos\theta+i\sin\theta).
+            \]
+            Using the angle-addition formulas, this becomes
+            \[
+                ze^{i\theta}
+                =r\bigl(\cos(\phi+\theta)+i\sin(\phi+\theta)\bigr).
+            \]
+            The distance from the origin is still \(r\), but the angle has changed from \(\phi\) to \(\phi+\theta\). So multiplication by \(e^{i\theta}\) rotates \(z\) by \(\theta\) around the origin.
+        \item \textbf{Rotations with complex numbers}: 
+            Represent a point in the plane as a complex number:
+            \[
+                z=x+iy.
+            \]
+            To rotate it counterclockwise by an angle \(\theta\) about the origin, multiply by the unit complex number
+            \[
+                e^{i\theta}=\cos\theta+i\sin\theta.
+            \]
+        \item \textbf{Euler rotation complex conjugate}: We have
+            \begin{align*}
+                e^{-i\theta } = \cos{\left(\theta \right)} - i\sin{\left(\theta \right)}
+            .\end{align*}
+            To find \(e^{-i\theta }\), replace \(\theta \) with \(-\theta \) in Euler's formula:
+            \begin{align*}
+                e^{-i\theta }=\cos (-\theta )+i\sin (-\theta )
+            .\end{align*}
+            Next, apply the symmetry properties of sine and cosine:
+            \begin{itemize}
+                \item Cosine is an even function: \(\cos(-\theta) = \cos(\theta)\)
+                \item Sine is an odd function: \(\sin(-\theta) = -\sin(\theta)\)
+            \end{itemize}
+            Substituting these in gives the complex conjugate of \(e^{i\theta }\):
+            \begin{align*}
+                e^{-i\theta }=\cos (\theta )-i\sin (\theta )
+            .\end{align*}
+        \item \textbf{Note about complex numbers}: 
+            \begin{align*}
+                z = x + iy = i(y - ix)
+            .\end{align*}
+        \item \textbf{Quaternion}: A quaternion is a number with one real part and three imaginary parts:
+            \[
+                q=w+xi+yj+zk
+            \]
+            You can also write it as a pair: \(q=(w,\mathbf{u})\), where \(w\) is the real part and \(\mathbf{u}=(x,y,z)\) is the three-part imaginary part. Quaternions extend complex numbers: instead of one imaginary unit \(i\), they have three, \(i,j,k\), with rules
+            \[
+                i^2=j^2=k^2=ijk=-1.
+            \]
+            A unit quaternion can represent a 3D rotation. For a rotation by angle \(\theta\) around a unit axis \(\mathbf{n}\), it is
+            \[
+                q=\left(\cos\frac{\theta}{2},\ \mathbf{n}\sin\frac{\theta}{2}\right).
+            \]
+            The half-angle is part of the rotation formula. To rotate a vector \(\mathbf{v}\), write it as the quaternion \(p=(0,\mathbf{v})\), then compute
+            \[
+                p'=q\,p\,q^{-1}.
+            \]
+            For a unit quaternion, \(q^{-1}\) is its conjugate. The result \(p'\) has the form \((0,\mathbf{v}')\), where \(\mathbf{v}'\) is the rotated vector.
+            \bigbreak \noindent 
+            For example, a \(90^\circ\) rotation about the \(z\)-axis uses
+            \[
+                q=\left(\cos45^\circ,\ (0,0,\sin45^\circ)\right).
+            \]
+            Applying it to \((1,0,0)\) gives \((0,1,0)\).
+            \bigbreak \noindent 
+            Take the vector \(\mathbf v=(1,0,0)\), and rotate it by \(\pi/2\) (90°) about the \(z\)-axis.
+            Write a quaternion as \(w+xi+yj+zk\). Encode the vector as the pure quaternion
+            \[
+                p=0+1i+0j+0k=i.
+            \]
+            The rotation quaternion is
+            \[
+                q=\cos\frac{\pi}{4}+k\sin\frac{\pi}{4}
+                =\frac{\sqrt2}{2}+\frac{\sqrt2}{2}k.
+            \]
+            For a unit quaternion, the inverse is its conjugate, so
+            \[
+                q^{-1}=\frac{\sqrt2}{2}-\frac{\sqrt2}{2}k.
+            \]
+            Rotate \(p\) using \(p'=q p q^{-1}\). First multiply \(q\) by \(p=i\):
+            \[
+                \begin{aligned}
+                    qp
+                    &=\left(\frac{\sqrt2}{2}+\frac{\sqrt2}{2}k\right)i\\
+                    &=\frac{\sqrt2}{2}i+\frac{\sqrt2}{2}(ki)\\
+                    &=\frac{\sqrt2}{2}i+\frac{\sqrt2}{2}j,
+                \end{aligned}
+            \]
+            because \(ki=j\). Now multiply by \(q^{-1}\):
+            \[
+                \begin{aligned}
+                    p'
+                    &=\left(\frac{\sqrt2}{2}i+\frac{\sqrt2}{2}j\right)
+                    \left(\frac{\sqrt2}{2}-\frac{\sqrt2}{2}k\right)\\
+                    &=\frac12 i+\frac12 j-\frac12(ik)-\frac12(jk)\\
+                    &=\frac12 i+\frac12 j+\frac12 j-\frac12 i\\
+                    &=j.
+                \end{aligned}
+            \]
+            Here \(ik=-j\) and \(jk=i\). So \(p'=j\), which represents the vector \((0,1,0)\). The \(x\)-axis vector has rotated 90° about the \(z\)-axis to point along the \(y\)-axis.
+        \item \textbf{Quaternion multiplication}: 
+            The products come from the definition of quaternion multiplication. With the usual right-handed convention,
+            \[
+                ij=k,\qquad jk=i,\qquad ki=j.
+            \]
+            Reversing the order changes the sign:
+            \[
+                ji=-k,\qquad kj=-i,\qquad ik=-j.
+            \]
+            So \(ik=-j\) because \(ik\) is the reverse of \(ki=j\). And \(jk=i\) is one of the cyclic products in the definition.
+            \bigbreak \noindent 
+            There’s a geometric way to remember the signs: treat \(i,j,k\) like the \(x,y,z\) directions. The product of two different imaginary units follows the direction of their cross product:
+            \[
+                \mathbf{x}\times\mathbf{z}=-\mathbf{y}
+                \quad\Rightarrow\quad ik=-j,
+                \qquad
+                \mathbf{y}\times\mathbf{z}=\mathbf{x}
+                \quad\Rightarrow\quad jk=i.
+            \]
+            This assumes the standard right-handed convention; choosing the opposite convention would reverse the sign
+            \bigbreak \noindent 
+            In the standard right-handed coordinate system,
+            \[
+                \mathbf z\times\mathbf x=\mathbf y.
+            \]
+            Therefore,
+            \[
+                \mathbf x\times\mathbf z
+                =-(\mathbf z\times\mathbf x)
+                =-\mathbf y.
+            \]
+            The minus sign also follows from the right-hand rule: curl your right-hand fingers from \(\mathbf x\) toward \(\mathbf z\); your thumb points in the \(-\mathbf y\) direction. So \(\mathbf x\times\mathbf z\) cannot be \(+\mathbf y\) under the standard convention.
+        \item \textbf{Quaternion facts}
+            \begin{itemize}
+                \item Quaternion multiplication combines rotations. Order matters: in general, \(q_1q_2\ne q_2q_1\).
+                \item \(q\) and \(-q\) represent the same rotation.
+                \item Quaternions are useful for smoothly combining and interpolating rotations, and they avoid some problems that Euler angles have, such as gimbal lock.
+            \end{itemize}
+        \item \textbf{Gimbal lock}: Gimbal lock happens when two rotation axes in a three-axis system line up parallel to each other, causing the system to lose one degree of freedom. When that alignment occurs, moving two separate axes produces the same rotation, leaving rotation along a third direction blocked or awkward
 
 
     \end{itemize}
-
-
 
 
 
