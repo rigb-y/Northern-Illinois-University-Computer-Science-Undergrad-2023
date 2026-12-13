@@ -2573,7 +2573,7 @@
             \end{enumerate}
             \fig{.4}{./figures/24.png}
         \item \textbf{The circular points and their dual}: 
-            Under any similarity transformation there are two points on $\mathbf{l}_{\infty}$ which are fixed. These are the circular points (also called the absolute points) $\mathbf{I}$ and $\mathbf{J}$, with canonical coordinates
+            Under any similarity transformation there are two points on $\mathbf{\ell}_{\infty}$ which are fixed. These are the circular points (also called the absolute points) $\mathbf{I}$ and $\mathbf{J}$, with canonical coordinates
             \[
                 \mathbf{I} = \begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix}, \qquad
                 \mathbf{J} = \begin{pmatrix} 1 \\ -i \\ 0 \end{pmatrix}.
@@ -2617,19 +2617,19 @@
             \bigbreak \noindent 
             Yes, if \(B = 0\) and \(A \neq C\), you get an axis-aligned ellipse, provided that \(A\) and \(C\) have the same sign (both positive or both negative) and the equation has real solutions.
 
-        \item \textbf{Note}: The name “circular points” arises because every circle intersects $\mathbf{l}_{\infty }$ at the circular points. To see this, start from the equation for a conic In the case that the conic is a circle: $a=c$ and $b=0$. Then
+        \item \textbf{Note}: The name “circular points” arises because every circle intersects $\mathbf{\ell}_{\infty }$ at the circular points. To see this, start from the equation for a conic In the case that the conic is a circle: $a=c$ and $b=0$. Then
             \begin{align*}
                 x_{1}^{2}+x_{2}^{2}+dx_{1}x_{3}+ex_{2}x_{3}+fx_{3}^{2}=0
             .\end{align*}
-            where $a$ has been set to unity. This conic intersects $\mathbf{l}_{\infty }$ in the (ideal) points for which $x_{3}=0$, namely
+            where $a$ has been set to unity. This conic intersects $\mathbf{\ell}_{\infty }$ in the (ideal) points for which $x_{3}=0$, namely
             \begin{align*}
                 x_{1}^{2}+x_{2}^{2}=0
             \end{align*}
-            with solution $\mathbf{I} = (1, i, 0)^{\mathsf{T}}$ and $\mathbf{J} = (1, -i, 0)^{\mathsf{T}}$, i.e., any circle intersects $\mathbf{l}_{\infty}$ in the circular points. In Euclidean geometry it is well known that a circle is specified by three points. The circular points enable an alternative computation. A circle can be computed using the general formula for a conic defined by five points, where the five points are the three points augmented with the two circular points.
+            with solution $\mathbf{I} = (1, i, 0)^{\mathsf{T}}$ and $\mathbf{J} = (1, -i, 0)^{\mathsf{T}}$, i.e., any circle intersects $\mathbf{\ell}_{\infty}$ in the circular points. In Euclidean geometry it is well known that a circle is specified by three points. The circular points enable an alternative computation. A circle can be computed using the general formula for a conic defined by five points, where the five points are the three points augmented with the two circular points.
             \bigbreak \noindent 
             "Setting \(a\) to unity" means setting \(a = 1\)—and because homogeneous coordinates scale freely, you can always divide the entire conic equation by \(a\) (as long as \(a \neq 0\)) to make the \(x_{1}^{2}\) term have a coefficient of \(1\).
             \bigbreak \noindent 
-            The line at infinity \(\mathbf{l}_{\infty }\) is given by \(x_3 = 0\). Plugging \(x_3 = 0\) into the circle equation kills every term containing \(x_{3}\), leaving:
+            The line at infinity \(\mathbf{\ell}_{\infty }\) is given by \(x_3 = 0\). Plugging \(x_3 = 0\) into the circle equation kills every term containing \(x_{3}\), leaving:
             \(x_{1}^{2}+x_{2}^{2}=0\)
             Factoring over the complex numbers (using \(i^2 = -1\)):
             \((x_{1}+ix_{2})(x_{1}-ix_{2})=0\)
@@ -2654,11 +2654,86 @@
                 \begin{pmatrix} 1 \\ -i \\ 0 \end{pmatrix} \begin{pmatrix} 1 & i & 0 \end{pmatrix} = 
                 \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}
             \]
+            The conic $\mathtt{C}_{\infty }^{*}$ is fixed under similarity transformations in an analogous fashion to the fixed properties of circular points. A conic is fixed if the same matrix results (up to scale) under the transformation rule. Since $\mathtt{C}_{\infty }^{*}$ is a dual conic it transforms according to result
+            \begin{align*}
+                C^{\ast\,^{\prime}} = HC^{\ast}H^{T}
+            \end{align*}
+            and one can verify that under the point transformation $\mathbf{x}'=\mathtt{H}_{\mathrm{S}}\mathbf{x}$
+            \begin{align*}
+                \mathtt{C}_{\infty }^{*'}=\mathtt{H}_{\mathrm{S}}\mathtt{C}_{\infty }^{*}\mathtt{H}_{\mathrm{S}}^{\mathsf{T}}=\mathtt{C}_{\infty }^{*}
+            .\end{align*}
+            The converse is also true, and we have the following result.
+        \item \textbf{Result 2.22}: The dual conic $\mathtt{C}_{\infty }^{*}$ is fixed under the projective transformation H if and only if H is a similarity.
+        \item \textbf{Properties of the dual conic}: Some properties of $\mathtt{C}_{\infty }^{*}$ in any projective frame 
+            \begin{enumerate}[label=(\roman*)]
+                \item $\mathtt{C}_{\infty}^{*}$ has 4 degrees of freedom: a $3 \times 3$ homogeneous symmetric matrix has 5 degrees of freedom, but the constraint $\det \mathtt{C}_{\infty}^{*} = 0$ reduces the degrees of freedom by 1.
+                \item $\mathbf{\ell}_{\infty}$ is the null vector of $\mathtt{C}_{\infty}^{*}$. This is clear from the definition: the circular points lie on $\mathbf{\ell}_{\infty}$, so that $\mathbf{I}^{\mathsf{T}}\mathbf{\ell}_{\infty} = \mathbf{J}^{\mathsf{T}}\mathbf{\ell}_{\infty} = 0$; then
+                    \[
+                        \mathtt{C}_{\infty}^{*}\mathbf{\ell}_{\infty} = (\mathbf{I}\mathbf{J}^{\mathsf{T}} + \mathbf{J}\mathbf{I}^{\mathsf{T}})\mathbf{\ell}_{\infty} = \mathbf{I}(\mathbf{J}^{\mathsf{T}}\mathbf{\ell}_{\infty}) + \mathbf{J}(\mathbf{I}^{\mathsf{T}}\mathbf{\ell}_{\infty}) = \mathbf{0}.
+                    \]
+            \end{enumerate}
+        \item \textbf{The dual conic and dot products}: Consider lines $\mathbf{\ell}$ and $\mathbf{m}$, where
+            \begin{align*}
+                \mathbf{\ell} &= (\ell_1, \ell_2, \ell_3)^{T} \implies \ell_1 x + \ell_2 y + \ell_3 = 0 \\
+                \mathbf{m} &= (m_1, m_2, m_3)^{T} \implies m_1 x + m_2 y + m_3 = 0 
+            .\end{align*}
+            We have
+            \begin{align*}
+                \mathbf{\ell}^{T}m = \ell_1 m_1 + \ell_2 m_2 + \ell_3 m_3
+            .\end{align*}
+            Recall the circular points $\mathbf{I}, \mathbf{J}$:
+            \begin{align*}
+                \mathbf{I} = \begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix}, \quad \mathbf{J} = \begin{pmatrix} 1 \\ -i \\ 0 \end{pmatrix}
+            .\end{align*}
+            Observe that
+            \begin{align*}
+                \mathbf{\ell}^{T}I = \ell_{1} + i\ell_2, \quad \ell^{T}J = \ell_1 - i\ell_2, \\ 
+                \mathbf{m}^{T}I = m_{1} + im_2, \quad m^{T}J = m_1 - im_2
+            .\end{align*}
+            From here, 
+            \begin{align*}
+                (\mathbf{\ell}^{T}I)(\mathbf{m}^{T}J) + (\mathbf{\ell}^{T}J)(\mathbf{m}^{T}I) = ... = 2(\ell_1m_1 + \ell_2m_2)
+            .\end{align*}
+            Notice that
+            \begin{align*}
+                (\mathbf{\ell}^{T}I)(\mathbf{m}^{T}J) + (\mathbf{\ell}^{T}J)(\mathbf{m}^{T}I)  &= (\mathbf{\ell}^{T}I)(J^{T}\mathbf{m}) + (\mathbf{\ell}^{T}J)(I^{T}\mathbf{m})  \\
+                                                                                               &=\mathbf{\ell}^{T}(IJ^{T} + JI^{T})\mathbf{m} =\mathbf{\ell}^{T}C^{*}_{\infty}\mathbf{m}
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                \ell_{1}m_{1} + \ell_{2} = \frac{1}{2}\mathbf{\ell}^{T}C^{*}_{\infty}\mathbf{m}
+            .\end{align*}
+            Similarly,
+            \begin{align*}
+                \mathbf{\ell}^{T}\mathbf{\ell} &= \ell_1^{2} + \ell_{2}^{2} = \frac{1}{2}\mathbf{\ell}^{T}C^{*}_{\infty}\mathbf{\ell}, \\
+                \mathbf{m}^{T}\mathbf{m} &= m_1^{2} + m_{2}^{2} = \frac{1}{2}\mathbf{m}^{T}C^{*}_{\infty}\mathbf{m}
+            .\end{align*}
 
-
-
-
-
+        \item \textbf{Angles on the projective plane}: In Euclidean geometry the angle between two lines is computed from the dot product of their normals. For the lines $\boldsymbol{\ell} = (\ell_1, \ell_2, \ell_3)^{\mathsf{T}}$ and $\mathbf{m} = (m_1, m_2, m_3)^{\mathsf{T}}$ with normals parallel to $(\ell_1, \ell_2)^{\mathsf{T}}$ and $(m_1, m_2)^{\mathsf{T}}$ respectively, the angle is
+            \[
+                \cos \theta = \frac{\ell_1 m_1 + \ell_2 m_2}{\sqrt{(\ell_1^2 + \ell_2^2)(m_1^2 + m_2^2)}}
+            \]
+            The problem with this expression is that the first two components of $\mathbf{\ell}$ and $\mathbf{m}$ do not have well defined transformation properties under projective transformations (they are not tensors), and so (2.21) cannot be applied after an affine or projective transformation of the plane. However, an analogous expression to (2.21) which is invariant to projective transformations is
+            \begin{align*}
+                \cos \theta =\frac{\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell})(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            .\end{align*}
+            where $\mathtt{C}_{\infty }^{*}$ is the conic dual to the circular points. It is clear that in a Euclidean coordinate system reduces to first form. It may be verified that this is invariant to projective transformations by using the transformation rules for lines
+            \begin{align*}
+                \mathbf{\ell}^{\prime} = H^{-T}\mathbf{\ell}
+            ,\end{align*}
+            and dual conics
+            \begin{align*}
+                C^{\ast\,\prime} = HC^{\ast}H^{T}
+            \end{align*}
+            under the point transformation $\mathbf{x}'=\mathtt{H}\mathbf{x}$. For example, the numerator transforms as
+            \begin{align*}
+                \mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}\mapsto \mathbf{\ell}^{\mathsf{T}}\mathtt{H}^{-1}\mathtt{HC}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\mathtt{H}^{-\mathsf{T}}\mathbf{m}=\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}
+            .\end{align*}
+            It may also be verified that the scale of the homogeneous objects cancels between the numerator and denominator. Thus (2.22) is indeed invariant to the projective frame. To summarize, we have shown
+        \item \textbf{Result 2.23}: Once the conic $\mathtt{C}_{\infty}^{*}$ is identified on the projective plane then Euclidean angles may be measured by
+        \item \textbf{Result 2.24}: Lines $\boldsymbol{\ell}$ and $\mathbf{m}$ are orthogonal if $\boldsymbol{\ell}^{\mathsf{T}}\mathtt{C}_{\infty}^{*}\mathbf{m} = 0$.
+            Geometrically, if l and m satisfy $\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=0$, then the lines are conjugate with respect to the conic $\mathtt{C}_{\infty }^{*}$
+        \item \textbf{Length ratios}: Length ratios may also be measured once $\mathtt{C}_{\infty}^{*}$ is identified. Consider the triangle shown in Figure 2.16 with vertices $\mathbf{a}, \mathbf{b}, \mathbf{c}$. From the standard trigonometric sine rule the ratio of lengths $d(\mathbf{b}, \mathbf{c}) : d(\mathbf{a}, \mathbf{c}) = \sin \alpha : \sin \beta$, where $d(\mathbf{x}, \mathbf{y})$ denotes the Euclidean distance between the points $\mathbf{x}$ and $\mathbf{y}$. Using (2.22), both $\cos \alpha$ and $\cos \beta$ may be computed from the lines $\boldsymbol{\ell}' = \mathbf{a}' \times \mathbf{b}'$, $\mathbf{m}' = \mathbf{c}' \times \mathbf{a}'$ and $\mathbf{n}' = \mathbf{b}' \times \mathbf{c}'$ for any
 
 
 
@@ -2856,6 +2931,22 @@
             .\end{align*}
         \item \textbf{Result 2.17}. The line at infinity, $\mathbf{\ell}_{\infty }$, is a fixed line under the projective transformation H if and only if H is an affinity.
         \item \textbf{Result 2.21.} The circular points, $I,J$, are fixed points under the projective transformation $H$ if and only if $H$ is a similarity
+            \begin{align*}
+                I = \begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix}, \quad J = \begin{pmatrix} 1 \\ -i \\ 0 \end{pmatrix}
+            .\end{align*}
+        \item \textbf{Result 2.22}: The dual conic $\mathtt{C}_{\infty }^{*}$ is fixed under the projective transformation H if and only if H is a similarity.
+            \begin{align*}
+                C^{*} = IJ^{T} + JI^{T}
+            .\end{align*}
+        \item \textbf{Conjugate lines}: In geometry—especially conic sections and projective geometry—conjugate lines with respect to a conic are two lines where each passes through the pole of the other. Equivalently, the pole of one line lies on the other line
+        \item \textbf{Angles on the projective plane}: 
+            \begin{align*}
+                \cos \theta =\frac{\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell})(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            .\end{align*}
+            where $\mathtt{C}_{\infty }^{*}$ is the conic dual to the circular points.
+        \item \textbf{Result 2.23}: Once the conic $\mathtt{C}_{\infty}^{*}$ is identified on the projective plane then Euclidean angles may be measured by
+        \item \textbf{Result 2.24}: Lines $\boldsymbol{\ell}$ and $\mathbf{m}$ are orthogonal if $\boldsymbol{\ell}^{\mathsf{T}}\mathtt{C}_{\infty}^{*}\mathbf{m} = 0$.
+            Geometrically, if $\ell$ and $m$ satisfy $\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=0$, then the lines are conjugate with respect to the conic $\mathtt{C}_{\infty }^{*}$
 
 
 
@@ -2865,6 +2956,68 @@
     \pagebreak 
     \unsect{Additional geometry}
     \begin{itemize}
+        \item \textbf{Three points identify a circle}: Three distinct, non-collinear points identify a unique circle because their perpendicular bisectors intersect at a single point that serves as the circle's center (circumcenter), locking in a single radius
+            \begin{itemize}
+                \item \textbf{Infinite options:} Any two points can lie on infinitely many circles of different sizes.
+                \item \textbf{A line of centers:} The center of every circle passing through two points \(A\) and \(B\) must sit somewhere along the perpendicular bisector of segment \(AB\), since every point on that line is equidistant from \(A\) and \(B\)
+                \item \textbf{Intersecting bisectors:} Add a third point \(C\) that isn't on the same straight line. The center must now also sit on the perpendicular bisector of segment \(BC\) (or \(AC\)) so it stays equidistant from \(C\) too
+                \item \textbf{One unique center:} Because \(A\), \(B\), and \(C\) are not collinear, those two perpendicular bisectors are not parallel—they cross at one exact point, called the circumcenter
+                \item \textbf{One unique radius:} The distance from that intersection point to any of the three points gives the one radius that hits all three. (If the three points are collinear, the bisectors are parallel and never meet, so no finite circle passes through all three.)
+            \end{itemize}
+            \begin{center}
+            \pgfdeclarelayer{background}\pgfdeclarelayer{edgelayer}\pgfdeclarelayer{nodelayer}\pgfsetlayers{background,edgelayer,nodelayer,main}
+            \tikzset{style/.style={#1}}
+            \definecolor{gc_000000}{HTML}{000000}
+            \definecolor{gc_FFFFFF}{HTML}{FFFFFF}
+            \definecolor{gc_CCCCCC}{HTML}{CCCCCC}
+            \definecolor{gc_D8F8D8}{HTML}{D8F8D8}
+            \definecolor{gc_E8A5A5}{HTML}{E8A5A5}
+            \definecolor{gc_CFE6FF}{HTML}{CFE6FF}
+            \definecolor{gc_E03131}{HTML}{E03131}
+            \definecolor{gc_1E1E1E}{HTML}{1E1E1E}
+            \tikzset{
+                gs_dot/.style={shape=circle, fill=gc_000000, draw=gc_000000, minimum size=0.12cm, inner sep=0pt},
+                gs_white/.style={shape=circle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.5cm},
+                gs_gray/.style={shape=circle, fill=gc_CCCCCC, draw=gc_000000, minimum size=0.5cm},
+                gs_green/.style={shape=circle, fill=gc_D8F8D8, draw=gc_000000, minimum size=0.5cm},
+                gs_red/.style={shape=circle, fill=gc_E8A5A5, draw=gc_000000, minimum size=0.5cm},
+                gs_blue/.style={shape=circle, fill=gc_CFE6FF, draw=gc_000000, minimum size=0.5cm},
+                gs_box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                gs_rounded box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm, rounded corners},
+                gs_diamond/.style={shape=diamond, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                gs_triangle/.style={shape=regular polygon, regular polygon sides=3, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                gs_text/.style={inner sep=1pt},
+                gs_vertex/.style={minimum size=0cm, inner sep=0pt},
+                gs_plain/.style={-},
+                gs_arrow/.style={->},
+                gs_biarrow/.style={<->},
+                gs_dashed/.style={-, dashed},
+                gs_double/.style={-, double},
+            }
+            \begin{tikzpicture}
+                \begin{pgfonlayer}{nodelayer}
+                    \node [style={gs_white}] (0) at (0, 57.140625) {};
+                    \node [style={gs_white}] (1) at (0, 52) {};
+                    \node [style={gs_white}] (2) at (3.5, 54) {};
+                \end{pgfonlayer}
+                \begin{pgfonlayer}{edgelayer}
+                    \draw [style={gs_plain}] (1) to (0);
+                    \draw [style={gs_plain}] (0) to (2);
+                \end{pgfonlayer}
+                \node at (-0.5, 57.5) {B};
+                \node at (-0.35, 51.6406) {A};
+                \node at (3, 53.7344) {C};
+                \draw[draw=gc_000000] (-3.8594, 54.3906) -- (5.5, 54.5);
+                \draw[draw=gc_000000] (3.6563, 57.1406) -- (-2.3437, 51.6406);
+                \node at (4.125, 57.1406) {$\perp_{\overline{BC}}$};
+                \node at (5.6406, 54.2656) {$\perp_{\overline{AB}}$};
+                \draw[draw=gc_E03131, fill=gc_E03131] (0.7031, 54.4453) ellipse (0.1172 and 0.125);
+                \draw[draw=gc_1E1E1E, fill=gc_1E1E1E] (0, 54.4453) ellipse (0.1172 and 0.125);
+                \draw[draw=gc_1E1E1E, fill=gc_1E1E1E] (1.8828, 55.5) ellipse (0.1172 and 0.125);
+                \draw[draw=gc_1E1E1E, dashed, fill opacity=0.35] (0.7031, 54.5) ellipse (2.7877 and 2.7286);
+            \end{tikzpicture}
+        \end{center}
+
         \item \textbf{Moving axes}: Moving axes are coordinate axes attached to the object. Imagine drawing an \(x\)-arrow on a model plane that points toward its nose. When you turn the plane, the arrow turns with it. That arrow is the plane’s \(+x\)-axis.
             \bigbreak \noindent 
             Now imagine a second \(x\)-arrow taped to the floor. That arrow is the room’s \(+x\)-axis, and it stays fixed.
@@ -3133,7 +3286,272 @@
                 \item \textbf{Reference vector must be non-zero:} You need a non-zero \(\mathbf{v}\) (or a non-trivial subspace) to define a "parallel" direction; dividing by \(\Vert{}\mathbf{v}\Vert{}^2 = 0\) is undefined.
                 \item \textbf{Already parallel or normal:} If \(\mathbf{u}\) is already parallel to \(\mathbf{v}\), then \(\mathbf{u}_{\parallel} = \mathbf{u}\) and \(\mathbf{u}_{\perp} = \mathbf{0}\). If \(\mathbf{u}\) is already normal to \(\mathbf{v}\), then \(\mathbf{u}_{\parallel} = \mathbf{0}\) and \(\mathbf{u}_{\perp} = \mathbf{u}\).
             \end{itemize}
-
+        \item \textbf{Law of cosines}: You can build the formula from a triangle with sides \(a\), \(b\), and \(c\), where angle \(C\) is opposite side \(c\)
+            \bigbreak \noindent 
+            \begin{center}
+                \pgfdeclarelayer{background}\pgfdeclarelayer{edgelayer}\pgfdeclarelayer{nodelayer}\pgfsetlayers{background,edgelayer,nodelayer,main}
+                \tikzset{style/.style={#1}}
+                \definecolor{gc_000000}{HTML}{000000}
+                \definecolor{gc_FFFFFF}{HTML}{FFFFFF}
+                \definecolor{gc_CCCCCC}{HTML}{CCCCCC}
+                \definecolor{gc_D8F8D8}{HTML}{D8F8D8}
+                \definecolor{gc_E8A5A5}{HTML}{E8A5A5}
+                \definecolor{gc_CFE6FF}{HTML}{CFE6FF}
+                \tikzset{
+                    gs_dot/.style={shape=circle, fill=gc_000000, draw=gc_000000, minimum size=0.12cm, inner sep=0pt},
+                    gs_white/.style={shape=circle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.5cm},
+                    gs_gray/.style={shape=circle, fill=gc_CCCCCC, draw=gc_000000, minimum size=0.5cm},
+                    gs_green/.style={shape=circle, fill=gc_D8F8D8, draw=gc_000000, minimum size=0.5cm},
+                    gs_red/.style={shape=circle, fill=gc_E8A5A5, draw=gc_000000, minimum size=0.5cm},
+                    gs_blue/.style={shape=circle, fill=gc_CFE6FF, draw=gc_000000, minimum size=0.5cm},
+                    gs_box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_rounded box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm, rounded corners},
+                    gs_diamond/.style={shape=diamond, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_triangle/.style={shape=regular polygon, regular polygon sides=3, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_text/.style={inner sep=1pt},
+                    gs_vertex/.style={minimum size=0cm, inner sep=0pt},
+                    gs_plain/.style={-},
+                    gs_arrow/.style={->},
+                    gs_biarrow/.style={<->},
+                    gs_dashed/.style={-, dashed},
+                    gs_double/.style={-, double},
+                }
+                \begin{tikzpicture}
+                    \begin{pgfonlayer}{nodelayer}
+                        \node [style={gs_white}] (1) at (-1, 52) {};
+                        \node [style={gs_white}] (2) at (1, 55.626124643746394) {};
+                        \node [style={gs_white}] (3) at (3, 52) {};
+                    \end{pgfonlayer}
+                    \begin{pgfonlayer}{edgelayer}
+                        \draw [style={gs_plain}] (2) to (1);
+                        \draw [style={gs_plain}] (1) to (3);
+                        \draw [style={gs_plain}] (3) to (2);
+                    \end{pgfonlayer}
+                    \draw[draw=gc_000000] (-0.7489, 52.4387) .. controls (-0.6126, 52.3925) and (-0.503, 52.2463) .. (-0.4201, 52);
+                    \draw[draw=gc_000000] (0.7826, 55.1969) .. controls (0.9243, 55.0473) and (1.0712, 55.0473) .. (1.2236, 55.1969);
+                    \draw[draw=gc_000000] (2.4364, 52) .. controls (2.4556, 52.2267) and (2.5503, 52.3934) .. (2.7203, 52.5);
+                    \node at (1.0031, 54.8478) {$C$};
+                    \node at (-0.2625, 52.4387) {$B$};
+                    \node at (2.2106, 52.366) {$A$};
+                    \draw[draw=gc_000000] (0.9706, 55.4172) -- (1, 52);
+                    \draw[draw=gc_000000] (0.7375, 52.25) -- (0.9875, 52.25);
+                    \draw[draw=gc_000000] (0.7375, 52) -- (0.7375, 52.25);
+                    \draw[draw=gc_000000] (1.0031, 52.25) -- (1.2687, 52.25);
+                    \draw[draw=gc_000000] (1.2687, 52.25) -- (1.2687, 52);
+                    \node at (-0.1864, 54) {$a$};
+                    \node at (2.2106, 54) {$b$};
+                    \node at (1.0031, 51.7163) {$c$};
+                    \node at (0.0648, 51.7163) {$x$};
+                    \node at (1.8946, 51.7163) {$c-x$};
+                    \node at (0.7826, 53.5892) {$h$};
+                \end{tikzpicture}
+            \end{center}
+            \bigbreak \noindent 
+            Notice that
+            \begin{align*}
+                a^{2} &= x^{2} + h^{2} \implies h^{2} = a^{2} -x^{2}, \\
+                h^{2} + (c-x)^{2} &= h^{2} + c^{2} -2cx + x^{2} = b^{2}
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                b^{2} &= (a^{2} - x^{2}) + c^{2} -2cx + x^{2} = a^{2} + c^{2} -2cx
+            .\end{align*}
+            But,
+            \begin{align*}
+                \cos{\left(B\right)} &= \frac{x}{a}
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                x = a\cos{\left(B\right)}
+            ,\end{align*}
+            and
+            \begin{align*}
+                b^{2} &=  a^{2} + c^{2} -2cx = a^{2} + c^{2} -2ac\cos{\left(B\right)}
+            .\end{align*}
+            A similar argument can be made to get the remaining two formulas. In total, we have
+            \begin{align*}
+                a^{2} &= b^{2} + c^{2} -2bc\cos{\left(A\right)} \\
+                b^{2} &= a^{2} + c^{2} -2ac\cos{\left(B\right)} \\
+                c^{2} &= a^{2} + b^{2} -2ab\cos{\left(C\right)}
+            .\end{align*}
+        \item \textbf{Geometric dot product}: For two vectors $\mathbf{v}, \mathbf{u}$:
+            \begin{align*}
+                \mathbf{v}^{T}\mathbf{u} = \norm{\mathbf{v}}\norm{\mathbf{u}}\cos{\left(\theta \right)}
+            .\end{align*}
+            \begin{center}
+                \pgfdeclarelayer{background}\pgfdeclarelayer{edgelayer}\pgfdeclarelayer{nodelayer}\pgfsetlayers{background,edgelayer,nodelayer,main}
+                \tikzset{style/.style={#1}}
+                \definecolor{gc_000000}{HTML}{000000}
+                \definecolor{gc_FFFFFF}{HTML}{FFFFFF}
+                \definecolor{gc_CCCCCC}{HTML}{CCCCCC}
+                \definecolor{gc_D8F8D8}{HTML}{D8F8D8}
+                \definecolor{gc_E8A5A5}{HTML}{E8A5A5}
+                \definecolor{gc_CFE6FF}{HTML}{CFE6FF}
+                \tikzset{
+                    gs_dot/.style={shape=circle, fill=gc_000000, draw=gc_000000, minimum size=0.12cm, inner sep=0pt},
+                    gs_white/.style={shape=circle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.5cm},
+                    gs_gray/.style={shape=circle, fill=gc_CCCCCC, draw=gc_000000, minimum size=0.5cm},
+                    gs_green/.style={shape=circle, fill=gc_D8F8D8, draw=gc_000000, minimum size=0.5cm},
+                    gs_red/.style={shape=circle, fill=gc_E8A5A5, draw=gc_000000, minimum size=0.5cm},
+                    gs_blue/.style={shape=circle, fill=gc_CFE6FF, draw=gc_000000, minimum size=0.5cm},
+                    gs_box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_rounded box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm, rounded corners},
+                    gs_diamond/.style={shape=diamond, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_triangle/.style={shape=regular polygon, regular polygon sides=3, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_text/.style={inner sep=1pt},
+                    gs_vertex/.style={minimum size=0cm, inner sep=0pt},
+                    gs_plain/.style={-},
+                    gs_arrow/.style={->},
+                    gs_biarrow/.style={<->},
+                    gs_dashed/.style={-, dashed},
+                    gs_double/.style={-, double},
+                }
+                \begin{tikzpicture}
+                    \begin{pgfonlayer}{nodelayer}
+                    \end{pgfonlayer}
+                    \begin{pgfonlayer}{edgelayer}
+                    \end{pgfonlayer}
+                    \draw[draw=gc_000000, <-] (2, 55.8631) -- (-0.5, 54);
+                    \draw[draw=gc_000000, ->] (-0.5, 54) -- (3.0951, 54);
+                    \draw[draw=gc_000000, ->] (3.0951, 54) -- (2, 55.8631);
+                    \node at (1.85, 56) {$\mathbf{v}$};
+                    \node at (3.0951, 53.806) {$\mathbf{u}$};
+                    \node at (2.9451, 55.0892) {$\mathbf{v}-\mathbf{u}$};
+                    \draw[draw=gc_000000] (-0.2281, 54.2015) .. controls (-0.1147, 54.1822) and (-0.0984, 54.1151) .. (-0.1795, 54);
+                    \node at (0, 54.2015) {$\theta$};
+                \end{tikzpicture}
+            \end{center}
+            \bigbreak \noindent 
+            Let 
+            \begin{align*}
+                \mathbf{v} = \begin{pmatrix} v_{1} \\ v_{2} \end{pmatrix}, \quad \mathbf{u} = \begin{pmatrix} u_{1} \\ u_{2} \end{pmatrix}
+            .\end{align*}
+            From the law of cosines,
+            \begin{align*}
+                \norm{\mathbf{v} - \mathbf{u}}^{2} &= \norm{v}^{2} + \norm{u}^{2} - 2\norm{v}\norm{u}\cos{\left(\theta \right)}
+            .\end{align*}
+            Thus,
+            \begin{align*}
+                (v_{1} - u_{1})^{2} + (v_{2} - u_{2})^{2} &= v_{1}^{2} -2v_{1}u_{1} + u_{1}^{2} + v_{2}^{2} - 2v_{2}u_{2} + u_{2}^{2}  \\
+                                                          &= v_{1}^{2} + v_{2}^{2} + u_{1}^{2} +u_{2}^{2} - 2\norm{v}\norm{u}\cos{\left(\theta \right)}
+            .\end{align*}
+            Canceling, we see,
+            \begin{align*}
+                -2v_{1}u_{1} - 2 v_{2}u_{2} &= 2\norm{v}\norm{u}\cos{\left(\theta \right)}
+            .\end{align*}
+            Hence,
+            \begin{align*}
+                v_{1}u_{1} + v_{2}u_{2} &= \mathbf{v}^{T}\mathbf{u} = \norm{v}\norm{u}\cos{\left(\right)}
+            .\end{align*}
+        \item \textbf{Angle between lines}: In 2D Euclidean geometry, the angle \(\theta \) between two lines equals the angle between their normal vectors (vectors perpendicular to each line). 
+            \bigbreak \noindent 
+            Because rotating a line by an angle \(\theta \) also rotates its perpendicular normal by \(\theta \), you can find the angle between the lines using the dot product of their normals
+            \bigbreak \noindent 
+            Think of a line and its normal as a rigid L-shaped bracket meeting at a \(90^{\circ }\) corner:
+            \begin{itemize}
+                \item \textbf{Initial state:} Line \(L_{1}\) has a normal vector \(\mathbf{n}_{1}\) sticking out at \(90^{\circ }\).
+                \item \textbf{Rotation:} If you rotate \(L_{1}\) counter-clockwise by \(\theta \) to create a new line \(L_{2}\), the normal vector \(\mathbf{n}_{1}\) rotates with it by the exact same \(\theta \) to become \(\mathbf{n}_{2}\).
+                \item \textbf{Result:} The angular separation between the two lines (\(\theta \)) is identical to the angular separation between their two normals (\(\theta \)).
+            \end{itemize}
+            \fig{.4}{./figures/27.png}
+            \bigbreak \noindent 
+            Suppose two lines in the plane are written in standard form:
+            \begin{itemize}
+                \item \textbf{Line 1:} \(l_1 x + l_2 y + l_3 = 0\)
+                \item \textbf{Line 2:} \(m_1 x + m_2 y + m_3 = 0\)
+            \end{itemize}
+            The coefficients of \(x\) and \(y\) give the normal vectors \(\mathbf{n}_1 = (l_1, l_2)^T\) and \(\mathbf{n}_2 = (m_1, m_2)^T\). Since the geometric dot product satisfies \(\mathbf{a} \cdot \mathbf{b} = \Vert{}\mathbf{a}\Vert{}\Vert{}\mathbf{b}\Vert{}\cos\theta\), the angle between the two normals (and therefore the two lines) is
+            \begin{align*}
+                \cos \theta =\frac{l_{1}m_{1}+l_{2}m_{2}}{\sqrt{l_{1}^{2}+l_{2}^{2}}\,\sqrt{m_{1}^{2}+m_{2}^{2}}}
+            .\end{align*}
+            \begin{minipage}[ht]{0.57\textwidth}
+                \pgfdeclarelayer{background}\pgfdeclarelayer{edgelayer}\pgfdeclarelayer{nodelayer}\pgfsetlayers{background,edgelayer,nodelayer,main}
+                \tikzset{style/.style={#1}}
+                \definecolor{gc_000000}{HTML}{000000}
+                \definecolor{gc_FFFFFF}{HTML}{FFFFFF}
+                \definecolor{gc_CCCCCC}{HTML}{CCCCCC}
+                \definecolor{gc_D8F8D8}{HTML}{D8F8D8}
+                \definecolor{gc_E8A5A5}{HTML}{E8A5A5}
+                \definecolor{gc_CFE6FF}{HTML}{CFE6FF}
+                \tikzset{
+                    gs_dot/.style={shape=circle, fill=gc_000000, draw=gc_000000, minimum size=0.12cm, inner sep=0pt},
+                    gs_white/.style={shape=circle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.5cm},
+                    gs_gray/.style={shape=circle, fill=gc_CCCCCC, draw=gc_000000, minimum size=0.5cm},
+                    gs_green/.style={shape=circle, fill=gc_D8F8D8, draw=gc_000000, minimum size=0.5cm},
+                    gs_red/.style={shape=circle, fill=gc_E8A5A5, draw=gc_000000, minimum size=0.5cm},
+                    gs_blue/.style={shape=circle, fill=gc_CFE6FF, draw=gc_000000, minimum size=0.5cm},
+                    gs_box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_rounded box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm, rounded corners},
+                    gs_diamond/.style={shape=diamond, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_triangle/.style={shape=regular polygon, regular polygon sides=3, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                    gs_text/.style={inner sep=1pt},
+                    gs_vertex/.style={minimum size=0cm, inner sep=0pt},
+                    gs_plain/.style={-},
+                    gs_arrow/.style={->},
+                    gs_biarrow/.style={<->},
+                    gs_dashed/.style={-, dashed},
+                    gs_double/.style={-, double},
+                }
+                \begin{tikzpicture}
+                    \begin{pgfonlayer}{nodelayer}
+                    \end{pgfonlayer}
+                    \begin{pgfonlayer}{edgelayer}
+                    \end{pgfonlayer}
+                    \draw[draw=gc_000000, ->] (-2.8771, 55) -- (1.2479, 58);
+                    \draw[draw=gc_000000, ->] (-2.8771, 55) -- (3.1229, 55);
+                    \node at (1.7134, 58.2972) {$\ell_1x_{}+\ell_2y_{}\text{ }+\ell_3=\text{ }0$};
+                    \node at (3.2486, 55.3533) {$m_1x+my\text{ }+m_3=\text{ }0$};
+                    \draw[draw=gc_000000, ->] (-0.6387, 56.6708) -- (-2.1387, 58.1708);
+                    \node at (-2, 58.5) {$n_1=\left(\ell_1,\ell_2\right)^{T}$};
+                    \draw[draw=gc_000000, ->] (0.5, 55) -- (0.5, 53.5);
+                    \node at (1.1371, 53.2972) {$n_2=\left(m_1,m_2\right)^{T}$};
+                    \draw[draw=gc_000000] (-2.1769, 55.5) .. controls (-1.9945, 55.328) and (-1.9959, 55.1613) .. (-2.1811, 55);
+                    \node at (-2, 55) {$$};
+                    \node at (-2, 55.5) {$$};
+                    \node at (-1.9033, 55.2943) {$\theta$};
+                \end{tikzpicture}
+            \end{minipage}
+                \begin{minipage}[ht]{0.47\textwidth}
+                    \pgfdeclarelayer{background}\pgfdeclarelayer{edgelayer}\pgfdeclarelayer{nodelayer}\pgfsetlayers{background,edgelayer,nodelayer,main}
+                    \tikzset{style/.style={#1}}
+                    \definecolor{gc_000000}{HTML}{000000}
+                    \definecolor{gc_FFFFFF}{HTML}{FFFFFF}
+                    \definecolor{gc_CCCCCC}{HTML}{CCCCCC}
+                    \definecolor{gc_D8F8D8}{HTML}{D8F8D8}
+                    \definecolor{gc_E8A5A5}{HTML}{E8A5A5}
+                    \definecolor{gc_CFE6FF}{HTML}{CFE6FF}
+                    \tikzset{
+                        gs_dot/.style={shape=circle, fill=gc_000000, draw=gc_000000, minimum size=0.12cm, inner sep=0pt},
+                        gs_white/.style={shape=circle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.5cm},
+                        gs_gray/.style={shape=circle, fill=gc_CCCCCC, draw=gc_000000, minimum size=0.5cm},
+                        gs_green/.style={shape=circle, fill=gc_D8F8D8, draw=gc_000000, minimum size=0.5cm},
+                        gs_red/.style={shape=circle, fill=gc_E8A5A5, draw=gc_000000, minimum size=0.5cm},
+                        gs_blue/.style={shape=circle, fill=gc_CFE6FF, draw=gc_000000, minimum size=0.5cm},
+                        gs_box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                        gs_rounded box/.style={shape=rectangle, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm, rounded corners},
+                        gs_diamond/.style={shape=diamond, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                        gs_triangle/.style={shape=regular polygon, regular polygon sides=3, fill=gc_FFFFFF, draw=gc_000000, minimum size=0.6cm},
+                        gs_text/.style={inner sep=1pt},
+                        gs_vertex/.style={minimum size=0cm, inner sep=0pt},
+                        gs_plain/.style={-},
+                        gs_arrow/.style={->},
+                        gs_biarrow/.style={<->},
+                        gs_dashed/.style={-, dashed},
+                        gs_double/.style={-, double},
+                    }
+                    \begin{tikzpicture}
+                        \begin{pgfonlayer}{nodelayer}
+                        \end{pgfonlayer}
+                        \begin{pgfonlayer}{edgelayer}
+                        \end{pgfonlayer}
+                        \draw[draw=gc_000000, ->] (2, 54.7966) -- (-2.5, 58.2034);
+                        \draw[draw=gc_000000, <-] (2, 58.2034) -- (2, 54.7966);
+                        \draw[draw=gc_000000] (1.5615, 55.1353) .. controls (1.6343, 55.2996) and (1.7805, 55.3809) .. (2, 55.3793);
+                        \node at (1.6991, 55.5) {$\theta$};
+                        \node at (2, 58.4519) {$n_2$};
+                        \node at (-2.3797, 58.3958) {$n_1$};
+                    \end{tikzpicture}
+                \end{minipage}
         \item \textbf{Back to Euler angles and the Euler rotation theorem}: Euler angles describe how to reach an orientation in three turns. Euler’s rotation theorem says that the same final orientation can be reached in one turn about a suitable axis. The connection is the matrix we’ve been calling \(Q_3\).
             \bigbreak \noindent 
             In the plane example, the Euler angles are yaw \(\psi\), pitch \(\theta\), and roll \(\phi\). Starting with the plane aligned with the room, these three angles determine
