@@ -2590,6 +2590,72 @@
             \end{align*}
             with an analogous proof for $\mathbf{J}$. A reflection swaps $\mathbf{I}$ and $\mathbf{J}$. The converse is also true, i.e., if the circular points are fixed then the linear transformation is a similarity. The proof is left as an exercise. To summarize:
         \item \textbf{Result 2.21.} The circular points, $I,J$, are fixed points under the projective transformation $H$ if and only if $H$ is a similarity
+        \item \textbf{Recall conics and yielding a circle}: Recall that a conic is expressed as
+            \begin{align*}
+                ax^{2} + bxy + cy^{2} + dx + ey + f = 0
+            .\end{align*}
+            “Homogenizing” this by the replacements:
+            \begin{align*}
+                x\mapsto x_{1}/x_{3}, y\mapsto x_{2}/x_{3}\mathrm{gives}\\ax_{1}{}^{2}+bx_{1}x_{2}+cx_{2}{}^{2}+dx_{1}x_{3}+ex_{2}x_{3}+fx_{3}{}^{2}=0
+            .\end{align*}
+            $x \mapsto x_1 / x_3$ and $y \mapsto x_2 / x_3$ gives
+            \[
+                ax_1^2 + bx_1x_2 + cx_2^2 + dx_1x_3 + ex_2x_3 + fx_3^2 = 0
+            \]
+            setting \(A = C\) (with \(A \neq 0\)) and \(B = 0\) in the general conic equation \(Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0\) gives a circle, provided the equation has real solutions with a positive radius.
+            \bigbreak \noindent 
+            When you substitute \(C = A\) and \(B = 0\) into the general equation, it simplifies to:
+            \(Ax^{2}+Ay^{2}+Dx+Ey+F=0\)
+            Dividing the entire equation by \(A\) gives:
+            \(x^{2}+y^{2}+\frac{D}{A}x+\frac{E}{A}y+\frac{F}{A}=0\)
+            By completing the square for both \(x\) and \(y\), you can rewrite this into the standard form of a circle, \((x - h)^2 + (y - k)^2 = r^2\), where:
+            \begin{itemize}
+                \item \textbf{Center:} \((h, k) = \left(-\frac{D}{2A}, -\frac{E}{2A}\right)\)
+                \item \textbf{Radius squared:} \(r^2 = \frac{D^2 + E^2 - 4AF}{4A^2}\)
+            \end{itemize}
+            Geometrically, setting \(B = 0\) removes any tilt or rotation, and setting \(A = C\) ensures the curve scales equally in both the horizontal and vertical directions—turning a general ellipse into a circle.
+            \bigbreak \noindent 
+            Yes, if \(B = 0\) and \(A \neq C\), you get an axis-aligned ellipse, provided that \(A\) and \(C\) have the same sign (both positive or both negative) and the equation has real solutions.
+
+        \item \textbf{Note}: The name “circular points” arises because every circle intersects $\mathbf{l}_{\infty }$ at the circular points. To see this, start from the equation for a conic In the case that the conic is a circle: $a=c$ and $b=0$. Then
+            \begin{align*}
+                x_{1}^{2}+x_{2}^{2}+dx_{1}x_{3}+ex_{2}x_{3}+fx_{3}^{2}=0
+            .\end{align*}
+            where $a$ has been set to unity. This conic intersects $\mathbf{l}_{\infty }$ in the (ideal) points for which $x_{3}=0$, namely
+            \begin{align*}
+                x_{1}^{2}+x_{2}^{2}=0
+            \end{align*}
+            with solution $\mathbf{I} = (1, i, 0)^{\mathsf{T}}$ and $\mathbf{J} = (1, -i, 0)^{\mathsf{T}}$, i.e., any circle intersects $\mathbf{l}_{\infty}$ in the circular points. In Euclidean geometry it is well known that a circle is specified by three points. The circular points enable an alternative computation. A circle can be computed using the general formula for a conic defined by five points, where the five points are the three points augmented with the two circular points.
+            \bigbreak \noindent 
+            "Setting \(a\) to unity" means setting \(a = 1\)—and because homogeneous coordinates scale freely, you can always divide the entire conic equation by \(a\) (as long as \(a \neq 0\)) to make the \(x_{1}^{2}\) term have a coefficient of \(1\).
+            \bigbreak \noindent 
+            The line at infinity \(\mathbf{l}_{\infty }\) is given by \(x_3 = 0\). Plugging \(x_3 = 0\) into the circle equation kills every term containing \(x_{3}\), leaving:
+            \(x_{1}^{2}+x_{2}^{2}=0\)
+            Factoring over the complex numbers (using \(i^2 = -1\)):
+            \((x_{1}+ix_{2})(x_{1}-ix_{2})=0\)
+            This splits into two linear equations:
+            \begin{itemize}
+                \item \(x_1 + i x_2 = 0 \implies x_1 = -i x_2\). Picking \(x_2 = i\) gives \(x_1 = -i(i) = 1\), which with \(x_3 = 0\) gives \(\mathbf{I} = (1, i, 0)^\mathsf{T}\).
+                \item \(x_1 - i x_2 = 0 \implies x_1 = i x_2\). Picking \(x_2 = -i\) gives \(x_1 = i(-i) = 1\), which with \(x_3 = 0\) gives \(\mathbf{J} = (1, -i, 0)^\mathsf{T}\).
+            \end{itemize}
+            it will be shown that identifying the circular points (or equivalently their dual, see below) allows the recovery of similarity properties (angles, ratios of lengths). Algebraically, the circular points are the orthogonal directions of Euclidean geometry, $(1, 0, 0)^{\mathsf{T}}$ and $(0, 1, 0)^{\mathsf{T}}$, packaged into a single complex conjugate entity, e.g.
+            \begin{align*}
+                \mathbf{I}=(1, 0, 0)^{\mathsf{T}}+i(0, 1, 0)^{\mathsf{T}}
+            .\end{align*}
+            Consequently, it is not so surprising that once the circular points are identified, orthogonality, and other metric properties, are then determined.
+        \item \textbf{The conic dual to the circular points}: The conic
+            \begin{align*}
+                \mathtt{C}_{\infty }^{*}=\mathbf{IJ}^{\mathsf{T}}+\mathbf{JI}^{\mathsf{T}}
+            \end{align*}
+            is dual to the circular points. The conic $\mathtt{C}_{\infty }^{*}$ is a degenerate (rank 2) line conic , which consists of the two circular points. In a Euclidean coordinate system it is given by by
+            \[
+                \mathtt{C}_{\infty}^{*} = 
+                \begin{pmatrix} 1 \\ i \\ 0 \end{pmatrix} \begin{pmatrix} 1 & -i & 0 \end{pmatrix} + 
+                \begin{pmatrix} 1 \\ -i \\ 0 \end{pmatrix} \begin{pmatrix} 1 & i & 0 \end{pmatrix} = 
+                \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}
+            \]
+
+
 
 
 
