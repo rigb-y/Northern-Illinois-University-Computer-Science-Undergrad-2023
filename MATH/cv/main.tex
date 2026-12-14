@@ -2664,6 +2664,9 @@
             .\end{align*}
             The converse is also true, and we have the following result.
         \item \textbf{Result 2.22}: The dual conic $\mathtt{C}_{\infty }^{*}$ is fixed under the projective transformation H if and only if H is a similarity.
+            \begin{align*}
+                \mathtt{C}_{\infty }^{*'}=\mathtt{H}_{\mathrm{S}}\mathtt{C}_{\infty }^{*}\mathtt{H}_{\mathrm{S}}^{\mathsf{T}}=\mathtt{C}_{\infty }^{*}
+            .\end{align*}
         \item \textbf{Properties of the dual conic}: Some properties of $\mathtt{C}_{\infty }^{*}$ in any projective frame 
             \begin{enumerate}[label=(\roman*)]
                 \item $\mathtt{C}_{\infty}^{*}$ has 4 degrees of freedom: a $3 \times 3$ homogeneous symmetric matrix has 5 degrees of freedom, but the constraint $\det \mathtt{C}_{\infty}^{*} = 0$ reduces the degrees of freedom by 1.
@@ -2729,12 +2732,137 @@
             \begin{align*}
                 \mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}\mapsto \mathbf{\ell}^{\mathsf{T}}\mathtt{H}^{-1}\mathtt{HC}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\mathtt{H}^{-\mathsf{T}}\mathbf{m}=\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}
             .\end{align*}
-            It may also be verified that the scale of the homogeneous objects cancels between the numerator and denominator. Thus (2.22) is indeed invariant to the projective frame. To summarize, we have shown
+            It may also be verified that the scale of the homogeneous objects cancels between the numerator and denominator. Thus 
+            \begin{align*}
+                \cos \theta =\frac{\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell})(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            \end{align*}
+            is indeed invariant to the projective frame. To summarize, we have shown
         \item \textbf{Result 2.23}: Once the conic $\mathtt{C}_{\infty}^{*}$ is identified on the projective plane then Euclidean angles may be measured by
+            \begin{align*}
+                \cos \theta =\frac{\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell})(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            .\end{align*}
         \item \textbf{Result 2.24}: Lines $\boldsymbol{\ell}$ and $\mathbf{m}$ are orthogonal if $\boldsymbol{\ell}^{\mathsf{T}}\mathtt{C}_{\infty}^{*}\mathbf{m} = 0$.
             Geometrically, if l and m satisfy $\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=0$, then the lines are conjugate with respect to the conic $\mathtt{C}_{\infty }^{*}$
-        \item \textbf{Length ratios}: Length ratios may also be measured once $\mathtt{C}_{\infty}^{*}$ is identified. Consider the triangle shown in Figure 2.16 with vertices $\mathbf{a}, \mathbf{b}, \mathbf{c}$. From the standard trigonometric sine rule the ratio of lengths $d(\mathbf{b}, \mathbf{c}) : d(\mathbf{a}, \mathbf{c}) = \sin \alpha : \sin \beta$, where $d(\mathbf{x}, \mathbf{y})$ denotes the Euclidean distance between the points $\mathbf{x}$ and $\mathbf{y}$. Using (2.22), both $\cos \alpha$ and $\cos \beta$ may be computed from the lines $\boldsymbol{\ell}' = \mathbf{a}' \times \mathbf{b}'$, $\mathbf{m}' = \mathbf{c}' \times \mathbf{a}'$ and $\mathbf{n}' = \mathbf{b}' \times \mathbf{c}'$ for any
-
+        \item \textbf{Length ratios}: Length ratios may also be measured once $\mathtt{C}_{\infty}^{*}$ is identified. Consider the triangle shown in Figure 2.16 with vertices $\mathbf{a}, \mathbf{b}, \mathbf{c}$. From the standard trigonometric sine rule the ratio of lengths $d(\mathbf{b}, \mathbf{c}) : d(\mathbf{a}, \mathbf{c}) = \sin \alpha : \sin \beta$, where $d(\mathbf{x}, \mathbf{y})$ denotes the Euclidean distance between the points $\mathbf{x}$ and $\mathbf{y}$. Using
+            \begin{align*}
+                \cos \theta =\frac{\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell})(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            ,\end{align*}
+            both $\cos \alpha$ and $\cos \beta$ may be computed from the lines $\boldsymbol{\ell}' = \mathbf{a}' \times \mathbf{b}'$, $\mathbf{m}' = \mathbf{c}' \times \mathbf{a}'$ and $\mathbf{n}' = \mathbf{b}' \times \mathbf{c}'$ for any projective frame in which $\mathtt{C}_{\infty }^{*}$ is specified. Consequently both $\sin \alpha $, $\sin \beta $, and thence the ratio $d(\mathbf{a}, \mathbf{b}):d(\mathbf{c}, \mathbf{a})$, may be determined from the projectively mapped points.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/28.png}
+            \bigbreak \noindent 
+            By the standard Law of Sines in Euclidean geometry, the ratio of any two sides of a triangle is equal to the ratio of the sines of their opposite angles:
+            \begin{align*}
+                \frac{d(\mathbf{b},\mathbf{c})}{d(\mathbf{a},\mathbf{c})}=\frac{\sin \alpha }{\sin \beta }
+            .\end{align*} 
+            This reduces a length ratio problem into an angle measurement problem.
+            \bigbreak \noindent 
+            To measure the angles of the triangle, we first need the equations of the three lines forming its sides. In homogeneous coordinates, the line passing through two points is given by their cross product:
+            \begin{itemize}
+                \item \(\boldsymbol{\ell} = \mathbf{a} \times \mathbf{b}\) (the line containing side \(ab\))
+                \item \(\mathbf{m} = \mathbf{c} \times \mathbf{a}\) (the line containing side \(ca\))
+                \item \(\mathbf{n} = \mathbf{b} \times \mathbf{c}\) (the line containing side \(bc\))
+            \end{itemize}
+            Next, we use the projective angle formula:
+            \begin{align*}
+                \cos \theta =\frac{\mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbfit{\ell })(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            .\end{align*} 
+            Normally, the dot product \(\boldsymbol{\ell}^{\mathsf{T}}\mathbf{m}\) only gives the true angle if you are in a Euclidean coordinate system (where \(\mathtt{C}_{\infty}^{*} = \text{diag}(1,1,0)\), stripping away the 3rd homogeneous coordinate and leaving just the 2D normal vectors). Sandwiching \(\mathtt{C}_{\infty }^{*}\) in the middle corrects for the projective warp.
+            \bigbreak \noindent 
+            By plugging pairs of your triangle's side-lines into this formula, you get the cosines of the interior angles:
+            \begin{itemize}
+                \item Angle \(\alpha \) (at vertex \(\mathbf{a}\), between lines \(\mathbfit{\ell }\) and \(\mathbf{m}\)) gives \(\cos \alpha\).
+                \item Angle \(\beta \) (at vertex \(\mathbf{b}\), between lines \(\mathbfit{\ell }\) and \(\mathbf{n}\)) gives \(\cos \beta\).
+            \end{itemize}
+            Once you have \(\cos \alpha\) and \(\cos \beta\) from the distorted image coordinates:
+            \begin{itemize}
+                \item Convert them to sines using the Pythagorean identity: \(\sin \theta = \sqrt{1 - \cos^2 \theta}\).
+                \item Divide \(\sin \alpha\) by \(\sin \beta\).
+            \end{itemize}
+            Regarding the computed $\alpha, \beta$, they are the true, undistorted angles (\(\alpha \) and \(\beta \)) from the original Euclidean world.
+            \bigbreak \noindent 
+            Even though you plug the distorted coordinates from the transformed image into the formula, the matrix \(\mathtt{C}_{\infty }^{*}\) cancels out the projective warp.
+            \bigbreak \noindent 
+            Suppose a projective transformation \(\mathtt{H}\) maps points from the original Euclidean plane to your distorted image:
+            \begin{itemize}
+                \item A Euclidean line \(\mathbfit{\ell }\) transforms into an image line \(\boldsymbol{\ell}' = \mathtt{H}^{-\mathsf{T}}\boldsymbol{\ell}\).
+                \item The Euclidean dual conic \(\mathtt{C}_{\infty }^{*}\) transforms into the image dual conic \(\mathtt{C}_{\infty}^{*'} = \mathtt{H}\mathtt{C}_{\infty}^{*}\mathtt{H}^{\mathsf{T}}\).
+            \end{itemize}
+            When you compute the numerator of the angle formula using the distorted image lines (\(\boldsymbol{\ell}', \mathbf{m}'\)) and the distorted image conic (\(\mathtt{C}_{\infty }^{*^{\prime }}\)), the \(\mathtt{H}\) matrices cancel out:
+            \begin{align*}
+                (\mathbfit{\ell }^{\prime })^{\mathsf{T}}\mathtt{C}_{\infty }^{*^{\prime }}\mathbf{m}^{\prime }=(\mathtt{H}^{-\mathsf{T}}\mathbfit{\ell })^{\mathsf{T}}\left(\mathtt{HC}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\right)(\mathtt{H}^{-\mathsf{T}}\mathbf{m})=\mathbfit{\ell }^{\mathsf{T}}(\mathtt{H}^{-1}\mathtt{H})\mathtt{C}_{\infty }^{*}(\mathtt{H}^{\mathsf{T}}\mathtt{H}^{-\mathsf{T}})\mathbf{m}=\mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}
+            .\end{align*}
+            The exact same cancellation happens in the denominator.
+        \item \textbf{Recovery of metric properties from images}: A completely analogous approach of recovering affine properties by specifying $\mathbf{\ell}_{\infty }$, enables metric properties to be recovered from an image of a plane by transforming the circular points to their canonical position. Suppose the circular points are identified in an image, and the image is then rectified by a projective transformation H that maps the imaged circular points to their canonical position (at $(1, \pm i, 0)^{\mathsf{T}}$) on $\mathbf{\ell}_{\infty }$. From result 2.21 the transformation between the world plane and the rectified image is then a similarity since it is projective and the circular points are fixed.
+        \item \textbf{Metric rectification using $C^{*}_{\infty}$}:
+            The dual conic $\mathtt{C}_{\infty}^{*}$ neatly packages all the information required for a metric rectification. It enables both the projective and affine components of a projective transformation to be determined, leaving only similarity distortions. This is evident from its transformation under a projectivity. If the point transformation is $\mathbf{x}' = \mathtt{H}\mathbf{x}$, where the $\mathbf{x}$-coordinate frame is Euclidean and $\mathbf{x}'$ projective, $\mathtt{C}_{\infty}^{*}$ transforms according to result
+            \begin{align*}
+                C^{\ast\,\prime} = HC^{\ast}H^{T}
+            .\end{align*}
+            Using the decomposition chain for $H$:
+            \begin{align*}
+                \mathtt{C}_{\infty}^{*'} &= (\mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}}\mathtt{H}_{\mathrm{S}})\mathtt{C}_{\infty}^{*}(\mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}}\mathtt{H}_{\mathrm{S}})^{\mathsf{T}} \\ 
+                &= (\mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}}) \left( \mathtt{H}_{\mathrm{S}}\mathtt{C}_{\infty}^{*}\mathtt{H}_{\mathrm{S}}^{\mathsf{T}} \right) \left( \mathtt{H}_{\mathrm{A}}^{\mathsf{T}}\mathtt{H}_{\mathrm{P}}^{\mathsf{T}} \right)  \\
+                &= (\mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}})\mathtt{C}_{\infty}^{*}\left(\mathtt{H}_{\mathrm{A}}^{\mathsf{T}}\mathtt{H}_{\mathrm{P}}^{\mathsf{T}}\right) = \begin{bmatrix} \mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathtt{K}\mathtt{K}^{\mathsf{T}}\mathbf{v} \\ \mathbf{v}^{\mathsf{T}}\mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathbf{v}^{\mathsf{T}}\mathtt{K}\mathtt{K}^{\mathsf{T}}\mathbf{v} \end{bmatrix}
+            .\end{align*}
+            It is clear that the projective $(\mathbf{v})$ and affine (K) components are determined directly from the image of $\mathtt{C}_{\infty }^{*}$, but (since $\mathtt{C}_{\infty }^{*}$ is invariant to similarity transformation by result 2.22) the similarity component is undetermined. Consequently
+            \bigbreak \noindent 
+            Having \(\mathtt{C}_{\infty }^{*\,\prime }\) equal that block matrix means the transformed dual conic at infinity directly encodes both the projective distortion (\(\mathbf{v}\)) and affine distortion (\(\mathtt{K}\)) introduced by a general projective transformation \(\mathtt{H}\), while completely hiding any similarity distortion (rotation, translation, isotropic scaling).
+            \bigbreak \noindent 
+            In the Euclidean frame, the canonical dual conic to the circular points is \(\mathtt{C}_{\infty}^{*} = \operatorname{diag}(1, 1, 0)\). When a projectivity \(\mathtt{H} = \mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}}\mathtt{H}_{\mathrm{S}}\) maps points to a distorted projective frame, \(\mathtt{C}_{\infty }^{*}\) transforms to \(\mathtt{C}_{\infty}^{*\,\prime} = \mathtt{H}\mathtt{C}_{\infty}^{*}\mathtt{H}^{\mathsf{T}}\)
+            \begin{align*}
+                \mathtt{C}_{\infty }^{*\,\prime }=\left[\begin{matrix}\mathtt{KK}^{\mathsf{T}}&\mathtt{KK}^{\mathsf{T}}\mathbf{v}\\ \mathbf{v}^{\mathsf{T}}\mathtt{KK}^{\mathsf{T}}&\mathbf{v}^{\mathsf{T}}\mathtt{KK}^{\mathsf{T}}\mathbf{v}\end{matrix}\right]
+            .\end{align*}
+            Since the forward distortion was \(\mathbf{x}' = \mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}}\mathtt{H}_{\mathrm{S}}\mathbf{x}\), apply the inverse of the projective and affine parts to map distorted image points \(\mathbf{x}^{\prime }\) back to metric coordinates \(\^{\mathbf{x}}\):
+            \begin{align*}
+                \mathtt{H}_{\mathrm{rect}}=(\mathtt{H}_{\mathrm{P}}\mathtt{H}_{\mathrm{A}})^{-1}=\left[\begin{matrix}\mathtt{K}^{-1}&\mathbf{0}\\ \mathbf{0}^{\mathsf{T}}&1\end{matrix}\right]\left[\begin{matrix}\mathtt{I}&\mathbf{0}\\ -\mathbf{v}^{\mathsf{T}}&1\end{matrix}\right]=\left[\begin{matrix}\mathtt{K}^{-1}&\mathbf{0}\\ -\mathbf{v}^{\mathsf{T}}&1\end{matrix}\right]
+            .\end{align*}
+        \item \textbf{Result 2.25}: Once the conic $\mathtt{C}_{\infty }^{*}$ is identified on the projective plane then projective distortion may be rectified up to a similarity.
+            \bigbreak \noindent 
+            Actually, a suitable rectifying homography may be obtained directly from the identified $\mathtt{C}_{\infty }^{*'}$ in an image using 
+            the SVD writing the SVD of $\mathtt{C}_{\infty }^{*'}$
+            \begin{align*}
+                \mathtt{C}_{\infty }^{*'}=\mathtt{U}\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}\mathtt{U}^{\mathsf{T}}
+            .\end{align*}
+            then by inspection from 
+            \begin{align*}
+                \begin{bmatrix} \mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathtt{K}\mathtt{K}^{\mathsf{T}}\mathbf{v} \\ \mathbf{v}^{\mathsf{T}}\mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathbf{v}^{\mathsf{T}}\mathtt{K}\mathtt{K}^{\mathsf{T}}\mathbf{v} \end{bmatrix}
+            \end{align*}
+            the rectifying projectivity is $H = U$ up to a similarity. The following two examples show typical situations where $\mathtt{C}_{\infty }^{*}$ may be identified in an image, and thence a metric rectification obtained.
+        \item \textbf{Metric rectification I}: Suppose an image has been affinely rectified, then we require two constraints to specify the 2 degrees of freedom of the circular points in order to determine a metric rectification. These two constraints may be obtained from two imaged right angles on the world plane.
+            Suppose the lines $\boldsymbol{\ell}', \mathbf{m}'$ in the affinely rectified image correspond to an orthogonal line pair $\boldsymbol{\ell}, \mathbf{m}$ on the world plane. From Result 2.24, $\boldsymbol{\ell}'^{\mathsf{T}}\mathtt{C}_{\infty}^{*\prime}\mathbf{m}' = 0$, and using
+            \begin{align*}
+                \mathtt{C}_{\infty}^{*\prime} = \begin{bmatrix} \mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathtt{K}\mathtt{K}^{\mathsf{T}}\mathbf{v} \\ \mathbf{v}^{\mathsf{T}}\mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathbf{v}^{\mathsf{T}}\mathtt{K}\mathtt{K}^{\mathsf{T}}\mathbf{v} \end{bmatrix}
+            \end{align*}
+            with $\mathbf{v} = \mathbf{0}$,
+            \begin{align*}
+                \begin{pmatrix} \ell_1' & \ell_2' & \ell_3' \end{pmatrix} \begin{bmatrix} \mathtt{K}\mathtt{K}^{\mathsf{T}} & \mathbf{0} \\ \mathbf{0}^{\mathsf{T}} & 0 \end{bmatrix} \begin{pmatrix} m_1' \\ m_2' \\ m_3' \end{pmatrix} = 0.
+            \end{align*}
+            which is a linear constraint on the $2 \times 2$ matrix $\mathtt{S} = \mathtt{K}\mathtt{K}^{\mathsf{T}}$. The matrix $\mathtt{S} = \mathtt{K}\mathtt{K}^{\mathsf{T}}$ is symmetric with three independent elements, and thus 2 degrees of freedom (as the overall scaling is unimportant). The orthogonality condition reduces to the equation $(\ell_1', \ell_2')\mathtt{S}(m_1', m_2')^{\mathsf{T}} = 0$, which may be written as
+            \[
+                (\ell_1' m_1', \ell_1' m_2' + \ell_2' m_1', \ell_2' m_2')\mathbf{s} = 0,
+            \]
+            where $\mathbf{s} = (s_{11}, s_{12}, s_{22})^{\mathsf{T}}$ is $\mathtt{S}$ written as a 3-vector. Two such orthogonal line pairs provide two constraints which may be stacked to give a $2 \times 3$ matrix with $\mathbf{s}$ determined as the null vector. Thus $\mathtt{S}$, and hence $\mathtt{K}$, is obtained up to scale.
+            \bigbreak \noindent 
+            Figure 2.17 shows an example of two orthogonal line pairs being used to metrically rectify the affinely rectified image computed in figure 2.13.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/29.png}
+            \bigbreak \noindent 
+            Alternatively, the two constraints required for metric rectification may be obtained from an imaged circle or two known length ratios. In the case of a circle, the image conic is an ellipse in the affinely rectified image, and the intersection of this ellipse with the (known) $\mathbf{\ell}_{\infty }$ directly determines the imaged circular points.
+            \bigbreak \noindent 
+            The conic $\mathtt{C}_{\infty }^{*}$ can alternatively be identified directly in a perspective image, without first identifying $\mathbf{\ell}_{\infty }$, as is illustrated in the following example.
+        \item \textbf{Metric rectification II}: We start here from the original perspective image of the plane (not the affinely rectified image of the example above). Suppose lines $\mathbf{\ell}$ and $\mathbf{m}$ are images of orthogonal lines on the world plane; then from result 2.24 $\mathbf{\ell}^{T}C_{\infty}^{\ast}\mathbf{m} = 0$, and in a similar manner to constraining a conic to contain a point , this provides a linear constraint on the elements of $\mathtt{C}_{\infty }^{*}$, namely
+            \[
+                \bigl(\ell_1 m_1, (\ell_1 m_2 + \ell_2 m_1)/2, \ell_2 m_2, (\ell_1 m_3 + \ell_3 m_1)/2, (\ell_2 m_3 + \ell_3 m_2)/2, \ell_3 m_3\bigr)\mathbf{c} = 0
+            \]
+            where $\mathbf{c} = (a, b, c, d, e, f)^{\mathsf{T}}$ is the conic matrix of $\mathtt{C}_{\infty}^{*}$ written as a 6-vector. Five such constraints can be stacked to form a $5 \times 6$ matrix, and $\mathbf{c}$, and hence $\mathtt{C}_{\infty}^{*}$, is obtained as the null vector. This shows that $\mathtt{C}_{\infty}^{*}$ can be determined linearly from the images of five line pairs which are orthogonal on the world plane. An example of metric rectification using such line pair constraints is shown in Figure 2.18.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/30.png}
+        \item \textbf{Stratification}: Note, in the example above the affine and projective distortions are determined in one step by specifying $\mathtt{C}_{\infty }^{*}$. In the example prior to the one above, first the projective and subsequently the affine distortions were removed. This two-step approach is termed \textbf{stratified}.
+        \item \textbf{More properties of conics}: We now introduce an important geometric relation between a point, line and conic, which is termed \textbf{polarity.}
+        \item \textbf{Pole-polar relationship}: A point x and conic C define a line l = Cx. The line l is called the polar of x with respect to C, and the point $\mathbf{x}$ is the pole of $\mathbf{\ell}$ with respect to $C$.
+            \bigbreak \noindent 
+            The polar line $\mathbf{l}=\mathtt{C}\mathbf{x}$ of the point $\mathbf{x}$ with respect to a conic C intersects the conic in two points. The two lines tangent to C at these points intersect at $\mathbf{x}$
 
 
 
@@ -2847,11 +2975,90 @@
                 x^{\prime} = H_{A}x = \begin{pmatrix} A & t \\ 0^{T} & 1 \end{pmatrix}x
             \end{align*}
             with $A$ a $2\times 2$ non-singular matrix. A planar affine transformation has six degrees of freedom corresponding to the six matrix elements. The transformation can be computed from three point correspondences.
+        \item \textbf{Affine rectification}: Affine rectification is a warp that removes the perspective effect from a planar scene so that lines that are parallel on the plane appear parallel in the rectified image.
+            \bigbreak \noindent 
+            The result restores affine properties: collinearity, parallelism, and ratios along a line. It does not generally restore true angles or lengths, so the result is not necessarily a geometrically accurate, straight-on view.
+        \item \textbf{"Up to a similarity"}: “Up to a similarity” means the lengths may all be scaled by the same unknown factor, and the whole result may also be rotated, reflected, or translated.
+            \bigbreak \noindent 
+            So the absolute lengths might differ—for example, a 1-meter segment could be reconstructed as 100 units—but length ratios and angles remain correct. A similarity does not allow separate segments to be stretched by different amounts or sheared.
+            \bigbreak \noindent 
+            In image rectification, this phrase usually describes the result after metric rectification. Affine rectification alone still allows more distortion, including shear and unequal stretching.
+        \item \textbf{Metric planes and metric rectification}: A metric plane is a plane where Euclidean measurements make sense: you can talk about lengths, angles, and perpendicularity. In a photograph, perspective can distort those measurements, so image distances and angles may not match the ones on the real plane.
+            \bigbreak \noindent 
+            Metric rectification warps an image of a planar scene to restore those measurements. It typically follows affine rectification:
+            \begin{itemize}
+                \item Affine rectification restores parallelism.
+                \item Metric rectification additionally restores angles and length ratios
+            \end{itemize}
+            The recovered plane is usually up to a similarity: angles and length ratios are correct, but the overall position, orientation, and absolute scale remain unknown.
+        \item \textbf{Shears}: A shear transformation slants a shape sideways while keeping one direction fixed. Imagine pushing the top edge of a rectangle to the right while leaving its bottom edge in place: the rectangle becomes a parallelogram.
+            \bigbreak \noindent 
+            A horizontal shear can be written as
+            \[
+                \begin{pmatrix}
+                    x'\\
+                    y'
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    1 & k\\
+                    0 & 1
+                \end{pmatrix}
+                \begin{pmatrix}
+                    x\\
+                    y
+                \end{pmatrix},
+                \qquad\text{so}\qquad
+                x'=x+ky,\quad y'=y.
+            \]
+            Here, \(k\) controls how much the shape slants. Points on the \(x\)-axis stay fixed because their \(y\)-coordinate is \(0\). Points higher up move farther sideways.
+            \bigbreak \noindent 
+            A shear keeps straight lines straight, parallel lines parallel, and ratios along a line. But it generally changes lengths and angles, which is why it is an example of an affine transformation.
+            \bigbreak \noindent 
+            A vertical shear would be 
+            \begin{align*}
+                \begin{pmatrix}
+                    x'\\
+                    y'
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    1 & 0\\
+                    k & 1
+                \end{pmatrix}
+                \begin{pmatrix}
+                    x\\
+                    y
+                \end{pmatrix},
+                \qquad\text{so}\qquad
+                x'=x,\quad y'=kx + y
+            .\end{align*}
         \item \textbf{Projective transformations}: It is a general non-singular linear transformation of homogeneous coordinates. This generalizes an affine transformation, which is the composition of a general non-singular linear transformation of inhomogeneous coordinates and a translation.
             \begin{align*}
                 \mathbf{x}^{\prime} = H_{p}\mathbf{x} = \begin{pmatrix} A & \mathbf{t} \\ \mathbf{v}^{T} & v \end{pmatrix}\mathbf{x}
             .\end{align*}
         \item \textbf{Foreshortening}: Foreshortening is a visual technique used in art and photography where an object or figure appears shorter than it actually is because it is angled toward or away from the viewer
+        \item \textbf{What we loose in the hierarchy of transformations}: As you move down this list, the transformations become more general, so fewer geometric properties remain unchanged.
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}XXX@{}}
+                    \toprule
+                    \textbf{Transformation} & \textbf{Preserves} & \textbf{Newly loses} \\
+                    \midrule
+                    \textbf{Euclidean} (rigid motion) & Distances, angles, shape, parallelism & Nothing from the usual geometric measurements \\[2ex]
+                    \textbf{Similarity} (Euclidean + uniform scale) & Angles, shape, parallelism, ratios of lengths & Absolute lengths and area \\[2ex]
+                    \textbf{Affine} (shear, stretch, translation, etc.) & Collinearity, parallelism, ratios along the same line & Angles, lengths, circles, and general length ratios \\[2ex]
+                    \textbf{Projective} (perspective transformation) & Collinearity, incidence, and cross-ratios & Parallelism, angles, lengths, and ordinary area ratios \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+            affine transformations keep parallel lines parallel; projective transformations do not. In computer vision, a planar scene viewed under perspective is commonly related to the original plane by a projective transformation, or homography.
+            \bigbreak \noindent 
+            We lose angles in affine transformations because they allow non-uniform scaling (stretching) and shearing, which change the relative directions and lengths of vectors even though they keep straight lines straight and parallel lines parallel
+            \begin{itemize}
+                \item \textbf{Rigid motions preserve angles:} Pure translations and rotations move shapes without distorting them, so angles stay the same. Uniform scaling (zooming equally in all directions) also keeps angles intact.
+                \item \textbf{Non-uniform scaling stretches axes unequally:} Stretching along one direction more than another squashes or elongates shapes—turning a square into a rectangle and changing diagonal or off-axis angles
+                \item \textbf{Shearing tilts one axis relative to another:} A horizontal or vertical shear slides layers sideways in proportion to their coordinate, turning a square into a parallelogram and skewing right angles.
+            \end{itemize}
         \item \textbf{Singular value decomposition}: For any matrix $A \in \mathbb{R}^{m\times n}$:
             \begin{align*}
                 A = U\Sigma V^{T}
@@ -2936,8 +3143,12 @@
             .\end{align*}
         \item \textbf{Result 2.22}: The dual conic $\mathtt{C}_{\infty }^{*}$ is fixed under the projective transformation H if and only if H is a similarity.
             \begin{align*}
-                C^{*} = IJ^{T} + JI^{T}
+                C^{*} = IJ^{T} + JI^{T} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0  \end{pmatrix}
             .\end{align*}
+            \begin{align*}
+                \mathtt{C}_{\infty }^{*'}=\mathtt{H}_{\mathrm{S}}\mathtt{C}_{\infty }^{*}\mathtt{H}_{\mathrm{S}}^{\mathsf{T}}=\mathtt{C}_{\infty }^{*}
+            .\end{align*}
+
         \item \textbf{Conjugate lines}: In geometry—especially conic sections and projective geometry—conjugate lines with respect to a conic are two lines where each passes through the pole of the other. Equivalently, the pole of one line lies on the other line
         \item \textbf{Angles on the projective plane}: 
             \begin{align*}
@@ -2945,8 +3156,30 @@
             .\end{align*}
             where $\mathtt{C}_{\infty }^{*}$ is the conic dual to the circular points.
         \item \textbf{Result 2.23}: Once the conic $\mathtt{C}_{\infty}^{*}$ is identified on the projective plane then Euclidean angles may be measured by
+            \begin{align*}
+                \cos \theta =\frac{\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell})(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+            .\end{align*}
         \item \textbf{Result 2.24}: Lines $\boldsymbol{\ell}$ and $\mathbf{m}$ are orthogonal if $\boldsymbol{\ell}^{\mathsf{T}}\mathtt{C}_{\infty}^{*}\mathbf{m} = 0$.
             Geometrically, if $\ell$ and $m$ satisfy $\mathbf{\ell}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=0$, then the lines are conjugate with respect to the conic $\mathtt{C}_{\infty }^{*}$
+            \bigbreak \noindent 
+            If two world lines \(\boldsymbol{\ell} = (l_1, l_2, l_3)^{\mathsf{T}}\) and \(\mathbf{m} = (m_1, m_2, m_3)^{\mathsf{T}}\) are orthogonal, their normal vectors are perpendicular, meaning \(l_1 m_1 + l_2 m_2 = 0\)
+            \begin{align*}
+                \mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=l_{1}m_{1}+l_{2}m_{2}=0
+            .\end{align*}
+            \begin{itemize}
+                \item \textbf{Lines transform covariantly:} \(\boldsymbol{\ell}' = \mathtt{H}_A^{-\mathsf{T}}\boldsymbol{\ell}\) and \(\mathbf{m}' = \mathtt{H}_A^{-\mathsf{T}}\mathbf{m}\) (often written without primes in textbook derivations once you switch coordinate frames).
+                \item \textbf{The dual conic transforms as:} \(\mathtt{C}_{\infty}^{*\prime} = \mathtt{H} \mathtt{C}_{\infty}^{*} \mathtt{H}^{\mathsf{T}}\)
+            \end{itemize}
+            Substituting the transformed lines and transformed conic back into the orthogonality condition shows that the \(\mathtt{H}\) matrices cancel out:
+            \begin{align*}
+                \mathbfit{\ell }^{\prime \mathsf{T}}\mathtt{C}_{\infty }^{*\prime }\mathbf{m}^{\prime }&=\left(\mathtt{H}^{-\mathsf{T}}\mathbfit{\ell }\right)^{\mathsf{T}}\left(\mathtt{H}\mathtt{C}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\right)\left(\mathtt{H}^{-\mathsf{T}}\mathbf{m}\right) \\
+                &=\mathbf{\ell}^{T}C^{\ast}_{\infty}\mathbf{m} = 0
+            .\end{align*}
+        \item \textbf{Result 2.25}: Once the conic $\mathtt{C}_{\infty }^{*}$ is identified on the projective plane then projective distortion may be rectified up to a similarity.
+        \item \textbf{Stratification}: Note, in the example above the affine and projective distortions are determined in one step by specifying $\mathtt{C}_{\infty }^{*}$. In the example prior to the one above, first the projective and subsequently the affine distortions were removed. This two-step approach is termed \textbf{stratified}.
+        \item \textbf{Pole-polar relationship}: A point x and conic C define a line l = Cx. The line l is called the polar of x with respect to C, and the point $\mathbf{x}$ is the pole of $\mathbf{\ell}$ with respect to $C$.
+            \bigbreak \noindent 
+            The polar line $\mathbf{l}=\mathtt{C}\mathbf{x}$ of the point $\mathbf{x}$ with respect to a conic C intersects the conic in two points. The two lines tangent to C at these points intersect at $\mathbf{x}$
 
 
 
