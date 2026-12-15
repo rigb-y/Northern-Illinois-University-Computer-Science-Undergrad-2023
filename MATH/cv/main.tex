@@ -2860,9 +2860,120 @@
             \fig{.4}{./figures/30.png}
         \item \textbf{Stratification}: Note, in the example above the affine and projective distortions are determined in one step by specifying $\mathtt{C}_{\infty }^{*}$. In the example prior to the one above, first the projective and subsequently the affine distortions were removed. This two-step approach is termed \textbf{stratified}.
         \item \textbf{More properties of conics}: We now introduce an important geometric relation between a point, line and conic, which is termed \textbf{polarity.}
-        \item \textbf{Pole-polar relationship}: A point x and conic C define a line l = Cx. The line l is called the polar of x with respect to C, and the point $\mathbf{x}$ is the pole of $\mathbf{\ell}$ with respect to $C$.
+        \item \textbf{Pole-polar relationship}: A point $x$ and conic $C$ define a line $\ell = Cx$. The line $\ell$ is called the polar of $x$ with respect to $C$, and the point $\mathbf{x}$ is the pole of $\mathbf{\ell}$ with respect to $C$.
             \bigbreak \noindent 
-            The polar line $\mathbf{l}=\mathtt{C}\mathbf{x}$ of the point $\mathbf{x}$ with respect to a conic C intersects the conic in two points. The two lines tangent to C at these points intersect at $\mathbf{x}$
+            The polar line $\mathbf{\ell}=\mathtt{C}\mathbf{x}$ of the point $\mathbf{x}$ with respect to a conic C intersects the conic in two points. The two lines tangent to C at these points intersect at $\mathbf{x}$
+            \bigbreak \noindent 
+            \textbf{\textit{Proof.}} Consider a point $\mathbf{y}$ on $\mathtt{C}$. The tangent line at $\mathbf{y}$ is $\mathtt{C}\mathbf{y}$, and this line contains $\mathbf{x}$ if $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{y} = 0$. Using the symmetry of $\mathtt{C}$, the condition $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{y} = (\mathtt{C}\mathbf{x})^{\mathsf{T}}\mathbf{y} = 0$ is that the point $\mathbf{y}$ lies on the line $\mathtt{C}\mathbf{x}$. Thus the polar line $\mathtt{C}\mathbf{x}$ intersects the conic in the point $\mathbf{y}$ at which the tangent line contains $\mathbf{x}$.
+            \bigbreak \noindent 
+            As the point $\mathbf{x}$ approaches the conic the tangent lines become closer to collinear, and their contact points on the conic also become closer. In the limit that $\mathbf{x}$ lies on C, the polar line has two-point contact at $\mathbf{x}$, and we have
+            \bigbreak \noindent 
+            If the point $\mathbf{x}$ is on $C$ then the polar is the tangent line to the conic at $\mathbf{x}$.
+        \item \textbf{Example 2.28}: A circle of radius $r$ centred on the $x$-axis at $x=a$ has the equation $(x-a)^2 + y^2 = r^2$, and is represented by the conic matrix
+            \[
+                \mathtt{C} = \begin{bmatrix} 1 & 0 & -a \\ 0 & 1 & 0 \\ -a & 0 & a^2 - r^2 \end{bmatrix}.
+            \]
+            The polar line of the origin is given by $\boldsymbol{\ell} = \mathtt{C}(0, 0, 1)^{\mathsf{T}} = (-a, 0, a^2 - r^2)^{\mathsf{T}}$. This is a vertical line at $x = (a^2 - r^2)/a$. If $r = a$ the origin lies on the circle. In this case the polar line is the $y$-axis and is tangent to the circle.
+            \bigbreak \noindent 
+            A general conic in homogeneous coordinates \(\mathbf{x} = (x_1, x_2, x_3)^{\mathsf{T}}\) is defined by the quadratic form \(\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0\), where:
+            \begin{align*}
+                \mathtt{C}=\left[\begin{matrix}A&B/2&D/2\\ B/2&C&E/2\\ D/2&E/2&F\end{matrix}\right]
+            .\end{align*}
+            This expands directly to the general conic equation:
+            \begin{align*}
+                Ax_{1}^{2}+Bx_{1}x_{2}+Cx_{2}^{2}+Dx_{1}x_{3}+Ex_{2}x_{3}+Fx_{3}^{2}=0
+            .\end{align*}
+                Now, expand the given circle equation and move everything to one side:
+                \begin{align*}
+                    (x-a)^{2}+y^{2}&=r^{2} \\
+                    x^{2}-2ax+a^{2}+y^{2}-r^{2}&=0 \\
+                    1x^{2}+0xy+1y^{2}-2ax+0y+(a^{2}-r^{2})&=0
+                .\end{align*}
+                To convert this Euclidean equation into homogeneous coordinates, substitute \(x = x_1/x_3\) and \(y = x_2/x_3\), then multiply through by \(x_{3}^{2}\):
+                \begin{align*}
+                    1x_{1}^{2}+0x_{1}x_{2}+1x_{2}^{2}-2ax_{1}x_{3}+0x_{2}x_{3}+(a^{2}-r^{2})x_{3}^{2}=0
+                .\end{align*}
+                Matching the coefficients to the matrix template gives:
+                \begin{itemize}
+                    \item \(A = 1\), \(C = 1\), \(F = a^2 - r^2\)
+                    \item \(B = 0\), \(E = 0\)
+                    \item \(D = -2a \implies D/2 = -a\)
+                \end{itemize}
+                Plugging these into \(\mathtt{C}\) yields the exact matrix in the example:
+                \begin{align*}
+                    \mathtt{C}=\left[\begin{matrix}1&0&-a\\ 0&1&0\\ -a&0&a^{2}-r^{2}\end{matrix}\right]
+                .\end{align*}
+                Here, the polar line vector is:
+                \begin{align*}
+                    \mathbfit{\ell }=\left[\begin{matrix}l_{1}\\ l_{2}\\ l_{3}\end{matrix}\right]=\left[\begin{matrix}-a\\ 0\\ a^{2}-r^{2}\end{matrix}\right]
+                .\end{align*}
+                Substitute these components into the line equation \(l_1 x + l_2 y + l_3 = 0\):
+                \begin{align}
+                    (-ax+0y+(a^{2}-r^{2})=0
+                .\end{align*}
+                Solve for \(x\):
+                \begin{align*}
+                    ax&=a^{2}-r^{2} \\
+                    x&=\frac{a^{2}-r^{2}}{a}
+                .\end{align*}
+                It is evident that the conic induces a map between points and lines of $\mathbb{P}^{2}$. This map is a projective construction since it involves only intersections and tangency, both properties that are preserved under projective transformations. A projective map between points and lines is termed a correlation (an unfortunate name, given its more common usage).
+            \item \textbf{Definition 2.29}: A \textbf{correlation} is an invertible mapping from points of $\mathbb{P}^{2}$ to lines of $\mathbb{P}^{2}$. It is represented by a $3\times 3$ non-singular matrix $A$ as $\mathbf{\ell}=\mathtt{A}\mathbf{x}$ 
+                \bigbreak \noindent 
+                A correlation provides a systematic way to dualize relations involving points and lines. It need not be represented by a symmetric matrix, but we will only consider symmetric correlations here, because of the association with conics.
+            \item \textbf{Conjugate points}: If the point $\mathbf{y}$ is on the line $\boldsymbol{\ell} = \mathtt{C}\mathbf{x}$ then $\mathbf{y}^{\mathsf{T}}\boldsymbol{\ell} = \mathbf{y}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$. Any two points $\mathbf{x}, \mathbf{y}$ satisfying $\mathbf{y}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$ are conjugate with respect to the conic $\mathtt{C}$. The conjugacy relation is symmetric:
+                \begin{itemize}
+                    \item If $\mathbf{x}$ is on the polar of $\mathbf{y}$ then $\mathbf{y}$ is on the polar of $\mathbf{x}$.
+                \end{itemize}
+                This follows simply because of the symmetry of the conic matrix---the point $\mathbf{x}$ is on the polar of $\mathbf{y}$ if $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{y} = 0$, and the point $\mathbf{y}$ is on the polar of $\mathbf{x}$ if $\mathbf{y}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$. Since $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{y} = \mathbf{y}^{\mathsf{T}}\mathtt{C}\mathbf{x}$, if one form is zero, then so is the other. There is a dual conjugacy relationship for lines: two lines $\boldsymbol{\ell}$ and $\mathbf{m}$ are conjugate if $\boldsymbol{\ell}^{\mathsf{T}}\mathtt{C}^{*}\mathbf{m} = 0$.
+            \item \textbf{Projective normal form for a conic}: Since $C$ is a symmetric matrix it has real eigenvalues, and may be decomposed as a product 
+                \begin{align*}
+                    C = U^{T}DU
+                \end{align*}
+                where $\mathtt{U}$ is an orthogonal matrix, and $\mathtt{D}$ is diagonal. Applying the projective transformation represented by $\mathtt{U}$, conic $\mathtt{C}$ is transformed to another conic $\mathtt{C}' = \mathtt{U}^{-\mathsf{T}}\mathtt{C}\mathtt{U}^{-1} = \mathtt{U}^{-\mathsf{T}}\mathtt{U}^{\mathsf{T}}\mathtt{D}\mathtt{U}\mathtt{U}^{-1} = \mathtt{D}$. This shows that any conic is equivalent under projective transformation to one with a diagonal matrix. Let $\mathtt{D} = \mathrm{diag}(\epsilon_1 d_1, \epsilon_2 d_2, \epsilon_3 d_3)$ where $\epsilon_i = \pm 1$ or $0$ and each $d_i > 0$. Thus, $\mathtt{D}$ may be written in the form
+                \[
+                    \mathtt{D} = \mathrm{diag}(s_1, s_2, s_3)^{\mathsf{T}}\mathrm{diag}(\epsilon_1, \epsilon_2, \epsilon_3)\mathrm{diag}(s_1, s_2, s_3)
+                \]
+                where $s_i^2 = d_i$. Note that $\mathrm{diag}(s_1, s_2, s_3)^{\mathsf{T}} = \mathrm{diag}(s_1, s_2, s_3)$. Now, transforming once more by the transformation $\mathrm{diag}(s_1, s_2, s_3)$, the conic $\mathtt{D}$ is transformed to a conic with matrix $\mathrm{diag}(\epsilon_1, \epsilon_2, \epsilon_3)$, with each $\epsilon_i = \pm 1$ or $0$. Further transformation by permutation matrices may be carried out to ensure that values $\epsilon_i = 1$ occur before values $\epsilon_i = -1$ which in turn precede values $\epsilon_i = 0$. Finally, by multiplying by $-1$ if necessary, one may ensure that there are at least as many $+1$ entries as $-1$. The various types of conics may now be enumerated
+                \begin{center}
+                    \begin{tabularx}{\textwidth}{@{}XXX@{}}
+                        \toprule
+                        \textbf{Diagonal} & \textbf{Equation} & \textbf{Conic type} \\
+                        \midrule
+                        $(1, 1, 1)$ & $x^2 + y^2 + w^2 = 0$ & Improper conic --- no real points. \\[2ex]
+                        $(1, 1, -1)$ & $x^2 + y^2 - w^2 = 0$ & Circle. \\[2ex]
+                        $(1, 1, 0)$ & $x^2 + y^2 = 0$ & Single real point $(0, 0, 1)^{\mathsf{T}}$. \\[2ex]
+                        $(1, -1, 0)$ & $x^2 - y^2 = 0$ & Two lines $x = \pm y$. \\[2ex]
+                        $(1, 0, 0)$ & $x^2 = 0$ & Single line $x = 0$ counted twice. \\
+                        \bottomrule
+                    \end{tabularx}
+                \end{center}
+                Any plane conic is projectively equivalent to one of the types shown in this table. Those conics for which $\epsilon_i = 0$ for some $i$ are known as degenerate conics, and are represented by a matrix of rank less than 3. The conic type column only describes the real points of the conics---for example as a complex conic $x^2 + y^2 = 0$ consists of the line pair $x = \pm iy$.
+            \item \textbf{Affine classification of conics}: he classification of (non-degenerate, proper) conics in Euclidean geometry into hyperbola, ellipse and parabola is well known. As shown above in projective geometry these three types of conic are projectively equivalent to a circle. However, in affine geometry the Euclidean classification is still valid because it depends only on the relation of $\mathbf{\ell}g_{\infty }$ to the conic.
+                \bigbreak \noindent 
+                \fig{.4}{./figures/31.png}
+        \item \textbf{Fixed points and lines}: We have seen, by the examples of $\boldsymbol{\ell}_{\infty}$ and the circular points, that points and lines may be fixed under a projective transformation.
+            \bigbreak \noindent
+            Here, the source and destination planes are identified (the same) so that the transformation maps points $\mathbf{x}$ to points $\mathbf{x}'$ in the same coordinate system. The key idea is that an eigenvector corresponds to a fixed point of the transformation, since for an eigenvector $\mathbf{e}$ with eigenvalue $\lambda$,
+            \[
+                \mathtt{H}\mathbf{e} = \lambda \mathbf{e}
+            \]
+            and $\mathbf{e}$ and $\lambda \mathbf{e}$ represent the same point. Often the eigenvector and eigenvalue have physical or geometric significance in computer vision applications.
+            \bigbreak \noindent 
+            A $3\times 3$ matrix has three eigenvalues and consequently a plane projective transformation has up to three fixed points, if the eigenvalues are distinct. Since the characteristic equation is a cubic in this case, one or three of the eigenvalues, and corresponding eigenvectors, is real. A similar development can be given for fixed lines, which, since lines transform as 
+            \begin{align*}
+                \mathbf{\ell}^{\prime} = H^{-T}\mathbf{\ell}
+            ,\end{align*}
+            correspond to the eigenvectors of $H^{T}$.
+            \bigbreak \noindent 
+            The relationship between the fixed points and fixed lines is shown in figure 2.21. Note the lines are fixed as a set, not fixed pointwise, i.e. a point on the line is mapped to another point on the line, but in general the source and destination points will differ. There is nothing mysterious here: The projective transformation of the plane induces a 1D projective transformation on the line. A 1D projective transformation is represented by a $2\times 2$ homogeneous matrix
+            \bigbreak \noindent 
+            This 1D projectivity has two fixed points corresponding to the two eigenvectors of the $2\times 2$ matrix. These fixed points are those of the 2D projective transformation.
+
+
+
+
+
+
 
 
 
@@ -2874,10 +2985,17 @@
     \pagebreak 
     \unsect{Part 0 Results and Definitions}
     \begin{itemize}
+        \item \textbf{Induce}: When mathematicians say one object induces another, they mean the first object gives rise to a corresponding version or property on the second without needing arbitrary extra choices
+            \bigbreak \noindent 
+            Saying a structure on a vector space is induced by a norm means that once you define how to measure vector lengths (a norm), that length formula automatically gives you a way to measure distances (a metric) and define open sets (a topology) without needing any extra choices.
+        \item \textbf{Eigenvalues of $A^{-1}$ for $A$ non-singular}: The eigenvalues of \(A^{-1}\) are not the same as those of \(A\)—instead, they are the reciprocals (\(1/\lambda\)) of \(A\)'s eigenvalues (assuming \(A\) is invertible). 
+            \bigbreak \noindent 
+            The \textbf{eigenvectors} stay the same, though
         \item \textbf{Result 2.1}: The point $\mathbf{x}$ lies on the line $\mathbf{\ell}$ if and only if $\mathbf{x}^{T}\ell = 0$.
         \item \textbf{Result 2.2}: The intersection of two lines $\mathbf{\ell}$ and $\ell^{\prime}$ is the point $\mathbf{x}=\ell\times \ell^{\prime}$
         \item \textbf{Result 2.4}: The line through two points $\mathbf{x}$ and $\mathbf{x}^{\prime}$ is $\mathbf{\ell}=\mathbf{x}\times \mathbf{x}^{\prime}$
         \item \textbf{Result 2.6. Duality principle}: To any theorem of 2-dimensional projective geometry there corresponds a dual theorem, which may be derived by interchanging the roles of points and lines in the original theorem.
+        \item \textbf{Result 2.7}: The line $\ell$ tangent to $\mathsf{C}$ at a point $x$ on $\mathsf{C}$ is given by 
         \item \textbf{Definition 2.9}: A projectivity is an invertible mapping $h$ from $\mathbb{P}^{2}$ to itself such that three points $\mathbf{x}_{1}$, $\mathbf{x}_{2}$ and $\mathbf{x}_{3}$ lie on the same line if and only if $h(\mathbf{x}_{1})$, $h(\mathbf{x}_{2})$ and $h(\mathbf{x}_{3})$ do
         \item \textbf{Theorem 2.10}: A mapping $h$ : $\mathbb{P}^{2}$ $\rightarrow $ $\mathbb{P}^{2}$ is a projectivity if and only if there exists a non-singular $3\times 3$ matrix H such that for any point in $\mathbb{P}^{2}$ represented by a vector $\mathbf{x}$ it is true that $h(\mathbf{x})=\mathtt{H}\mathbf{x}$
         \item \textbf{Transformation of lines}: Given a line $\ell$ and a homography $H$, the line $\ell$ transforms under $H$ as 
@@ -3177,9 +3295,36 @@
             .\end{align*}
         \item \textbf{Result 2.25}: Once the conic $\mathtt{C}_{\infty }^{*}$ is identified on the projective plane then projective distortion may be rectified up to a similarity.
         \item \textbf{Stratification}: Note, in the example above the affine and projective distortions are determined in one step by specifying $\mathtt{C}_{\infty }^{*}$. In the example prior to the one above, first the projective and subsequently the affine distortions were removed. This two-step approach is termed \textbf{stratified}.
-        \item \textbf{Pole-polar relationship}: A point x and conic C define a line l = Cx. The line l is called the polar of x with respect to C, and the point $\mathbf{x}$ is the pole of $\mathbf{\ell}$ with respect to $C$.
+        \item \textbf{Pole-polar relationship}: The polar line $\mathbf{\ell}=\mathtt{C}\mathbf{x}$ of the point $\mathbf{x}$ with respect to a conic C intersects the conic in two points. The two lines tangent to C at these points intersect at $\mathbf{x}$
             \bigbreak \noindent 
-            The polar line $\mathbf{l}=\mathtt{C}\mathbf{x}$ of the point $\mathbf{x}$ with respect to a conic C intersects the conic in two points. The two lines tangent to C at these points intersect at $\mathbf{x}$
+            If the point $\mathbf{x}$ is on $C$ then the polar is the tangent line to the conic at $\mathbf{x}$.
+        \item \textbf{Conjugate points}: If the point $\mathbf{y}$ is on the line $\boldsymbol{\ell} = \mathtt{C}\mathbf{x}$ then $\mathbf{y}^{\mathsf{T}}\boldsymbol{\ell} = \mathbf{y}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$. Any two points $\mathbf{x}, \mathbf{y}$ satisfying $\mathbf{y}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$ are conjugate with respect to the conic $\mathtt{C}$. The conjugacy relation is symmetric:
+            \begin{itemize}
+                \item If $\mathbf{x}$ is on the polar of $\mathbf{y}$ then $\mathbf{y}$ is on the polar of $\mathbf{x}$.
+            \end{itemize}
+            Two lines $\mathbf{\ell}$ and $\mathbf{m}$ are conjugate if $\mathbf{\ell}^{T}C^{\ast}m = 0$.
+        \item \textbf{Projective classification of conics}: Any conic is projectively equivalent to 
+            \[
+                \mathtt{D} = \mathrm{diag}(s_1, s_2, s_3)^{\mathsf{T}}\mathrm{diag}(\epsilon_1, \epsilon_2, \epsilon_3)\mathrm{diag}(s_1, s_2, s_3)
+            \]
+                where $s_i^2 = d_i$. Note that $\mathrm{diag}(s_1, s_2, s_3)^{\mathsf{T}} = \mathrm{diag}(s_1, s_2, s_3)$. Now, transforming once more by the transformation $\mathrm{diag}(s_1, s_2, s_3)$, the conic $\mathtt{D}$ is transformed to a conic with matrix $\mathrm{diag}(\epsilon_1, \epsilon_2, \epsilon_3)$, with each $\epsilon_i = \pm 1$ or $0$. Further transformation by permutation matrices may be carried out to ensure that values $\epsilon_i = 1$ occur before values $\epsilon_i = -1$ which in turn precede values $\epsilon_i = 0$. Finally, by multiplying by $-1$ if necessary, one may ensure that there are at least as many $+1$ entries as $-1$. The various types of conics may now be enumerated
+                \begin{center}
+                    \begin{tabularx}{\textwidth}{@{}XXX@{}}
+                        \toprule
+                        \textbf{Diagonal} & \textbf{Equation} & \textbf{Conic type} \\
+                        \midrule
+                        $(1, 1, 1)$ & $x^2 + y^2 + w^2 = 0$ & Improper conic --- no real points. \\[2ex]
+                        $(1, 1, -1)$ & $x^2 + y^2 - w^2 = 0$ & Circle. \\[2ex]
+                        $(1, 1, 0)$ & $x^2 + y^2 = 0$ & Single real point $(0, 0, 1)^{\mathsf{T}}$. \\[2ex]
+                        $(1, -1, 0)$ & $x^2 - y^2 = 0$ & Two lines $x = \pm y$. \\[2ex]
+                        $(1, 0, 0)$ & $x^2 = 0$ & Single line $x = 0$ counted twice. \\
+                        \bottomrule
+                    \end{tabularx}
+                \end{center}
+            \item \textbf{Affine classification of conics}: he classification of (non-degenerate, proper) conics in Euclidean geometry into hyperbola, ellipse and parabola is well known. As shown above in projective geometry these three types of conic are projectively equivalent to a circle. However, in affine geometry the Euclidean classification is still valid because it depends only on the relation of $\mathbf{\ell}g_{\infty }$ to the conic.
+                \bigbreak \noindent 
+                \fig{.4}{./figures/31.png}
+
 
 
 
