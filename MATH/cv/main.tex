@@ -2968,6 +2968,104 @@
             The relationship between the fixed points and fixed lines is shown in figure 2.21. Note the lines are fixed as a set, not fixed pointwise, i.e. a point on the line is mapped to another point on the line, but in general the source and destination points will differ. There is nothing mysterious here: The projective transformation of the plane induces a 1D projective transformation on the line. A 1D projective transformation is represented by a $2\times 2$ homogeneous matrix
             \bigbreak \noindent 
             This 1D projectivity has two fixed points corresponding to the two eigenvectors of the $2\times 2$ matrix. These fixed points are those of the 2D projective transformation.
+            \bigbreak \noindent 
+            A further specialization concerns repeated eigenvalues. Suppose two of the eigenvalues ($\lambda_2, \lambda_3$ say) are identical, and that there are two distinct eigenvectors ($\mathbf{e}_2, \mathbf{e}_3$), corresponding to $\lambda_2 = \lambda_3$. Then the line containing the eigenvectors $\mathbf{e}_2, \mathbf{e}_3$ will be fixed pointwise, i.e., it is a line of fixed points. For suppose $\mathbf{x} = \alpha \mathbf{e}_2 + \beta \mathbf{e}_3$; then
+            \[
+                \mathtt{H}\mathbf{x} = \lambda_2 \alpha \mathbf{e}_2 + \lambda_2 \beta \mathbf{e}_3 = \lambda_2 \mathbf{x}
+            \]
+            i.e. a point on the line through two degenerate eigenvectors is mapped to itself (only differing by scale). Another possibility is that $\lambda_{2} = \lambda_{3}$, but that there is only one corresponding eigenvector. In this case, the eigenvector has algebraic dimension equal to two, but geometric dimension equal to one. Then there is one fewer fixed point (2 instead of 3).
+        \item \textbf{A Euclidean matrix}: The two ideal fixed points are the complex conjugate pair of circular points $\mathbf{I}, \mathbf{J}$, with corresponding eigenvalues $\{e^{i\theta}, e^{-i\theta}\}$, where $\theta$ is the rotation angle. The third eigenvector, which has unit eigenvalue, is called the pole. The Euclidean transformation is equal to a pure rotation by $\theta$ about this point with no translation.
+            \bigbreak \noindent 
+            A special case is that of a pure translation (i.e., where $\theta = 0$). Here the eigenvalues are triply degenerate. The line at infinity is fixed pointwise, and there is a pencil of fixed lines through the point $(t_x, t_y, 0)^{\mathsf{T}}$ which corresponds to the translation direction. Consequently lines parallel to $\mathbf{t}$ are fixed. This is an example of an elation.
+            \bigbreak \noindent 
+            A Euclidean matrix \(H_{E}\) has the block form:
+            \begin{align*}
+                H_{E}=\left[\begin{matrix}R&\mathbf{t}\\ \mathbf{0}^{\mathsf{T}}&1\end{matrix}\right]=\left[\begin{matrix}\cos \theta &-\sin \theta &t_{x}\\ \sin \theta &\cos \theta &t_{y}\\ 0&0&1\end{matrix}\right]
+            .\end{align*}
+            Because \(H_{E}\) is a \(3 \times 3\) matrix, it has 3 eigenvalues and 3 corresponding eigenvectors (which represent points in homogeneous coordinates that do not move under the transformation).
+            \bigbreak \noindent 
+            Any combination of a rotation and a translation in 2D is geometrically equivalent to a pure rotation around a single pivot point. The three eigenvectors reveal this structure:
+            \begin{itemize}
+                \item As a special case of a similarity transformation, a Euclidean transformation leaves the two circular points at infinity invariant: \(\mathbf{I} = (1, i, 0)^{\mathsf{T}}\) and \(\mathbf{J} = (1, -i, 0)^{\mathsf{T}}\).
+                \item Plugging them into \(H_E \mathbf{x} = \lambda \mathbf{x}\) yields complex eigenvalues \(\lambda_1 = e^{i\theta}\) and \(\lambda_2 = e^{-i\theta}\). Because these eigenvalues have unit magnitude (\(\vert{}e^{\pm i\theta}\vert{} = 1\)), there is no isotropic scaling (unlike a general similarity matrix, which would have \(se^{\pm i\theta }\)).
+            \end{itemize}
+            \begin{itemize}
+                \item The third eigenvalue is \(\lambda_3 = 1\) (since \(\det(R) = 1\), the product of eigenvalues is \(e^{i\theta} \cdot e^{-i\theta} \cdot 1 = 1\)).
+                \item Its corresponding eigenvector \(\mathbf{p} = (x_0, y_0, 1)^{\mathsf{T}}\) satisfies \(H_E \mathbf{p} = 1 \cdot \mathbf{p} = \mathbf{p}\).
+                \item Geometrically, \(\mathbf{p}\) is the center of rotation (called the pole). Because this finite point doesn't move at all, the entire rigid motion (rotation by \(\theta \) followed by shift \(\mathbf{t}\)) can be viewed simply as spinning the plane by \(\theta \) around \(\mathbf{p}\).
+            \end{itemize}
+            \begin{itemize}
+                \item \textbf{The missing link is change of basis (coordinate frames):} any transformation is completely determined by what it does to 3 independent basis points in the projective plane \(\mathbb{P}^{2}\).
+                    \bigbreak \noindent 
+                    When you use the 3 eigenvectors as your coordinate basis, a messy combination of rotation and translation becomes a simple, diagonal scaling operation.
+            \end{itemize}
+            In homogeneous coordinates, a point \(\mathbf{x}\) is unchanged by \(H_{E}\) if \(H_E \mathbf{x} = \lambda \mathbf{x}\) (since scaling a homogeneous vector doesn't change the 2D point it represents).
+            \begin{itemize}
+                \item Suppose \(\mathbf{p} = (x_0, y_0, 1)^{\mathsf{T}}\) is the eigenvector with \(\lambda = 1\):
+                    \begin{align*}
+                        H_{E}\mathbf{p}=\mathbf{p}
+                    .\end{align*}
+                \item Now, shift your origin so that \(\mathbf{p}\) is at \((0, 0, 1)^{\mathsf{T}}\) (using a translation matrix \(T\) that moves \(\mathbf{p}\) to the origin).
+                \item In this new coordinate system centered at \(\mathbf{p}\), the transformed matrix \(\tilde{H}_E = T H_E T^{-1}\) must still keep the origin \((0,0,1)^{\mathsf{T}}\) fixed:
+                    \begin{align*}
+                        \tilde{H}_{E}\left[\begin{matrix}0\\ 0\\ 1\end{matrix}\right]=\left[\begin{matrix}R&\tilde{\mathbf{t}}\\ \mathbf{0}^{\mathsf{T}}&1\end{matrix}\right]\left[\begin{matrix}0\\ 0\\ 1\end{matrix}\right]=\left[\begin{matrix}\tilde{\mathbf{t}}\\ 1\end{matrix}\right]=\left[\begin{matrix}0\\ 0\\ 1\end{matrix}\right]
+                    .\end{align*}
+                \item This forces \(\tilde{\mathbf{t}} = \mathbf{0}\). Because \(\mathbf{p}\) does not move, the translation disappears completely when you put the origin at \(\mathbf{p}\). All that remains is the pure rotation \(R\).
+            \end{itemize}
+            Once the origin is centered at the pole \(\mathbf{p}\), every point in the plane is just rotating around \(\mathbf{p}\) by angle \(\theta \). Why do the complex eigenvectors \(\mathbf{I}, \mathbf{J}\) appear?
+            \begin{itemize}
+                \item In regular 2D Euclidean space, a rotation matrix \(R = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}\) has no real eigenvectors (because no real direction stays pointing the same way when you spin the plane).
+                \item However, over the complex numbers, \(R\) does have two eigenvectors: \((1, i)^{\mathsf{T}}\) and \((1, -i)^{\mathsf{T}}\):
+            \end{itemize}
+            \begin{align*}
+                \left[\begin{matrix}\cos \theta &-\sin \theta \\ \sin \theta &\cos \theta \end{matrix}\right]\left[\begin{matrix}1\\ i\end{matrix}\right]=\left[\begin{matrix}\cos \theta -i\sin \theta \\ \sin \theta +i\cos \theta \end{matrix}\right]=e^{-i\theta }\left[\begin{matrix}1\\ i\end{matrix}\right]
+            \end{align*}
+            (and similarly \(e^{i\theta }\) for \((1, -i)^{\mathsf{T}}\)).
+            \bigbreak \noindent 
+            In homogeneous coordinates, directions at infinity have a \(0\) in the third slot, turning \((1, \pm i)^{\mathsf{T}}\) into the circular points \(\mathbf{I} = (1, i, 0)^{\mathsf{T}}\) and \(\mathbf{J} = (1, -i, 0)^{\mathsf{T}}\).
+            \bigbreak \noindent 
+            Because the third coordinate is \(0\), multiplying \(H_E \mathbf{I}\) completely ignores the translation column \(\mathbf{t}\):
+            \begin{align*}
+                \left[\begin{matrix}R&\mathbf{t}\\ \mathbf{0}^{\mathsf{T}}&1\end{matrix}\right]\left[\begin{matrix}1\\ i\\ 0\end{matrix}\right]=\left[\begin{matrix}R\left[\begin{matrix}1\\ i\end{matrix}\right]+\mathbf{t}(0)\\ 0\end{matrix}\right]=e^{-i\theta }\left[\begin{matrix}1\\ i\\ 0\end{matrix}\right]
+            .\end{align*}
+            If you assemble the three eigenvectors into a matrix \(V = \begin{bmatrix} \mathbf{I} & \mathbf{J} & \mathbf{p} \end{bmatrix}\), you can diagonalize \(H_{E}\):
+            \begin{align*}
+                H_{E}=V\left[\begin{matrix}e^{-i\theta }&0&0\\ 0&e^{i\theta }&0\\ 0&0&1\end{matrix}\right]V^{-1}
+            .\end{align*}
+            Reading this right-to-left shows the exact geometric bridge:
+            \begin{enumerate}
+                \item \textbf{\(V^{-1}\):} Shifts the origin to the pole \(\mathbf{p}\) and switches into the complex circular-point basis.
+                \item \textbf{Diagonal matrix:} Multiplies the \(\mathbf{I}, \mathbf{J}\) directions by \(e^{\mp i\theta }\) (which is pure rotation by \(\theta \)) and leaves \(\mathbf{p}\) multiplied by \(1\) (no translation).
+                \item \textbf{\(V\):} Converts back to your original coordinate frame.
+            \end{enumerate}
+            Diagonalizing \(H_{E}\) works by plugging the three eigenvectors and eigenvalues directly into the standard eigendecomposition formula \(A = V \Lambda V^{-1}\) and then computing the explicit inverse \(V^{-1}\) via block matrix inversion.
+            \bigbreak \noindent 
+            \(V^{-1}\) moves the pole \(\mathbf{p}\) because \(V^{-1}\) converts points from your standard coordinate system into the eigenvector coordinate system.
+            \bigbreak \noindent 
+            In the eigenvector coordinate system, the third basis vector (\(\mathbf{p}\)) represents the origin \((0, 0, 1)^{\mathsf{T}}\).
+            \bigbreak \noindent 
+            By definition, the columns of \(V = \begin{bmatrix} \mathbf{I} & \mathbf{J} & \mathbf{p} \end{bmatrix}\) are the three eigenvectors. Whenever you multiply a matrix by a standard basis vector, it extracts the corresponding column:
+            \begin{itemize}
+                \item \(V \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} = \mathbf{I}\)
+                \item \(V \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} = \mathbf{J}\)
+                \item \(V \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} = \mathbf{p}\)
+            \end{itemize}
+            Because \(V^{-1}\) is the exact inverse operation (\(V^{-1} V = I\)), applying \(V^{-1}\) to the third column \(\mathbf{p}\) maps it straight back to the third standard basis vector:
+            \begin{align*}
+                V^{-1}\mathbf{p} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+            .\end{align*}
+            If \(\theta = 0\), then \(R = I\) (no rotation).
+            \begin{itemize}
+                \item Attempting to solve \(H_E \mathbf{p} = \mathbf{p}\) for a finite pivot \((x_0, y_0, 1)^{\mathsf{T}}\) gives:
+            \end{itemize}
+            \begin{align*}
+                \left[\begin{matrix}x_{0}+t_{x}\\ y_{0}+t_{y}\\ 1\end{matrix}\right]=\left[\begin{matrix}x_{0}\\ y_{0}\\ 1\end{matrix}\right]\implies t_{x}=0,\;t_{y}=0
+            .\end{align*}
+            \begin{itemize}
+                \item For any non-zero translation \(\mathbf{t} \neq \mathbf{0}\), no finite fixed point exists—you cannot represent a pure shift as a rotation around a finite point.
+                \item Instead, the pivot point \(\mathbf{p}\) gets pushed all the way out to the line at infinity in the direction of \(\mathbf{t}\), becoming \((t_x, t_y, 0)^{\mathsf{T}}\). All 3 eigenvalues merge into \(\lambda = 1\), and \(H_{E}\) can no longer be diagonalized (it becomes a Jordan block).
+            \end{itemize}
+
 
 
 
@@ -2988,6 +3086,8 @@
         \item \textbf{Induce}: When mathematicians say one object induces another, they mean the first object gives rise to a corresponding version or property on the second without needing arbitrary extra choices
             \bigbreak \noindent 
             Saying a structure on a vector space is induced by a norm means that once you define how to measure vector lengths (a norm), that length formula automatically gives you a way to measure distances (a metric) and define open sets (a topology) without needing any extra choices.
+        \item \textbf{Pure rotation}: Pure rotation is the motion of an object around a fixed point or stationary axis where every point on the object moves in a circle or arc around that center, without the axis itself shifting position.  The axis of rotation stays put, and the object does not undergo overall translational movement (moving from one place to another).
+        \item \textbf{Center of rotation}: The center of rotation is the fixed point around which an object or geometric shape turns without moving itself. Every other point on the shape moves in a circular arc at a constant distance from this center
         \item \textbf{Eigenvalues of $A^{-1}$ for $A$ non-singular}: The eigenvalues of \(A^{-1}\) are not the same as those of \(A\)—instead, they are the reciprocals (\(1/\lambda\)) of \(A\)'s eigenvalues (assuming \(A\) is invertible). 
             \bigbreak \noindent 
             The \textbf{eigenvectors} stay the same, though
