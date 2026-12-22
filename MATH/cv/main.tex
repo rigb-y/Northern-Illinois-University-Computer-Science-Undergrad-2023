@@ -3483,7 +3483,104 @@
                     \item Rather than intersecting at a single point, the line and plane intersect everywhere along the line itself—so the 2D null-space represents the entire pencil of points lying on \(\mathtt{W}\).
                 \end{itemize}
             \end{itemize}
-        \item \textbf{Plucker matrices}:
+        \item \textbf{Skew-symmetric matrix}: A skew-symmetric matrix (also called antisymmetric or antimetric) is a square matrix whose transpose equals its negative: \(A^T = -A\), meaning \(a_{ij} = -a_{ji}\) for every entry
+        \item \textbf{Plucker matrices}: Here a line is represented by a $4 \times 4$ skew-symmetric homogeneous matrix. In particular, the line joining the two points $\mathbf{A}$ and $\mathbf{B}$ is represented by the matrix $\mathtt{L}$ with elements
+            \[
+                l_{ij} = A_{i}B_{j} - B_{i}A_{j}
+            \]
+            or equivalently in vector notation as
+            \[
+                \mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}
+            \]
+            First a few properties of $\mathtt{L}$:
+            \begin{enumerate}
+                \item[(i)] $\mathtt{L}$ has rank 2. Its 2-dimensional null-space is spanned by the pencil of planes with the line as axis (in fact $\mathtt{LW}^{*\mathsf{T}} = \mathtt{0}$, with $\mathtt{0}$ a $4 \times 2$ null-matrix).
+                \item[(ii)] The representation has the required 4 degrees of freedom for a line. This is accounted as follows: the skew-symmetric matrix has 6 independent non-zero elements, but only their 5 ratios are significant, and furthermore because $\det \mathtt{L} = 0$ the elements satisfy a (quadratic) constraint (see below). The net number of degrees of freedom is then 4.
+                \item[(iii)] The relation $\mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}$ is the generalization to 4-space of the vector product formula $\mathbf{l} = \mathbf{x} \times \mathbf{y}$ of $\mathbb{P}^2$ for a line $\mathbf{l}$ defined by two points $\mathbf{x}$ and $\mathbf{y}$ all represented by 3-vectors.
+                \item[(iv)] The matrix $\mathtt{L}$ is independent of the points $\mathbf{A}$ and $\mathbf{B}$ used to define it, since if a different point $\mathbf{C}$ on the line is used, with $\mathbf{C} = \mathbf{A} + \mu \mathbf{B}$, then the resulting matrix is
+                    \begin{align*}
+                        \hat{\mathtt{L}} &= \mathbf{AC}^{\mathsf{T}} - \mathbf{CA}^{\mathsf{T}} = \mathbf{A}(\mathbf{A}^{\mathsf{T}} + \mu \mathbf{B}^{\mathsf{T}}) - (\mathbf{A} + \mu \mathbf{B})\mathbf{A}^{\mathsf{T}} \\
+                                         &= \mu(\mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}) = \mathtt{L} \quad \text{(up to scale)}.
+                    \end{align*}
+                \item[(v)] Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, the matrix transforms as $\mathtt{L}' = \mathtt{H}\mathtt{L}\mathtt{H}^{\mathsf{T}}$, i.e.\ it is a valency-2 tensor.
+            \end{enumerate}
+            A vector \(\boldsymbol{\pi} \in \mathbb{R}^4\) is in the right null-space of \(\mathtt{L}\) if and only if \(\mathtt{L}\boldsymbol{\pi} = \mathbf{0}\). Substituting the definition of \(\mathtt{L}\):
+            \begin{align*}
+                \mathtt{L}\mathbfit{\pi }=\mathbf{A}(\mathbf{B}^{\mathsf{T}}\mathbfit{\pi })-\mathbf{B}(\mathbf{A}^{\mathsf{T}}\mathbfit{\pi })=\mathbf{0}
+            .\end{align*}
+            Because \(\mathbf{A}\) and \(\mathbf{B}\) are linearly independent, the only way a linear combination of them can equal the zero vector is if both scalar coefficients are zero:
+            \begin{align*}
+                \mathbf{B}^{\mathsf{T}}\mathbfit{\pi }=0\quad \text{and}\quad \mathbf{A}^{\mathsf{T}}\mathbfit{\pi }=0
+            .\end{align*}
+            \begin{itemize}
+                \item Geometrically, \(\mathbf{A}^{\mathsf{T}}\boldsymbol{\pi} = 0\) means point \(\mathbf{A}\) lies on plane \(\mathbfit{\pi }\), and \(\mathbf{B}^{\mathsf{T}}\boldsymbol{\pi} = 0\) means point \(\mathbf{B}\) lies on plane \(\mathbfit{\pi }\).
+                \item If a plane contains both \(\mathbf{A}\) and \(\mathbf{B}\), it contains the entire line joining them.
+                \item All such planes form a 1-parameter family (a 2D vector subspace in homogeneous coordinates) called the pencil of planes with the line as its axis.
+            \end{itemize}
+            Recall the dual representation of the same line as the intersection of two planes \(\mathbf{P}\) and \(\mathbf{Q}\), stored as the rows of the \(2 \times 4\) matrix \(\mathtt{W}^{*}\):
+            \begin{align*}
+                \mathtt{W}^{*}=\left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\\ \mathbf{Q}^{\mathsf{T}}\end{matrix}\right]\implies \mathtt{W}^{*\mathsf{T}}=\left[\begin{matrix}\mathbf{P}&\mathbf{Q}\end{matrix}\right]
+            .\end{align*}
+            \begin{itemize}
+                \item The two planes \(\mathbf{P}\) and \(\mathbf{Q}\) are linearly independent planes containing the line, so they serve as a basis for the pencil of planes.
+                \item Since both \(\mathbf{P}\) and \(\mathbf{Q}\) lie in the right null-space of \(\mathtt{L}\), multiplying \(\mathtt{L}\) by each column of \(\mathtt{W}^{*\mathsf{T}}\) yields the zero vector:
+            \end{itemize}
+            \begin{align*}
+                \mathtt{LW}^{*\mathsf{T}}=\mathtt{L}\left[\begin{matrix}\mathbf{P}&\mathbf{Q}\end{matrix}\right]=\left[\begin{matrix}\mathtt{L}\mathbf{P}&\mathtt{L}\mathbf{Q}\end{matrix}\right]=\left[\begin{matrix}\mathbf{0}&\mathbf{0}\end{matrix}\right]=\mathtt{0}_{4\times 2}
+            .\end{align*}
+            In short, \(\mathtt{L}\) maps any plane passing through the line to zero, so its null-space directly encodes the dual (plane-based) description of the line.
+            \bigbreak \noindent 
+            The $X$-axis is represented as
+            \[
+                \mathtt{L} = 
+                \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+                \begin{pmatrix} 1 & 0 & 0 & 0 \end{pmatrix}
+                -
+                \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+                \begin{pmatrix} 0 & 0 & 0 & 1 \end{pmatrix}
+                =
+                \begin{bmatrix}
+                    0 & 0 & 0 & -1 \\
+                    0 & 0 & 0 & 0 \\
+                    0 & 0 & 0 & 0 \\
+                    1 & 0 & 0 & 0
+                \end{bmatrix}
+            \]
+            where the points $\mathbf{A}$ and $\mathbf{B}$ are (as in the previous example) the origin and ideal point in the $X$-direction respectively.
+        \item \textbf{Dual Plucker}: A dual Pl\"ucker representation $\mathtt{L}^{*}$ is obtained for a line formed by the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$,
+            \[
+                \mathtt{L}^{*} = \mathbf{PQ}^{\mathsf{T}} - \mathbf{QP}^{\mathsf{T}}
+            \]
+            and has similar properties to $\mathtt{L}$. Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, the matrix $\mathtt{L}^{*}$ transforms as $\mathtt{L}^{*'} = \mathtt{H}^{-\mathsf{T}}\mathtt{L}^{*}\mathtt{H}^{-1}$. The matrix $\mathtt{L}^{*}$ can be obtained directly from $\mathtt{L}$ by a simple rewrite rule:
+            \[
+                l_{12} : l_{13} : l_{14} : l_{23} : l_{42} : l_{34} = l_{34}^{*} : l_{42}^{*} : l_{23}^{*} : l_{14}^{*} : l_{13}^{*} : l_{12}^{*}.
+            \]
+            The correspondence rule is very simple: the indices of the dual and original component always include all the numbers $\{1, 2, 3, 4\}$, so if the original is $ij$ then the dual is those numbers of $\{1, 2, 3, 4\}$ which are not $ij$. For example $12 \mapsto 34$. Join and incidence properties are very nicely represented in this notation:
+            \begin{enumerate}
+                \item[(i)] The plane defined by the join of the point $\mathbf{X}$ and line $\mathtt{L}$ is
+                    \[
+                        \boldsymbol{\pi} = \mathtt{L}^{*}\mathbf{X}
+                    \]
+                    and $\mathtt{L}^{*}\mathbf{X} = \mathbf{0}$ if, and only if, $\mathbf{X}$ is on $\mathtt{L}$.
+                \item[(ii)] The point defined by the intersection of the line $\mathtt{L}$ with the plane $\boldsymbol{\pi}$ is
+                    \[
+                        \mathbf{X} = \mathtt{L}\boldsymbol{\pi}
+                    \]
+                    and $\mathtt{L}\boldsymbol{\pi} = \mathbf{0}$ if, and only if, $\mathtt{L}$ is on $\boldsymbol{\pi}$.
+            \end{enumerate}
+            The properties of two (or more) lines $\mathtt{L}_{1}, \mathtt{L}_{2}, \ldots$ can be obtained from the null-space of the matrix $\mathtt{M} = [\mathtt{L}_{1}, \mathtt{L}_{2}, \ldots]$. For example, if the lines are coplanar then $\mathtt{M}^{\mathsf{T}}$ has a 1-dimensional null-space corresponding to the plane $\boldsymbol{\pi}$ of the lines.
+            \bigbreak \noindent 
+            The intersection of the $X$-axis with the plane $X = 1$ is given by $\mathbf{X} = \mathtt{L}\boldsymbol{\pi}$ as
+            \[
+                \mathbf{X} = \begin{bmatrix} 0 & 0 & 0 & -1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{bmatrix} \begin{pmatrix} 1 \\ 0 \\ 0 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+            \]
+            which is the inhomogeneous point $(X, Y, Z)^{\mathsf{T}} = (1, 0, 0)^{\mathsf{T}}$.
+
+
+
+
+
+
 
 
 
@@ -3933,8 +4030,35 @@
                 \item The span of $\mathtt{W}^{*\mathsf{T}}$ is the pencil of planes $\lambda'\mathbf{P} + \mu'\mathbf{Q}$ with the line as axis. 
                 \item The span of the 2-dimensional null-space of $\mathtt{W}^{*}$ is the pencil of points on the line.
             \end{enumerate}
-
-
+        \item \textbf{Skew-symmetric matrix}: A skew-symmetric matrix (also called antisymmetric or antimetric) is a square matrix whose transpose equals its negative: \(A^T = -A\), meaning \(a_{ij} = -a_{ji}\) for every entry
+        \item \textbf{Plucker matrices}: Here a line is represented by a $4 \times 4$ skew-symmetric homogeneous matrix. In particular, the line joining the two points $\mathbf{A}$ and $\mathbf{B}$ is represented by the matrix $\mathtt{L}$ with elements
+            \[
+                l_{ij} = A_{i}B_{j} - B_{i}A_{j}
+            \]
+            or equivalently in vector notation as
+            \[
+                \mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}
+            \]
+            First a few properties of $\mathtt{L}$:
+            \begin{enumerate}
+                \item[(i)] $\mathtt{L}$ has rank 2. Its 2-dimensional null-space is spanned by the pencil of planes with the line as axis (in fact $\mathtt{LW}^{*\mathsf{T}} = \mathtt{0}$, with $\mathtt{0}$ a $4 \times 2$ null-matrix).
+                \item[(ii)] The representation has the required 4 degrees of freedom for a line. This is accounted as follows: the skew-symmetric matrix has 6 independent non-zero elements, but only their 5 ratios are significant, and furthermore because $\det \mathtt{L} = 0$ the elements satisfy a (quadratic) constraint (see below). The net number of degrees of freedom is then 4.
+                \item[(iii)] The relation $\mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}$ is the generalization to 4-space of the vector product formula $\mathbf{l} = \mathbf{x} \times \mathbf{y}$ of $\mathbb{P}^2$ for a line $\mathbf{l}$ defined by two points $\mathbf{x}$ and $\mathbf{y}$ all represented by 3-vectors.
+                \item[(iv)] The matrix $\mathtt{L}$ is independent of the points $\mathbf{A}$ and $\mathbf{B}$ used to define it, since if a different point $\mathbf{C}$ on the line is used, with $\mathbf{C} = \mathbf{A} + \mu \mathbf{B}$, then the resulting matrix is
+                    \begin{align*}
+                        \hat{\mathtt{L}} &= \mathbf{AC}^{\mathsf{T}} - \mathbf{CA}^{\mathsf{T}} = \mathbf{A}(\mathbf{A}^{\mathsf{T}} + \mu \mathbf{B}^{\mathsf{T}}) - (\mathbf{A} + \mu \mathbf{B})\mathbf{A}^{\mathsf{T}} \\
+                                         &= \mu(\mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}) = \mathtt{L} \quad \text{(up to scale)}.
+                    \end{align*}
+                \item[(v)] Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, the matrix transforms as $\mathtt{L}' = \mathtt{H}\mathtt{L}\mathtt{H}^{\mathsf{T}}$, i.e.\ it is a valency-2 tensor.
+            \end{enumerate}
+        \item \textbf{Dual Plucker}: A dual Pl\"ucker representation $\mathtt{L}^{*}$ is obtained for a line formed by the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$,
+            \[
+                \mathtt{L}^{*} = \mathbf{PQ}^{\mathsf{T}} - \mathbf{QP}^{\mathsf{T}}
+            \]
+            and has similar properties to $\mathtt{L}$. Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, the matrix $\mathtt{L}^{*}$ transforms as $\mathtt{L}^{*'} = \mathtt{H}^{-\mathsf{T}}\mathtt{L}^{*}\mathtt{H}^{-1}$. The matrix $\mathtt{L}^{*}$ can be obtained directly from $\mathtt{L}$ by a simple rewrite rule:
+            \[
+                l_{12} : l_{13} : l_{14} : l_{23} : l_{42} : l_{34} = l_{34}^{*} : l_{42}^{*} : l_{23}^{*} : l_{14}^{*} : l_{13}^{*} : l_{12}^{*}.
+            \]
 
 
         \end{itemize}
