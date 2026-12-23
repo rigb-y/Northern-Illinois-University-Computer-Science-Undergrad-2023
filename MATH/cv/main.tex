@@ -3484,7 +3484,7 @@
                 \end{itemize}
             \end{itemize}
         \item \textbf{Skew-symmetric matrix}: A skew-symmetric matrix (also called antisymmetric or antimetric) is a square matrix whose transpose equals its negative: \(A^T = -A\), meaning \(a_{ij} = -a_{ji}\) for every entry
-        \item \textbf{Plucker matrices}: Here a line is represented by a $4 \times 4$ skew-symmetric homogeneous matrix. In particular, the line joining the two points $\mathbf{A}$ and $\mathbf{B}$ is represented by the matrix $\mathtt{L}$ with elements
+        \item \textbf{pl\"ucker matrices}: Here a line is represented by a $4 \times 4$ skew-symmetric homogeneous matrix. In particular, the line joining the two points $\mathbf{A}$ and $\mathbf{B}$ is represented by the matrix $\mathtt{L}$ with elements
             \[
                 l_{ij} = A_{i}B_{j} - B_{i}A_{j}
             \]
@@ -3547,7 +3547,7 @@
                 \end{bmatrix}
             \]
             where the points $\mathbf{A}$ and $\mathbf{B}$ are (as in the previous example) the origin and ideal point in the $X$-direction respectively.
-        \item \textbf{Dual Plucker}: A dual Pl\"ucker representation $\mathtt{L}^{*}$ is obtained for a line formed by the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$,
+        \item \textbf{Dual pl\"ucker}: A dual Pl\"ucker representation $\mathtt{L}^{*}$ is obtained for a line formed by the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$,
             \[
                 \mathtt{L}^{*} = \mathbf{PQ}^{\mathsf{T}} - \mathbf{QP}^{\mathsf{T}}
             \]
@@ -3575,14 +3575,56 @@
                 \mathbf{X} = \begin{bmatrix} 0 & 0 & 0 & -1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{bmatrix} \begin{pmatrix} 1 \\ 0 \\ 0 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 1 \end{pmatrix}
             \]
             which is the inhomogeneous point $(X, Y, Z)^{\mathsf{T}} = (1, 0, 0)^{\mathsf{T}}$.
-
-
-
-
-
-
-
-
+        \item \textbf{Pfaffian intro}: The Pfaffian of a skew-symmetric matrix (\(A^T = -A\)) is a polynomial in its entries whose square equals the determinant: \(\det(A) = \operatorname{pf}(A)^2\). For odd-sized skew-symmetric matrices, the Pfaffian is 0 (matching \(\det(A) = 0\)); for even 2n × 2n matrices, it is a homogeneous polynomial of degree n with integer coefficient
+        \item \textbf{Pl\"ucker line coordinates}: The Plu¨cker line coordinates are the six non-zero elements of the $4\times 4$ skew-symmetric Pl\"ucker matrix $L$, namely
+            \[
+                \mathcal{L} = \{l_{12}, l_{13}, l_{14}, l_{23}, l_{42}, l_{34}\}.
+            \]
+            This is a homogeneous 6-vector, and thus is an element of $\mathbb{P}^5$. It follows from evaluating $\det \mathtt{L} = 0$ that the coordinates satisfy the equation
+            \[
+                l_{12}l_{34} + l_{13}l_{42} + l_{14}l_{23} = 0
+            \]
+            A \(4 \times 4\) skew-symmetric matrix satisfies \(\mathtt{L}^T = -\mathtt{L}\), which forces its diagonal elements to be zero (\(l_{ii} = 0\)) and its lower-triangular elements to be the negatives of the upper-triangular ones (\(l_{ji} = -l_{ij}\)):
+            \begin{align*}
+                \mathtt{L}=\left[\begin{matrix}0&l_{12}&l_{13}&l_{14}\\ -l_{12}&0&l_{23}&l_{24}\\ -l_{13}&-l_{23}&0&l_{34}\\ -l_{14}&-l_{24}&-l_{34}&0\end{matrix}\right]
+            .\end{align*}
+            Because the remaining 10 entries are either zero or fixed by sign, the entire matrix is uniquely determined by just these six independent entries (one from each unordered pair of indices \(\{i, j\}\)).
+            \bigbreak \noindent 
+            Notice that the vector uses \(l_{42}\) instead of the standard upper-triangular \(l_{24}\) (where \(l_{42} = -l_{24}\)).
+            \bigbreak \noindent 
+            When you compute the determinant of a \(4 \times 4\) skew-symmetric matrix, it equals the square of its Pfaffian:
+            \begin{align*}
+                \det (\mathtt{L})=(l_{12}l_{34}-l_{13}l_{24}+l_{14}l_{23})^{2}=0
+            .\end{align*}
+            Taking the square root gives:
+            \begin{align*}
+                \ell_{12}\ell_{34}-\ell_{13}\ell_{24}+\ell_{14}\ell_{23}=0
+            .\end{align*}
+            By substituting \(l_{42} = -l_{24}\), the minus sign disappears, turning the Grassmann–Pl\"ucker relation into a symmetric sum of positive terms:
+            \begin{align*}
+                \ell_{12}\ell_{34}+\ell_{13}\ell_{42}+\ell_{14}\ell_{23}=0
+            .\end{align*}
+            This is a homogeneous 6-vector, and thus is an element of $\mathbb{P}^{5}$
+            \bigbreak \noindent 
+            A 6-vector $\mathcal{L}$ only corresponds to a line in 3-space if it satisfies
+            \begin{align*}
+                \ell_{12}\ell_{34}+\ell_{13}\ell_{42}+\ell_{14}\ell_{23}=0
+            .\end{align*}
+            The geometric interpretation of this constraint is that the lines of $\mathbb{P}^{3}$ define a (co-dimension 1) surface in $\mathbb{P}^{5}$ which is known as the Klein quadric, a quadric because the terms of are quadratic in the Pl\"ucker line coordinates
+        \item \textbf{Klein quadric}: The Klein quadric is a 4-dimensional quadratic surface embedded in 5-dimensional projective space (\(\mathbb{P}^{5}\)) that represents the exact subset of 6-vectors corresponding to valid 3D lines.
+            \bigbreak \noindent 
+            Every line in \(\mathbb{P}^{3}\) maps to a single point on this surface, while any point in \(\mathbb{P}^{5}\) off this surface corresponds to a general \(4 \times 4\) skew-symmetric matrix that does not represent a single geometric line.
+            \bigbreak \noindent 
+            To see why lines form a surface rather than filling all of \(\mathbb{P}^{5}\), compare the degrees of freedom (DoF):
+            \begin{itemize}
+                \item A 3D Line (\(\mathbb{P}^{3}\)): A line in 3-space has 4 degrees of freedom (for example, specifying two points where it pierces two reference planes, each requiring 2 coordinates).
+                \item A Homogeneous 6-Vector (\(\mathbb{P}^{5}\)): A 6-vector \(\mathcal{L} = (\ell_{12}, \ell_{13}, \ell_{14}, \ell_{23}, \ell_{42}, \ell_{34})^\top\) defined up to an overall non-zero scale factor lives in \(\mathbb{P}^{5}\), which has 5 degrees of freedom.
+            \end{itemize}
+            Because \(5 - 4 = 1\), there is 1 excess degree of freedom. To restrict the 5-dimensional space \(\mathbb{P}^{5}\) down to the 4-dimensional space of valid 3D lines, the coordinates must satisfy one single constraint. Geometrically, imposing one equation on a 5D space carves out a 4-dimensional hypersurface (meaning it has co-dimension 1, since \(\dim(\mathbb{P}^5) - \dim(\text{Surface}) = 5 - 4 = 1\)).
+        \item \textbf{Codimension}: Codimension measures how many dimensions a subspace or surface is "missing" compared to the larger ambient space that contains it.
+            \begin{align*}
+                \text{codim}(S)=\dim (\text{Ambient\ Space})-\dim (S)
+            .\end{align*}
 
 
 
@@ -4031,7 +4073,7 @@
                 \item The span of the 2-dimensional null-space of $\mathtt{W}^{*}$ is the pencil of points on the line.
             \end{enumerate}
         \item \textbf{Skew-symmetric matrix}: A skew-symmetric matrix (also called antisymmetric or antimetric) is a square matrix whose transpose equals its negative: \(A^T = -A\), meaning \(a_{ij} = -a_{ji}\) for every entry
-        \item \textbf{Plucker matrices}: Here a line is represented by a $4 \times 4$ skew-symmetric homogeneous matrix. In particular, the line joining the two points $\mathbf{A}$ and $\mathbf{B}$ is represented by the matrix $\mathtt{L}$ with elements
+        \item \textbf{pl\"ucker matrices}: Here a line is represented by a $4 \times 4$ skew-symmetric homogeneous matrix. In particular, the line joining the two points $\mathbf{A}$ and $\mathbf{B}$ is represented by the matrix $\mathtt{L}$ with elements
             \[
                 l_{ij} = A_{i}B_{j} - B_{i}A_{j}
             \]
@@ -4051,7 +4093,7 @@
                     \end{align*}
                 \item[(v)] Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, the matrix transforms as $\mathtt{L}' = \mathtt{H}\mathtt{L}\mathtt{H}^{\mathsf{T}}$, i.e.\ it is a valency-2 tensor.
             \end{enumerate}
-        \item \textbf{Dual Plucker}: A dual Pl\"ucker representation $\mathtt{L}^{*}$ is obtained for a line formed by the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$,
+        \item \textbf{Dual Pl\"ucker}: A dual Pl\"ucker representation $\mathtt{L}^{*}$ is obtained for a line formed by the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$,
             \[
                 \mathtt{L}^{*} = \mathbf{PQ}^{\mathsf{T}} - \mathbf{QP}^{\mathsf{T}}
             \]
@@ -4059,6 +4101,24 @@
             \[
                 l_{12} : l_{13} : l_{14} : l_{23} : l_{42} : l_{34} = l_{34}^{*} : l_{42}^{*} : l_{23}^{*} : l_{14}^{*} : l_{13}^{*} : l_{12}^{*}.
             \]
+        \item \textbf{Pl\"ucker line coordinates}: The Plu¨cker line coordinates are the six non-zero elements of the $4\times 4$ skew-symmetric Pl\"ucker matrix $L$, namely
+            \[
+                \mathcal{L} = \{l_{12}, l_{13}, l_{14}, l_{23}, l_{42}, l_{34}\}.
+            \]
+        \item \textbf{Klein quadric}: The Klein quadric is a 4-dimensional quadratic surface embedded in 5-dimensional projective space (\(\mathbb{P}^{5}\)) that represents the exact subset of 6-vectors corresponding to valid 3D lines.
+            \bigbreak \noindent 
+            Every line in \(\mathbb{P}^{3}\) maps to a single point on this surface, while any point in \(\mathbb{P}^{5}\) off this surface corresponds to a general \(4 \times 4\) skew-symmetric matrix that does not represent a single geometric line.
+            \bigbreak \noindent 
+            To see why lines form a surface rather than filling all of \(\mathbb{P}^{5}\), compare the degrees of freedom (DoF):
+            \begin{itemize}
+                \item A 3D Line (\(\mathbb{P}^{3}\)): A line in 3-space has 4 degrees of freedom (for example, specifying two points where it pierces two reference planes, each requiring 2 coordinates).
+                \item A Homogeneous 6-Vector (\(\mathbb{P}^{5}\)): A 6-vector \(\mathcal{L} = (\ell_{12}, \ell_{13}, \ell_{14}, \ell_{23}, \ell_{42}, \ell_{34})^\top\) defined up to an overall non-zero scale factor lives in \(\mathbb{P}^{5}\), which has 5 degrees of freedom.
+            \end{itemize}
+            Because \(5 - 4 = 1\), there is 1 excess degree of freedom. To restrict the 5-dimensional space \(\mathbb{P}^{5}\) down to the 4-dimensional space of valid 3D lines, the coordinates must satisfy one single constraint. Geometrically, imposing one equation on a 5D space carves out a 4-dimensional hypersurface (meaning it has co-dimension 1, since \(\dim(\mathbb{P}^5) - \dim(\text{Surface}) = 5 - 4 = 1\)).
+        \item \textbf{Codimension}: Codimension measures how many dimensions a subspace or surface is "missing" compared to the larger ambient space that contains it.
+            \begin{align*}
+                \text{codim}(S)=\dim (\text{Ambient\ Space})-\dim (S)
+            .\end{align*}
 
 
         \end{itemize}
