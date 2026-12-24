@@ -2765,14 +2765,14 @@
             \end{itemize}
             Next, we use the projective angle formula:
             \begin{align*}
-                \cos \theta =\frac{\mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbfit{\ell })(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
+                \cos \theta =\frac{\mathbf{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}}{\sqrt{(\mathbf{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{\ell })(\mathbf{m}^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m})}}
             .\end{align*} 
             Normally, the dot product \(\boldsymbol{\ell}^{\mathsf{T}}\mathbf{m}\) only gives the true angle if you are in a Euclidean coordinate system (where \(\mathtt{C}_{\infty}^{*} = \text{diag}(1,1,0)\), stripping away the 3rd homogeneous coordinate and leaving just the 2D normal vectors). Sandwiching \(\mathtt{C}_{\infty }^{*}\) in the middle corrects for the projective warp.
             \bigbreak \noindent 
             By plugging pairs of your triangle's side-lines into this formula, you get the cosines of the interior angles:
             \begin{itemize}
-                \item Angle \(\alpha \) (at vertex \(\mathbf{a}\), between lines \(\mathbfit{\ell }\) and \(\mathbf{m}\)) gives \(\cos \alpha\).
-                \item Angle \(\beta \) (at vertex \(\mathbf{b}\), between lines \(\mathbfit{\ell }\) and \(\mathbf{n}\)) gives \(\cos \beta\).
+                \item Angle \(\alpha \) (at vertex \(\mathbf{a}\), between lines \(\mathbf{\ell }\) and \(\mathbf{m}\)) gives \(\cos \alpha\).
+                \item Angle \(\beta \) (at vertex \(\mathbf{b}\), between lines \(\mathbf{\ell }\) and \(\mathbf{n}\)) gives \(\cos \beta\).
             \end{itemize}
             Once you have \(\cos \alpha\) and \(\cos \beta\) from the distorted image coordinates:
             \begin{itemize}
@@ -2785,12 +2785,12 @@
             \bigbreak \noindent 
             Suppose a projective transformation \(\mathtt{H}\) maps points from the original Euclidean plane to your distorted image:
             \begin{itemize}
-                \item A Euclidean line \(\mathbfit{\ell }\) transforms into an image line \(\boldsymbol{\ell}' = \mathtt{H}^{-\mathsf{T}}\boldsymbol{\ell}\).
+                \item A Euclidean line \(\mathbf{\ell }\) transforms into an image line \(\boldsymbol{\ell}' = \mathtt{H}^{-\mathsf{T}}\boldsymbol{\ell}\).
                 \item The Euclidean dual conic \(\mathtt{C}_{\infty }^{*}\) transforms into the image dual conic \(\mathtt{C}_{\infty}^{*'} = \mathtt{H}\mathtt{C}_{\infty}^{*}\mathtt{H}^{\mathsf{T}}\).
             \end{itemize}
             When you compute the numerator of the angle formula using the distorted image lines (\(\boldsymbol{\ell}', \mathbf{m}'\)) and the distorted image conic (\(\mathtt{C}_{\infty }^{*^{\prime }}\)), the \(\mathtt{H}\) matrices cancel out:
             \begin{align*}
-                (\mathbfit{\ell }^{\prime })^{\mathsf{T}}\mathtt{C}_{\infty }^{*^{\prime }}\mathbf{m}^{\prime }=(\mathtt{H}^{-\mathsf{T}}\mathbfit{\ell })^{\mathsf{T}}\left(\mathtt{HC}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\right)(\mathtt{H}^{-\mathsf{T}}\mathbf{m})=\mathbfit{\ell }^{\mathsf{T}}(\mathtt{H}^{-1}\mathtt{H})\mathtt{C}_{\infty }^{*}(\mathtt{H}^{\mathsf{T}}\mathtt{H}^{-\mathsf{T}})\mathbf{m}=\mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}
+                (\mathbf{\ell }^{\prime })^{\mathsf{T}}\mathtt{C}_{\infty }^{*^{\prime }}\mathbf{m}^{\prime }=(\mathtt{H}^{-\mathsf{T}}\mathbf{\ell })^{\mathsf{T}}\left(\mathtt{HC}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\right)(\mathtt{H}^{-\mathsf{T}}\mathbf{m})=\mathbf{\ell }^{\mathsf{T}}(\mathtt{H}^{-1}\mathtt{H})\mathtt{C}_{\infty }^{*}(\mathtt{H}^{\mathsf{T}}\mathtt{H}^{-\mathsf{T}})\mathbf{m}=\mathbf{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}
             .\end{align*}
             The exact same cancellation happens in the denominator.
         \item \textbf{Recovery of metric properties from images}: A completely analogous approach of recovering affine properties by specifying $\mathbf{\ell}_{\infty }$, enables metric properties to be recovered from an image of a plane by transforming the circular points to their canonical position. Suppose the circular points are identified in an image, and the image is then rectified by a projective transformation H that maps the imaged circular points to their canonical position (at $(1, \pm i, 0)^{\mathsf{T}}$) on $\mathbf{\ell}_{\infty }$. From result 2.21 the transformation between the world plane and the rectified image is then a similarity since it is projective and the circular points are fixed.
@@ -2905,10 +2905,10 @@
                 .\end{align*}
                 Here, the polar line vector is:
                 \begin{align*}
-                    \mathbfit{\ell }=\left[\begin{matrix}l_{1}\\ l_{2}\\ l_{3}\end{matrix}\right]=\left[\begin{matrix}-a\\ 0\\ a^{2}-r^{2}\end{matrix}\right]
+                    \mathbf{\ell }=\left[\begin{matrix}l_{1}\\ l_{2}\\ l_{3}\end{matrix}\right]=\left[\begin{matrix}-a\\ 0\\ a^{2}-r^{2}\end{matrix}\right]
                 .\end{align*}
                 Substitute these components into the line equation \(l_1 x + l_2 y + l_3 = 0\):
-                \begin{align}
+                \begin{align*}
                     (-ax+0y+(a^{2}-r^{2})=0
                 .\end{align*}
                 Solve for \(x\):
@@ -3217,21 +3217,21 @@
             .\end{align*}
             where the columns of the $4 \times 3$ matrix $\mathtt{M}$ generate the rank 3 null-space of $\boldsymbol{\pi}^{\mathsf{T}}$, i.e., $\boldsymbol{\pi}^{\mathsf{T}}\mathtt{M} = \mathbf{0}^{\mathsf{T}}$, and the 3-vector $\mathbf{x}$ (which is a point on the projective plane $\mathbb{P}^2$) parametrizes points on the plane $\boldsymbol{\pi}$. $\mathtt{M}$ is not unique, of course. Suppose the plane is $\boldsymbol{\pi} = (a, b, c, d)^{\mathsf{T}}$ and $a$ is non-zero, then $\mathtt{M}^{\mathsf{T}}$ can be written as $\mathtt{M}^{\mathsf{T}} = [\mathbf{p} \mid \mathtt{I}_{3 \times 3}]$, where $\mathbf{p} = (-b/a, -c/a, -d/a)^{\mathsf{T}}$. 
             \bigbreak \noindent 
-            This passage is an intrinsic (parametric) way to describe a plane in 3D projective space (\(\mathbb{P}^{3}\)). Instead of testing whether a candidate point \(\mathbf{X}\) satisfies \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{X} = 0\), you feed a 2D homogeneous coordinate \(\mathbf{x} \in \mathbb{P}^2\) into \(\mathtt{M}\) to generate points that already lie on \(\mathbfit{\pi }\).
+            This passage is an intrinsic (parametric) way to describe a plane in 3D projective space (\(\mathbb{P}^{3}\)). Instead of testing whether a candidate point \(\mathbf{X}\) satisfies \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{X} = 0\), you feed a 2D homogeneous coordinate \(\mathbf{x} \in \mathbb{P}^2\) into \(\mathtt{M}\) to generate points that already lie on \(\mathbf{\pi }\).
             \bigbreak \noindent 
-            A plane \(\boldsymbol{\pi} \in \mathbb{P}^3\) is a non-zero \(4\)-vector, so \(\mathbfit{\pi }^{\mathsf{T}}\) is a \(1 \times 4\) row matrix of rank \(1\). By rank–nullity on \(\mathbb{R}^{4}\):
+            A plane \(\boldsymbol{\pi} \in \mathbb{P}^3\) is a non-zero \(4\)-vector, so \(\mathbf{\pi }^{\mathsf{T}}\) is a \(1 \times 4\) row matrix of rank \(1\). By rank–nullity on \(\mathbb{R}^{4}\):
             \begin{align*}
-                \dim \bigl(\ker (\mathbfit{\pi }^{\mathsf{T}})\bigr)=4-1=3
+                \dim \bigl(\ker (\mathbf{\pi }^{\mathsf{T}})\bigr)=4-1=3
             .\end{align*}
             Putting three linearly independent basis vectors of that null space as the columns of a \(4 \times 3\) matrix \(\mathtt{M}\) gives:
             \begin{align*}
-                \mathbfit{\pi }^{\mathsf{T}}\mathtt{M}=\mathbf{0}^{\mathsf{T}}
+                \mathbf{\pi }^{\mathsf{T}}\mathtt{M}=\mathbf{0}^{\mathsf{T}}
             .\end{align*}
             Then for any \(\mathbf{x} \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\), the product \(\mathbf{X} = \mathtt{M}\mathbf{x}\) automatically satisfies:
             \begin{align*}
-                \mathbfit{\pi }^{\mathsf{T}}\mathbf{X}=(\mathbfit{\pi }^{\mathsf{T}}\mathtt{M})\mathbf{x}=\mathbf{0}
+                \mathbf{\pi }^{\mathsf{T}}\mathbf{X}=(\mathbf{\pi }^{\mathsf{T}}\mathtt{M})\mathbf{x}=\mathbf{0}
             .\end{align*}
-            Because scaling \(\mathbf{x}\) by a non-zero constant scales \(\mathbf{X}\) by the same constant (and \(\mathtt{M}\) has full column rank \(3\), so \(\mathbf{x} \neq \mathbf{0} \implies \mathbf{X} \neq \mathbf{0}\)), the equivalence classes \([\mathbf{x}] \in \mathbb{P}^2\) map bijectively onto the points \([\mathbf{X}]\) on the plane \(\mathbfit{\pi }\).
+            Because scaling \(\mathbf{x}\) by a non-zero constant scales \(\mathbf{X}\) by the same constant (and \(\mathtt{M}\) has full column rank \(3\), so \(\mathbf{x} \neq \mathbf{0} \implies \mathbf{X} \neq \mathbf{0}\)), the equivalence classes \([\mathbf{x}] \in \mathbb{P}^2\) map bijectively onto the points \([\mathbf{X}]\) on the plane \(\mathbf{\pi }\).
             \bigbreak \noindent 
             It is called parameterization because you represent a shape by feeding free variables (parameters) into a formula that outputs points on the shape, rather than writing an equation that constrains the ambient space.
             \bigbreak \noindent 
@@ -3239,7 +3239,7 @@
             \begin{itemize}
                 \item \textbf{Implicit form (constraint):} You start with all points \(\mathbf{X}\) in the 3D ambient space \(\mathbb{P}^{3}\) and filter them with an equation:
                     \begin{align*}
-                        \mathbfit{\pi }^{\mathsf{T}}\mathbf{X}=0
+                        \mathbf{\pi }^{\mathsf{T}}\mathbf{X}=0
                     .\end{align*}
                     Here, \(\mathbf{X}\) has 3 degrees of freedom in \(\mathbb{P}^{3}\), and the single equation removes 1 degree of freedom, leaving a 2D surface.
                     \bigbreak \noindent 
@@ -3253,34 +3253,34 @@
                     .\end{align*}
             \end{itemize}
             \begin{itemize}
-                \item Even though \(\mathbf{X}\) lives in 3D projective space (\(\mathbb{P}^{3}\)) and requires 4 homogeneous coordinates, a point on the plane \(\mathbfit{\pi }\) only needs 2 independent coordinates (or 3 homogeneous coordinates \(\mathbf{x} \in \mathbb{P}^2\)) to specify its position within that plane.
-                \item The 3-vector \(\mathbf{x}\) acts as a local coordinate system glued onto the plane \(\mathbfit{\pi }\).
+                \item Even though \(\mathbf{X}\) lives in 3D projective space (\(\mathbb{P}^{3}\)) and requires 4 homogeneous coordinates, a point on the plane \(\mathbf{\pi }\) only needs 2 independent coordinates (or 3 homogeneous coordinates \(\mathbf{x} \in \mathbb{P}^2\)) to specify its position within that plane.
+                \item The 3-vector \(\mathbf{x}\) acts as a local coordinate system glued onto the plane \(\mathbf{\pi }\).
                 \item As you vary the parameter \(\mathbf{x}\) freely across all of \(\mathbb{P}^{2}\), the matrix \(\mathtt{M}\) translates those 2D "on-plane" coordinates into full 3D "world" coordinates \(\mathbf{X} \in \mathbb{P}^3\).
             \end{itemize}
             The matrix \(\mathtt{M}\) (4 × 3) acts as a map from the abstract 2D space \(\mathbb{P}^{2}\) into the specific 2D subset \(\boldsymbol{\pi} \subset \mathbb{P}^3\):
             \begin{align*}
-                \begin{aligned}\mathbb{P}^{2}&\longrightarrow \mathbfit{\pi }\subset \mathbb{P}^{3}\\ \mathbf{x}&\longmapsto \mathbf{X}=\mathtt{M}\mathbf{x}\end{aligned}
+                \begin{aligned}\mathbb{P}^{2}&\longrightarrow \mathbf{\pi }\subset \mathbb{P}^{3}\\ \mathbf{x}&\longmapsto \mathbf{X}=\mathtt{M}\mathbf{x}\end{aligned}
             .\end{align*}
             \begin{itemize}
                 \item \(\mathbf{x}\) is the input coordinate (the label).
-                \item \(\mathbf{X} = \mathtt{M}\mathbf{x}\) is the actual geometric point sitting on the plane \(\mathbfit{\pi }\) in 3D space.
+                \item \(\mathbf{X} = \mathtt{M}\mathbf{x}\) is the actual geometric point sitting on the plane \(\mathbf{\pi }\) in 3D space.
             \end{itemize}
-            Once you fix a specific matrix \(\mathtt{M}\), there is a one-to-one correspondence between every \(\mathbf{x} \in \mathbb{P}^2\) and every point \(\mathbf{X}\) on \(\mathbfit{\pi }\). Because of that exact pairing, mathematicians and computer vision textbooks often blur the distinction in speech and refer to \(\mathbf{x}\) as "a point on the plane" (meaning in the plane's own 2D coordinate system), even though \(\mathbf{X}\) is the object actually embedded in \(\mathbb{P}^{3}\)
+            Once you fix a specific matrix \(\mathtt{M}\), there is a one-to-one correspondence between every \(\mathbf{x} \in \mathbb{P}^2\) and every point \(\mathbf{X}\) on \(\mathbf{\pi }\). Because of that exact pairing, mathematicians and computer vision textbooks often blur the distinction in speech and refer to \(\mathbf{x}\) as "a point on the plane" (meaning in the plane's own 2D coordinate system), even though \(\mathbf{X}\) is the object actually embedded in \(\mathbb{P}^{3}\)
             \bigbreak \noindent 
-            The map \([\mathbf{x}] \mapsto [\mathtt{M}\mathbf{x}]\) from \(\mathbb{P}^{2}\) to the plane \(\boldsymbol{\pi} \subset \mathbb{P}^3\) is a bijection because \(\mathtt{M}\) has full column rank (rank 3) and its columns span the entire null space of \(\mathbfit{\pi }^{\mathsf{T}}\).
+            The map \([\mathbf{x}] \mapsto [\mathtt{M}\mathbf{x}]\) from \(\mathbb{P}^{2}\) to the plane \(\boldsymbol{\pi} \subset \mathbb{P}^3\) is a bijection because \(\mathtt{M}\) has full column rank (rank 3) and its columns span the entire null space of \(\mathbf{\pi }^{\mathsf{T}}\).
             \begin{itemize}
                 \item Because a null space is closed under linear combinations, any combination of basis vectors inside it stays inside it.
-                \item You do not have to plug \(\mathbf{X}\) back into the plane equation to verify it lies on \(\mathbfit{\pi }\)—being built out of the null space guarantees it automatically.
+                \item You do not have to plug \(\mathbf{X}\) back into the plane equation to verify it lies on \(\mathbf{\pi }\)—being built out of the null space guarantees it automatically.
             \end{itemize}
-             \(\boldsymbol{\pi}^{\mathsf{T}}\mathtt{M} = \mathbf{0}^{\mathsf{T}}\) with \(\text{rank}(\mathtt{M}) = 3\) forces the columns of \(\mathtt{M}\) to be a basis for the entire set of points on the plane \(\mathbfit{\pi }\).
+             \(\boldsymbol{\pi}^{\mathsf{T}}\mathtt{M} = \mathbf{0}^{\mathsf{T}}\) with \(\text{rank}(\mathtt{M}) = 3\) forces the columns of \(\mathtt{M}\) to be a basis for the entire set of points on the plane \(\mathbf{\pi }\).
              \bigbreak \noindent 
              Write \(\mathtt{M}\) in terms of its three \(4 \times 1\) column vectors \(\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3\):
              \begin{align*}
                  \mathtt{M}=\left[\begin{matrix}\mathbf{m}_{1}&\mathbf{m}_{2}&\mathbf{m}_{3}\end{matrix}\right]
              .\end{align*}
-             When you multiply \(\mathbfit{\pi }^{\mathsf{T}}\) (\(1 \times 4\)) by \(\mathtt{M}\) (\(4 \times 3\)), you get a \(1 \times 3\) row vector:
+             When you multiply \(\mathbf{\pi }^{\mathsf{T}}\) (\(1 \times 4\)) by \(\mathtt{M}\) (\(4 \times 3\)), you get a \(1 \times 3\) row vector:
              \begin{align*}
-                 \mathbfit{\pi }^{\mathsf{T}}\mathtt{M}=\left[\begin{matrix}\mathbfit{\pi }^{\mathsf{T}}\mathbf{m}_{1}&\mathbfit{\pi }^{\mathsf{T}}\mathbf{m}_{2}&\mathbfit{\pi }^{\mathsf{T}}\mathbf{m}_{3}\end{matrix}\right]=\left[\begin{matrix}0&0&0\end{matrix}\right]=\mathbf{0}^{\mathsf{T}}
+                 \mathbf{\pi }^{\mathsf{T}}\mathtt{M}=\left[\begin{matrix}\mathbf{\pi }^{\mathsf{T}}\mathbf{m}_{1}&\mathbf{\pi }^{\mathsf{T}}\mathbf{m}_{2}&\mathbf{\pi }^{\mathsf{T}}\mathbf{m}_{3}\end{matrix}\right]=\left[\begin{matrix}0&0&0\end{matrix}\right]=\mathbf{0}^{\mathsf{T}}
              .\end{align*}
              This gives three individual equations:
              \begin{itemize}
@@ -3288,9 +3288,9 @@
                  \item \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{m}_2 = 0\)
                  \item \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{m}_3 = 0\)
              \end{itemize}
-             All three columns \(\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3\) belong to the null space of \(\mathbfit{\pi }^{\mathsf{T}}\) (geometrically, all three points lie on the plane \(\mathbfit{\pi }\)).
+             All three columns \(\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3\) belong to the null space of \(\mathbf{\pi }^{\mathsf{T}}\) (geometrically, all three points lie on the plane \(\mathbf{\pi }\)).
              \begin{itemize}
-                 \item \textbf{Dimension count:} Because \(\mathbfit{\pi }^{\mathsf{T}}\) is a non-zero \(1 \times 4\) matrix (rank \(1\)), the Rank–Nullity Theorem guarantees that \(\ker(\boldsymbol{\pi}^{\mathsf{T}})\) is a \(3\)-dimensional vector subspace of \(\mathbb{R}^{4}\).
+                 \item \textbf{Dimension count:} Because \(\mathbf{\pi }^{\mathsf{T}}\) is a non-zero \(1 \times 4\) matrix (rank \(1\)), the Rank–Nullity Theorem guarantees that \(\ker(\boldsymbol{\pi}^{\mathsf{T}})\) is a \(3\)-dimensional vector subspace of \(\mathbb{R}^{4}\).
                  \item \textbf{Spanning the whole subspace:} In any \(3\)-dimensional vector space, any set of \(3\) linearly independent vectors inside that space automatically forms a basis for the entire space. Because \(\mathtt{M}\) has rank \(3\), its three columns \(\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3\) are linearly independent and sit inside \(\ker(\boldsymbol{\pi}^{\mathsf{T}})\), so they span all of \(\ker(\boldsymbol{\pi}^{\mathsf{T}})\).
              \end{itemize}
              Because \(\{\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3\}\) is a basis for \(\ker(\boldsymbol{\pi}^{\mathsf{T}})\), every vector \(\mathbf{X} \in \ker(\boldsymbol{\pi}^{\mathsf{T}})\) can be written as a linear combination of those three columns for some scalars \(x_1, x_2, x_3\):
@@ -3303,11 +3303,11 @@
              .\end{align*}
              Conversely, if you start with any \(\mathbf{x} \in \mathbb{P}^2\) and define \(\mathbf{X} = \mathtt{M}\mathbf{x}\), substituting it into the plane equation gives:
              \begin{align*}
-                 \mathbfit{\pi }^{\mathsf{T}}\mathbf{X}=\mathbfit{\pi }^{\mathsf{T}}(\mathtt{M}\mathbf{x})=(\mathbfit{\pi }^{\mathsf{T}}\mathtt{M})\mathbf{x}=\mathbf{0}^{\mathsf{T}}\mathbf{x}=0
+                 \mathbf{\pi }^{\mathsf{T}}\mathbf{X}=\mathbf{\pi }^{\mathsf{T}}(\mathtt{M}\mathbf{x})=(\mathbf{\pi }^{\mathsf{T}}\mathtt{M})\mathbf{x}=\mathbf{0}^{\mathsf{T}}\mathbf{x}=0
              .\end{align*}
              So \(\boldsymbol{\pi}^{\mathsf{T}}\mathtt{M} = \mathbf{0}^{\mathsf{T}}\) (with \(\text{rank}(\mathtt{M}) = 3\)) makes the two descriptions completely equivalent:
              \begin{align*}
-                 \mathbfit{\pi }^{\mathsf{T}}\mathbf{X}=0\iff \mathbf{X}=\mathtt{M}\mathbf{x}\text{\ for\ some\ }\mathbf{x}\in \mathbb{P}^{2}
+                 \mathbf{\pi }^{\mathsf{T}}\mathbf{X}=0\iff \mathbf{X}=\mathtt{M}\mathbf{x}\text{\ for\ some\ }\mathbf{x}\in \mathbb{P}^{2}
              .\end{align*}
              So \(\mathbf{X} = \mathtt{M}\mathbf{x}\) guarantees \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{X} = 0\). You can never accidentally generate a point floating off the plane.
              \bigbreak \noindent 
@@ -3315,9 +3315,9 @@
              \bigbreak \noindent 
         \item \textbf{Building null space for a vector}: The expression \(\mathtt{M}^{\mathsf{T}} = [\mathbf{p} \mid \mathtt{I}_{3\times 3}]\) is a standard linear algebra method for constructing a basis for the null-space of a row vector \(\boldsymbol{\pi}^{\mathsf{T}} = [a, b, c, d]\) when \(a \neq 0\).
             \bigbreak \noindent 
-            Every column of \(\mathtt{M}\) is a point in 3D projective space (\(\mathbb{P}^{3}\)). For \(\mathtt{M}\) to span the null space of \(\mathbfit{\pi }^{\mathsf{T}}\), each of its three columns must lie on the plane \(\boldsymbol{\pi} = (a, b, c, d)^{\mathsf{T}}\) (meaning \(\boldsymbol{\pi}^{\mathsf{T}} \mathbf{X}_i = 0\)).
+            Every column of \(\mathtt{M}\) is a point in 3D projective space (\(\mathbb{P}^{3}\)). For \(\mathtt{M}\) to span the null space of \(\mathbf{\pi }^{\mathsf{T}}\), each of its three columns must lie on the plane \(\boldsymbol{\pi} = (a, b, c, d)^{\mathsf{T}}\) (meaning \(\boldsymbol{\pi}^{\mathsf{T}} \mathbf{X}_i = 0\)).
             \bigbreak \noindent 
-            You can check this by multiplying \(\mathbfit{\pi }^{\mathsf{T}}\) by \(\mathtt{M}\):
+            You can check this by multiplying \(\mathbf{\pi }^{\mathsf{T}}\) by \(\mathtt{M}\):
             \begin{align*}
                 \left[\begin{matrix}a&b&c&d\end{matrix}\right]\left[\begin{matrix}-b/a&-c/a&-d/a\\ 1&0&0\\ 0&1&0\\ 0&0&1\end{matrix}\right]=\left[\begin{matrix}a(-b/a)+b(1)+c(0)+d(0)\\ a(-c/a)+b(0)+c(1)+d(0)\\ a(-d/a)+b(0)+c(0)+d(1)\end{matrix}\right]^{\mathsf{T}}=\left[\begin{matrix}0&0&0\end{matrix}\right]
             .\end{align*}
@@ -3329,7 +3329,7 @@
             \begin{align*}
                 \mathbf{X}=\left[\begin{matrix}-b/a&-c/a&-d/a\\ 1&0&0\\ 0&1&0\\ 0&0&1\end{matrix}\right]\left[\begin{matrix}x_{1}\\ x_{2}\\ x_{3}\end{matrix}\right]=\left[\begin{matrix}-\frac{b}{a}x_{1}-\frac{c}{a}x_{2}-\frac{d}{a}x_{3}\\ x_{1}\\ x_{2}\\ x_{3}\end{matrix}\right]
             .\end{align*}
-            The identity matrix \(\mathtt{I}_{3\times 3}\) simply copies your 3 parameters \((x_1, x_2, x_3)\) directly into the \((X_2, X_3, X_4)\) coordinates of the 3D point, while the vector \(\mathbf{p}\) automatically computes the exact \(X_{1}\) coordinate required to keep the point glued onto the plane \(\mathbfit{\pi }\).
+            The identity matrix \(\mathtt{I}_{3\times 3}\) simply copies your 3 parameters \((x_1, x_2, x_3)\) directly into the \((X_2, X_3, X_4)\) coordinates of the 3D point, while the vector \(\mathbf{p}\) automatically computes the exact \(X_{1}\) coordinate required to keep the point glued onto the plane \(\mathbf{\pi }\).
         \item \textbf{Lines}: A line is defined by the join of two points or the intersection of two planes. Lines have 4 degrees of freedom in 3-space. A convincing way to count these degrees of freedom is to think of a line as defined by its intersection with two orthogonal planes The point of intersection on each plane is specified by two parameters, producing a total of 4 degrees of freedom for the line.
             \bigbreak \noindent 
             \fig{.4}{./figures/32.png}
@@ -3346,17 +3346,17 @@
                 \item The span of $\mathtt{W}^{\mathsf{T}}$ is the pencil of points $\lambda\mathbf{A} + \mu\mathbf{B}$ on the line. 
                 \item The span of the 2-dimensional right null-space of $\mathtt{W}$ is the pencil of planes with the line as axis.
             \end{itemize}
-            In 3D projective space (\(\mathbb{P}^{3}\)), a point \(\mathbf{X}\) lies on a plane \(\mathbfit{\pi }\) if and only if \(\mathbf{X}^{\mathsf{T}} \boldsymbol{\pi} = 0\).
+            In 3D projective space (\(\mathbb{P}^{3}\)), a point \(\mathbf{X}\) lies on a plane \(\mathbf{\pi }\) if and only if \(\mathbf{X}^{\mathsf{T}} \boldsymbol{\pi} = 0\).
             \bigbreak \noindent 
-            For a plane \(\mathbfit{\pi }\) to contain the entire line joining \(\mathbf{A}\) and \(\mathbf{B}\), it must pass through both points simultaneously:
+            For a plane \(\mathbf{\pi }\) to contain the entire line joining \(\mathbf{A}\) and \(\mathbf{B}\), it must pass through both points simultaneously:
             \begin{align*}
-                \mathbf{A}^{\mathsf{T}}\mathbfit{\pi }=0\quad \text{and}\quad \mathbf{B}^{\mathsf{T}}\mathbfit{\pi }=0
+                \mathbf{A}^{\mathsf{T}}\mathbf{\pi }=0\quad \text{and}\quad \mathbf{B}^{\mathsf{T}}\mathbf{\pi }=0
             .\end{align*}
             Stacking these two row vectors into the \(2 \times 4\) matrix \(\mathtt{W}\) turns both geometric conditions into a single matrix equation:
             \begin{align*}
-                \mathtt{W}\mathbfit{\pi }=\left[\begin{matrix}\mathbf{A}^{\mathsf{T}}\\ \mathbf{B}^{\mathsf{T}}\end{matrix}\right]\mathbfit{\pi }=\left[\begin{matrix}0\\ 0\end{matrix}\right]
+                \mathtt{W}\mathbf{\pi }=\left[\begin{matrix}\mathbf{A}^{\mathsf{T}}\\ \mathbf{B}^{\mathsf{T}}\end{matrix}\right]\mathbf{\pi }=\left[\begin{matrix}0\\ 0\end{matrix}\right]
             .\end{align*}
-            By definition, the set of all 4-vectors \(\mathbfit{\pi }\) that satisfy \(\mathtt{W}\boldsymbol{\pi} = \mathbf{0}\) is the right null-space of \(\mathtt{W}\).
+            By definition, the set of all 4-vectors \(\mathbf{\pi }\) that satisfy \(\mathtt{W}\boldsymbol{\pi} = \mathbf{0}\) is the right null-space of \(\mathtt{W}\).
             \bigbreak \noindent 
             By the Rank-Nullity Theorem, the dimensions of a matrix's row space and right null-space sum to the number of columns (\(n = 4\)):
             \begin{align*}
@@ -3393,7 +3393,7 @@
             \begin{align*}
                 \mathtt{W}^{*}\mathtt{W}^{\mathsf{T}}=\left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\\ \mathbf{Q}^{\mathsf{T}}\end{matrix}\right]\left[\begin{matrix}\mathbf{A}&\mathbf{B}\end{matrix}\right]=\left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\mathbf{A}&\mathbf{P}^{\mathsf{T}}\mathbf{B}\\ \mathbf{Q}^{\mathsf{T}}\mathbf{A}&\mathbf{Q}^{\mathsf{T}}\mathbf{B}\end{matrix}\right]
             .\end{align*}
-            Every homogeneous point \(\mathbf{X}\) and homogeneous plane \(\mathbfit{\pi }\) in \(\mathbb{P}^{3}\) is represented by a 4-component vector in \(\mathbb{R}^{4}\):
+            Every homogeneous point \(\mathbf{X}\) and homogeneous plane \(\mathbf{\pi }\) in \(\mathbb{P}^{3}\) is represented by a 4-component vector in \(\mathbb{R}^{4}\):
             \begin{itemize}
                 \item \textbf{The Point Subspace (\(\mathcal{V}_{\text{points}}\)):} Since \(\mathbf{A}\) and \(\mathbf{B}\) are two distinct points, their 4-vectors are linearly independent. Every point on the line is a linear combination \(\lambda\mathbf{A} + \mu\mathbf{B}\), which means the row space of \(\mathtt{W}\) is a 2-dimensional subspace of \(\mathbb{R}^{4}\).
                 \item \textbf{The Plane Subspace (\(\mathcal{V}_{\text{planes}}\)):} Since \(\mathbf{P}\) and \(\mathbf{Q}\) are two distinct planes, their 4-vectors are also linearly independent. Every plane containing the line is a linear combination \(\lambda'\mathbf{P} + \mu'\mathbf{Q}\), which means the row space of \(\mathtt{W}^{*}\) is another 2-dimensional subspace of \(\mathbb{R}^{4}\).
@@ -3434,9 +3434,9 @@
             \begin{align*}
                 \mathtt{W}=\left[\begin{matrix}\mathbf{A}^{\mathsf{T}}\\ \mathbf{B}^{\mathsf{T}}\end{matrix}\right]
             .\end{align*}
-            To find a plane \(\mathbfit{\pi }\) that contains both the line \(\mathtt{W}\) and an external point \(\mathbf{X}\), the plane must contain \(\mathbf{A}\), \(\mathbf{B}\), and \(\mathbf{X}\). In homogeneous coordinates, a point lies on a plane when their dot product is zero, giving three linear equations:
+            To find a plane \(\mathbf{\pi }\) that contains both the line \(\mathtt{W}\) and an external point \(\mathbf{X}\), the plane must contain \(\mathbf{A}\), \(\mathbf{B}\), and \(\mathbf{X}\). In homogeneous coordinates, a point lies on a plane when their dot product is zero, giving three linear equations:
             \begin{align*}
-                \mathbf{A}^{\mathsf{T}}\mathbfit{\pi }=0,\quad \mathbf{B}^{\mathsf{T}}\mathbfit{\pi }=0,\quad \mathbf{X}^{\mathsf{T}}\mathbfit{\pi }=0
+                \mathbf{A}^{\mathsf{T}}\mathbf{\pi }=0,\quad \mathbf{B}^{\mathsf{T}}\mathbf{\pi }=0,\quad \mathbf{X}^{\mathsf{T}}\mathbf{\pi }=0
             .\end{align*}
             Stacking these three row vectors gives the \(3 \times 4\) matrix \(\mathtt{M}\):
             \begin{align*}
@@ -3448,7 +3448,7 @@
                     \begin{itemize}
                         \item The three points \(\mathbf{A}\), \(\mathbf{B}\), and \(\mathbf{X}\) are not collinear, so the rows of \(\mathtt{M}\) are linearly independent (\(\text{rank}(\mathtt{M}) = 3\)).
                         \item The null-space has dimension \(4 - 3 = 1\).
-                        \item A 1D null-space in \(\mathbb{P}^{3}\) represents a single, unique homogeneous vector \(\mathbfit{\pi }\) (up to scale) satisfying \(\mathtt{M}\boldsymbol{\pi} = \mathbf{0}\). This \(\mathbfit{\pi }\) is the unique plane spanning \(\mathbf{X}\) and \(\mathtt{W}\).
+                        \item A 1D null-space in \(\mathbb{P}^{3}\) represents a single, unique homogeneous vector \(\mathbf{\pi }\) (up to scale) satisfying \(\mathtt{M}\boldsymbol{\pi} = \mathbf{0}\). This \(\mathbf{\pi }\) is the unique plane spanning \(\mathbf{X}\) and \(\mathtt{W}\).
                     \end{itemize}
                 \item \textbf{Case B:} \(\mathbf{X}\) lies on \(\mathtt{W}\) (Incidence)
                     \begin{itemize}
@@ -3461,24 +3461,24 @@
             \begin{align*}
                 \mathtt{W}^{*}=\left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\\ \mathbf{Q}^{\mathsf{T}}\end{matrix}\right]
             .\end{align*}
-            A point \(\mathbf{X}\) lies at the intersection of the line \(\mathtt{W}\) and a third plane \(\mathbfit{\pi }\) if and only if \(\mathbf{X}\) lies on all three planes (\(\mathbf{P}\), \(\mathbf{Q}\), and \(\mathbfit{\pi }\)):
+            A point \(\mathbf{X}\) lies at the intersection of the line \(\mathtt{W}\) and a third plane \(\mathbf{\pi }\) if and only if \(\mathbf{X}\) lies on all three planes (\(\mathbf{P}\), \(\mathbf{Q}\), and \(\mathbf{\pi }\)):
             \begin{align*}
-                \mathbf{P}^{\mathsf{T}}\mathbf{X}=0,\quad \mathbf{Q}^{\mathsf{T}}\mathbf{X}=0,\quad \mathbfit{\pi }^{\mathsf{T}}\mathbf{X}=0
+                \mathbf{P}^{\mathsf{T}}\mathbf{X}=0,\quad \mathbf{Q}^{\mathsf{T}}\mathbf{X}=0,\quad \mathbf{\pi }^{\mathsf{T}}\mathbf{X}=0
             .\end{align*}
             Stacking these three plane vectors gives the \(3 \times 4\) matrix \(\mathtt{M}\):
             \begin{align*}
-                \mathtt{M}=\left[\begin{matrix}\mathtt{W}^{*}\\ \mathbfit{\pi }^{\mathsf{T}}\end{matrix}\right]=\left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\\ \mathbf{Q}^{\mathsf{T}}\\ \mathbfit{\pi }^{\mathsf{T}}\end{matrix}\right]
+                \mathtt{M}=\left[\begin{matrix}\mathtt{W}^{*}\\ \mathbf{\pi }^{\mathsf{T}}\end{matrix}\right]=\left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\\ \mathbf{Q}^{\mathsf{T}}\\ \mathbf{\pi }^{\mathsf{T}}\end{matrix}\right]
             .\end{align*}
             Again, the dimension of the null-space tells us the geometric configuration:
             \begin{itemize}
-                \item \textbf{Case A:} \(\mathtt{W}\) does not lie in \(\mathbfit{\pi }\) (General Position)
+                \item \textbf{Case A:} \(\mathtt{W}\) does not lie in \(\mathbf{\pi }\) (General Position)
                     \begin{itemize}
-                        \item The plane \(\mathbfit{\pi }\) cuts across the line \(\mathtt{W}\), meaning \(\mathbfit{\pi }\) is linearly independent of \(\mathbf{P}\) and \(\mathbf{Q}\) (\(\text{rank}(\mathtt{M}) = 3\)).
+                        \item The plane \(\mathbf{\pi }\) cuts across the line \(\mathtt{W}\), meaning \(\mathbf{\pi }\) is linearly independent of \(\mathbf{P}\) and \(\mathbf{Q}\) (\(\text{rank}(\mathtt{M}) = 3\)).
                         \item The null-space is 1-dimensional (\(4 - 3 = 1\)), yielding a single, unique homogeneous point \(\mathbf{X}\) satisfying \(\mathtt{M}\mathbf{X} = \mathbf{0}\).
                     \end{itemize}
-                \item \textbf{Case B:} \(\mathtt{W}\) lies completely inside \(\mathbfit{\pi }\) (Incidence)
+                \item \textbf{Case B:} \(\mathtt{W}\) lies completely inside \(\mathbf{\pi }\) (Incidence)
                 \begin{itemize}
-                    \item If the entire line lies on \(\mathbfit{\pi }\), then \(\mathbfit{\pi }\) belongs to the pencil of planes through \(\mathtt{W}\) (\(\boldsymbol{\pi} = \lambda\mathbf{P} + \mu\mathbf{Q}\)).
+                    \item If the entire line lies on \(\mathbf{\pi }\), then \(\mathbf{\pi }\) belongs to the pencil of planes through \(\mathtt{W}\) (\(\boldsymbol{\pi} = \lambda\mathbf{P} + \mu\mathbf{Q}\)).
                     \item The third row of \(\mathtt{M}\) is redundant, so \(\text{rank}(\mathtt{M}) = 2\) and the null-space is 2-dimensional.
                     \item Rather than intersecting at a single point, the line and plane intersect everywhere along the line itself—so the 2D null-space represents the entire pencil of points lying on \(\mathtt{W}\).
                 \end{itemize}
@@ -3506,14 +3506,14 @@
             \end{enumerate}
             A vector \(\boldsymbol{\pi} \in \mathbb{R}^4\) is in the right null-space of \(\mathtt{L}\) if and only if \(\mathtt{L}\boldsymbol{\pi} = \mathbf{0}\). Substituting the definition of \(\mathtt{L}\):
             \begin{align*}
-                \mathtt{L}\mathbfit{\pi }=\mathbf{A}(\mathbf{B}^{\mathsf{T}}\mathbfit{\pi })-\mathbf{B}(\mathbf{A}^{\mathsf{T}}\mathbfit{\pi })=\mathbf{0}
+                \mathtt{L}\mathbf{\pi }=\mathbf{A}(\mathbf{B}^{\mathsf{T}}\mathbf{\pi })-\mathbf{B}(\mathbf{A}^{\mathsf{T}}\mathbf{\pi })=\mathbf{0}
             .\end{align*}
             Because \(\mathbf{A}\) and \(\mathbf{B}\) are linearly independent, the only way a linear combination of them can equal the zero vector is if both scalar coefficients are zero:
             \begin{align*}
-                \mathbf{B}^{\mathsf{T}}\mathbfit{\pi }=0\quad \text{and}\quad \mathbf{A}^{\mathsf{T}}\mathbfit{\pi }=0
+                \mathbf{B}^{\mathsf{T}}\mathbf{\pi }=0\quad \text{and}\quad \mathbf{A}^{\mathsf{T}}\mathbf{\pi }=0
             .\end{align*}
             \begin{itemize}
-                \item Geometrically, \(\mathbf{A}^{\mathsf{T}}\boldsymbol{\pi} = 0\) means point \(\mathbf{A}\) lies on plane \(\mathbfit{\pi }\), and \(\mathbf{B}^{\mathsf{T}}\boldsymbol{\pi} = 0\) means point \(\mathbf{B}\) lies on plane \(\mathbfit{\pi }\).
+                \item Geometrically, \(\mathbf{A}^{\mathsf{T}}\boldsymbol{\pi} = 0\) means point \(\mathbf{A}\) lies on plane \(\mathbf{\pi }\), and \(\mathbf{B}^{\mathsf{T}}\boldsymbol{\pi} = 0\) means point \(\mathbf{B}\) lies on plane \(\mathbf{\pi }\).
                 \item If a plane contains both \(\mathbf{A}\) and \(\mathbf{B}\), it contains the entire line joining them.
                 \item All such planes form a 1-parameter family (a 2D vector subspace in homogeneous coordinates) called the pencil of planes with the line as its axis.
             \end{itemize}
@@ -3627,13 +3627,159 @@
             \begin{align*}
                 \text{codim}(S)=\dim (\text{Ambient\ Space})-\dim (S)
             .\end{align*}
+        \item \textbf{Bilinear product}: In linear algebra, a bilinear (usually a bilinear map or bilinear form) is a function of two vector inputs that is linear in each slot separately when you hold the other fixed. In other words, it is not linear in the pair (v, w) jointly (because scaling both by c scales the output by c²), but fixing either argument leaves a standard linear map in the other.
+        \item \textbf{Line intersection}: Suppose two lines $\mathcal{L}$, $\hat{\mathcal{L}}$ are the joins of the points $\mathbf{A}, \mathbf{B}$ and $\hat{\mathbf{A}}, \hat{\mathbf{B}}$ respectively. The lines intersect if and only if the four points are coplanar. A necessary and sufficient condition for this is that $\det[\mathbf{A}, \mathbf{B}, \hat{\mathbf{A}}, \hat{\mathbf{B}}] = 0$. It can be shown that the determinant expands as
+            \begin{align*}
+                \det[\mathbf{A}, \mathbf{B}, \hat{\mathbf{A}}, \hat{\mathbf{B}}] &= l_{12}\hat{l}_{34} + \hat{l}_{12}l_{34} + l_{13}\hat{l}_{42} + \hat{l}_{13}l_{42} + l_{14}\hat{l}_{23} + \hat{l}_{14}l_{23} \\
+                                                                                 &= (\mathcal{L} \mid \hat{\mathcal{L}}).
+            \end{align*}
+            Since the Pl\"ucker coordinates are independent of the particular points used to define them, the bilinear product $(\mathcal{L} \mid \hat{\mathcal{L}})$ is independent of the points used in the derivation and only depends on the lines $\mathcal{L}$ and $\hat{\mathcal{L}}$. Then we have
+            \bigbreak \noindent 
+            In \((\mathcal{L} \mid \hat{\mathcal{L}})\), the vertical bar \(\mid \) is simply a delimiter separating the two arguments of a bilinear form (much like the comma in an inner product \(\langle \mathbf{u}, \mathbf{v} \rangle\)).
+            \bigbreak \noindent 
+            The determinant condition \(\det[\mathbf{A}, \mathbf{B}, \hat{\mathbf{A}}, \hat{\mathbf{B}}] = 0\) works because coplanarity in 3D projective space (\(\mathbb{P}^{3}\)) is equivalent to linear dependence in 4D vector space (\(\mathbb{R}^{4}\)).
+            \begin{itemize}
+                \item A point in \(\mathbb{P}^{3}\) corresponds to a 1D subspace (a line through the origin) in \(\mathbb{R}^{4}\).
+                \item A line in \(\mathbb{P}^{3}\) corresponds to a 2D subspace in \(\mathbb{R}^{4}\).
+                \item A plane \(\mathbf{\pi }\) in \(\mathbb{P}^{3}\) is defined by a single linear equation \(\boldsymbol{\pi}^\mathsf{T} \mathbf{X} = \pi_1 X + \pi_2 Y + \pi_3 Z + \pi_4 T = 0\), which defines a 3D subspace (hyperplane) in \(\mathbb{R}^{4}\).
+            \end{itemize}
+            In homogeneous coordinates, geometric objects in \(\mathbb{P}^{3}\) correspond to linear subspaces passing through the origin in \(\mathbb{R}^{4}\):
+            \bigbreak \noindent 
+            Saying that all four points lie on the same plane \(\mathbf{\pi }\) in \(\mathbb{P}^{3}\) means that all four corresponding vectors lie inside the same 3D subspace of \(\mathbb{R}^{4}\).
+            \bigbreak \noindent 
+            Because a 3D subspace can contain at most three linearly independent vectors, any set of four vectors trapped inside that 3D subspace is guaranteed to be linearly dependent.
+            \bigbreak \noindent 
+            When you stack those four \(4\)-vectors as the columns of a \(4 \times 4\) matrix \(M = [\mathbf{A}, \mathbf{B}, \hat{\mathbf{A}}, \hat{\mathbf{B}}]\):
+            \begin{itemize}
+                \item \textbf{If the points are coplanar:} The columns are linearly dependent, the matrix has rank \(\le 3\), and its determinant is strictly zero (\(\det(M) = 0\)).
+                \item \textbf{If the lines are skew (non-coplanar):} No single 3D subspace contains all four vectors. They span all of \(\mathbb{R}^{4}\), making the columns linearly independent and forcing \(\det(M) \neq 0\).
+            \end{itemize}
+        \item \textbf{Result 3.5}: Two lines $\mathcal{L}$ and $\hat{\mathcal{L}}$ are coplanar (and thus intersect) if and only if $(\mathcal{L}|\hat{\mathcal{L}})= 0$.
+            \begin{enumerate}
+                \item[(i)] A 6-vector $\mathcal{L}$ only represents a line in $\mathbb{P}^3$ if $(\mathcal{L} \mid \mathcal{L}) = 0$. This is simply repeating the Klein quadric constraint (3.12) above.
+                    \begin{itemize}
+                        \item \textbf{Degrees of freedom:} A general 6-vector in \(\mathbb{P}^{5}\) has 5 degrees of freedom, whereas a line in \(\mathbb{P}^{3}\) only has 4 degrees of freedom. Therefore, not every arbitrary 6-vector corresponds to a valid geometric line.
+                        \item \textbf{Geometric intuition:} A valid line must intersect itself. Setting \(\hat{\mathcal{L}} = \mathcal{L}\) in the intersection test gives \((\mathcal{L} \mid \mathcal{L}) = 0\).
+                        \item \textbf{Algebraic result:} Expanding \((\mathcal{L} \mid \mathcal{L}) = 0\) yields the quadratic constraint:
+                        \begin{align*}
+                            2(l_{1}l_{6}+l_{2}l_{5}+l_{3}l_{4})=0\implies l_{1}l_{6}+l_{2}l_{5}+l_{3}l_{4}=0
+                        .\end{align*}
+                        This equation defines the Klein quadric (a 4-dimensional hypersurface inside \(\mathbb{P}^{5}\)). Only 6-vectors lying on this surface represent real lines in \(\mathbb{P}^{3}\).
+                    \end{itemize}
 
+                \item[(ii)] Suppose two lines $\mathcal{L}$, $\hat{\mathcal{L}}$ are the intersections of the planes $\mathbf{P}, \mathbf{Q}$ and $\hat{\mathbf{P}}, \hat{\mathbf{Q}}$ respectively. Then
+                    \[
+                        (\mathcal{L} \mid \hat{\mathcal{L}}) = \det[\mathbf{P}, \mathbf{Q}, \hat{\mathbf{P}}, \hat{\mathbf{Q}}]
+                    \]
+                    and again the lines intersect if and only if $(\mathcal{L} \mid \hat{\mathcal{L}}) = 0$.
+                    \begin{itemize}
+                        \item \textbf{Duality in \(\mathbb{P}^{3}\):} Points and planes are dual in 3D projective space—both are represented by 4-vectors. Just as two points define a line, two planes intersect along a line.
+                        \item \textbf{Why the determinant works:} Consider the 4 × 4 matrix formed by the four plane vectors \([\mathbf{P}, \mathbf{Q}, \hat{\mathbf{P}}, \hat{\mathbf{Q}}]\). For the two lines to intersect at a common point \(\mathbf{X}\), that single point \(\mathbf{X}\) must lie on all four planes simultaneously:
+                        \begin{align*}
+                            \mathbf{P}^{\mathsf{T}}\mathbf{X}=0,\quad \mathbf{Q}^{\mathsf{T}}\mathbf{X}=0,\quad \hat{\mathbf{P}}^{\mathsf{T}}\mathbf{X}=0,\quad \hat{\mathbf{Q}}^{\mathsf{T}}\mathbf{X}=0
+                        .\end{align*}
+                        \item \textbf{Linear algebra condition:} A non-zero vector \(\mathbf{X}\) exists in the common null space of those four plane vectors if and only if the four planes are linearly dependent, which happens if and only if \(\det[\mathbf{P}, \mathbf{Q}, \hat{\mathbf{P}}, \hat{\mathbf{Q}}] = 0\).
+                    \end{itemize}
 
-
-
-
-
-
+                \item[(iii)] If $\mathcal{L}$ is the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$ and $\hat{\mathcal{L}}$ is the join of two points $\mathbf{A}$ and $\mathbf{B}$, then
+                    \[
+                        (\mathcal{L} \mid \hat{\mathcal{L}}) = (\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B}) - (\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+                    \]
+                    Using the dual Plücker matrix \(\mathtt{L}^* = \mathbf{P}\mathbf{Q}^{\mathsf{T}} - \mathbf{Q}\mathbf{P}^{\mathsf{T}}\) for line \(\mathcal{L}\) and the primal Plücker matrix \(\hat{\mathtt{L}} = \mathbf{A}\mathbf{B}^{\mathsf{T}} - \mathbf{B}\mathbf{A}^{\mathsf{T}}\) for line \(\hat{\mathcal{L}}\), the bilinear product corresponds to half the trace of their product (up to sign):
+                    \begin{align*}
+                        \mathbf{A}^{\mathsf{T}}(\mathbf{PQ}^{\mathsf{T}}-\mathbf{QP}^{\mathsf{T}})\mathbf{B}=(\mathbf{A}^{\mathsf{T}}\mathbf{P})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})-(\mathbf{A}^{\mathsf{T}}\mathbf{Q})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+                    .\end{align*}
+                    Since \(\mathbf{A}^{\mathsf{T}}\mathbf{P} = \mathbf{P}^{\mathsf{T}}\mathbf{A}\) (it is a scalar), this rearranges directly into \((\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B}) - (\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})\).
+                    \bigbreak \noindent 
+                    \begin{itemize}
+                        \item Suppose line \(\hat{\mathcal{L}}\) (joining \(\mathbf{A}\) and \(\mathbf{B}\)) intersects line \(\mathcal{L}\) (the axis of planes \(\mathbf{P}\) and \(\mathbf{Q}\)).
+                        \item Any point on \(\hat{\mathcal{L}}\) is a linear combination \(\mathbf{X} = \lambda\mathbf{A} + \mu\mathbf{B}\).
+                        \item For \(\mathbf{X}\) to lie on \(\mathcal{L}\), it must lie on both plane \(\mathbf{P}\) and plane \(\mathbf{Q}\):
+                    \end{itemize}
+                    \begin{align*}
+                        \mathbf{P}^{\mathsf{T}}(\lambda \mathbf{A}+\mu \mathbf{B})&=0\implies \lambda (\mathbf{P}^{\mathsf{T}}\mathbf{A})+\mu (\mathbf{P}^{\mathsf{T}}\mathbf{B})=0 \\
+                        \mathbf{Q}^{\mathsf{T}}(\lambda \mathbf{A}+\mu \mathbf{B})&=0\implies \lambda (\mathbf{Q}^{\mathsf{T}}\mathbf{A})+\mu (\mathbf{Q}^{\mathsf{T}}\mathbf{B})=0
+                    .\end{align*}
+                    Rewriting this as a 2 × 2 homogeneous system in \((\lambda, \mu)^{\mathsf{T}}\):
+                    \begin{align*}
+                        \left[\begin{matrix}\mathbf{P}^{\mathsf{T}}\mathbf{A}&\mathbf{P}^{\mathsf{T}}\mathbf{B}\\ \mathbf{Q}^{\mathsf{T}}\mathbf{A}&\mathbf{Q}^{\mathsf{T}}\mathbf{B}\end{matrix}\right]\left[\begin{matrix}\lambda \\ \mu \end{matrix}\right]=\left[\begin{matrix}0\\ 0\end{matrix}\right]
+                    .\end{align*}
+                    A non-trivial intersection point $(\lambda, \mu) \ne (0,0)$ exists if and only if the 2 $\times$ 2 determinant is zero:
+                    \begin{align*}
+                        (\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})-(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})=0
+                    .\end{align*}
+            \end{enumerate}
+            In projective geometry, a line \(\mathcal{L}\) has six independent non-zero components (its Plücker coordinates) arranged inside a \(4 \times 4\) skew-symmetric matrix \(\mathtt{L}^{*}\). Specifically, each of the 6 independent entries appears twice in the matrix: once above the diagonal (\(l_{ij}^{*}\)) and once below the diagonal with a minus sign (\(-l_{ij}^{*}\)).
+            \bigbreak \noindent 
+            Similarly, the second line \(\hat{\mathcal{L}}\) has its 6 components arranged in \(\hat{\mathtt{L}}\). When you multiply two \(4 \times 4\) skew-symmetric matrices together and sum their diagonal elements—which is the trace, \(\operatorname{tr}(\mathtt{L}^*\hat{\mathtt{L}})\)—every matching pair of components multiplies together twice. Dividing by \(2\) (and accounting for the sign convention of skew-symmetry) recovers the exact 6-term bilinear product \((\mathcal{L} \mid \hat{\mathcal{L}})\):
+            \begin{align*}
+                (\mathcal{L}\mid \hat{\mathcal{L}})=-\frac{1}{2}\>\mathrm{tr}\>(\mathtt{L}^{*}\hat{\mathtt{L}})
+            .\end{align*}
+            Substitute the outer-product definitions \(\mathtt{L}^* = \mathbf{P}\mathbf{Q}^{\mathsf{T}} - \mathbf{Q}\mathbf{P}^{\mathsf{T}}\) and \(\hat{\mathtt{L}} = \mathbf{A}\mathbf{B}^{\mathsf{T}} - \mathbf{B}\mathbf{A}^{\mathsf{T}}\) into the product:
+            \begin{align*}
+                \mathtt{L}^{*}\hat{\mathtt{L}}=(\mathbf{PQ}^{\mathsf{T}}-\mathbf{QP}^{\mathsf{T}})(\mathbf{AB}^{\mathsf{T}}-\mathbf{BA}^{\mathsf{T}})
+            .\end{align*}
+            Distributing the four terms gives:
+            \begin{align*}
+                \mathtt{L}^{*}\hat{\mathtt{L}}=\mathbf{PQ}^{\mathsf{T}}\mathbf{AB}^{\mathsf{T}}-\mathbf{PQ}^{\mathsf{T}}\mathbf{BA}^{\mathsf{T}}-\mathbf{QP}^{\mathsf{T}}\mathbf{AB}^{\mathsf{T}}+\mathbf{QP}^{\mathsf{T}}\mathbf{BA}^{\mathsf{T}}
+            .\end{align*}
+            Now take the trace of both sides. Because the trace is linear, we can take the trace of each term separately:
+            \begin{align*}
+                \mathrm{tr}\>(\mathtt{L}^{*}\hat{\mathtt{L}})=\>\mathrm{tr}\>(\mathbf{PQ}^{\mathsf{T}}\mathbf{AB}^{\mathsf{T}})-\>\mathrm{tr}\>(\mathbf{PQ}^{\mathsf{T}}\mathbf{BA}^{\mathsf{T}})-\>\mathrm{tr}\>(\mathbf{QP}^{\mathsf{T}}\mathbf{AB}^{\mathsf{T}})+\>\mathrm{tr}\>(\mathbf{QP}^{\mathsf{T}}\mathbf{BA}^{\mathsf{T}})
+            .\end{align*}
+            Note that  \(\operatorname{tr}(\mathbf{u}\mathbf{v}^{\mathsf{T}}) = \mathbf{v}^{\mathsf{T}}\mathbf{u}\) for any two vectors \(\mathbf{u}\) and \(\mathbf{v}\) 
+            \begin{enumerate}
+                \item \textbf{First term:} Move \(\mathbf{B}^{\mathsf{T}}\) to the front:
+                \begin{align*}
+                    \mathrm{tr}\>(\mathbf{PQ}^{\mathsf{T}}\mathbf{AB}^{\mathsf{T}})=\mathbf{B}^{\mathsf{T}}\mathbf{PQ}^{\mathsf{T}}\mathbf{A}=(\mathbf{B}^{\mathsf{T}}\mathbf{P})(\mathbf{Q}^{\mathsf{T}}\mathbf{A})=(\mathbf{P}^{\mathsf{T}}\mathbf{B})(\mathbf{Q}^{\mathsf{T}}\mathbf{A})
+                .\end{align*}
+            \item \textbf{Second term:} Move \(\mathbf{A}^{\mathsf{T}}\) to the front:
+                \begin{align*}
+                    \mathrm{tr}\>(\mathbf{PQ}^{\mathsf{T}}\mathbf{BA}^{\mathsf{T}})=\mathbf{A}^{\mathsf{T}}\mathbf{PQ}^{\mathsf{T}}\mathbf{B}=(\mathbf{A}^{\mathsf{T}}\mathbf{P})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})=(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})
+                .\end{align*}
+            \item \textbf{Third term:} Move \(\mathbf{B}^{\mathsf{T}}\) to the front:
+                \begin{align*}
+                    \mathrm{tr}\>(\mathbf{QP}^{\mathsf{T}}\mathbf{AB}^{\mathsf{T}})=\mathbf{B}^{\mathsf{T}}\mathbf{QP}^{\mathsf{T}}\mathbf{A}=(\mathbf{B}^{\mathsf{T}}\mathbf{Q})(\mathbf{P}^{\mathsf{T}}\mathbf{A})=(\mathbf{Q}^{\mathsf{T}}\mathbf{B})(\mathbf{P}^{\mathsf{T}}\mathbf{A})
+                .\end{align*}
+            \item \textbf{Fourth term:} Move \(\mathbf{A}^{\mathsf{T}}\) to the front:
+                \begin{align*}
+                    \mathrm{tr}\>(\mathbf{QP}^{\mathsf{T}}\mathbf{BA}^{\mathsf{T}})=\mathbf{A}^{\mathsf{T}}\mathbf{QP}^{\mathsf{T}}\mathbf{B}=(\mathbf{A}^{\mathsf{T}}\mathbf{Q})(\mathbf{P}^{\mathsf{T}}\mathbf{B})=(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+                .\end{align*}
+            \end{enumerate}
+            Notice that terms 1 and 4 are identical, and terms 2 and 3 are identical:
+            \begin{align*}
+                \mathrm{tr}\>(\mathtt{L}^{*}\^{\mathtt{L}})=2(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})-2(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})
+            .\end{align*}
+            Multiplying both sides by \(-\frac{1}{2}\) cancels the factor of \(2\) and flips the signs:
+            \begin{align*}
+                (\mathcal{L}\mid \^{\mathcal{L}})=-\frac{1}{2}\>\mathrm{tr}\>(\mathtt{L}^{*}\^{\mathtt{L}})=(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})-(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+            .\end{align*}
+            Finally, because \(\mathbf{A}^{\mathsf{T}}\mathbf{P} = \mathbf{P}^{\mathsf{T}}\mathbf{A}\) and \(\mathbf{A}^{\mathsf{T}}\mathbf{Q} = \mathbf{Q}^{\mathsf{T}}\mathbf{A}\), you can factor \(\mathbf{A}^{\mathsf{T}}\) out on the left and \(\mathbf{B}\) out on the right to see that this scalar expression is simply the bilinear form \(\mathbf{A}^{\mathsf{T}}\mathtt{L}^*\mathbf{B}\):
+            \begin{align*}
+                \mathbf{A}^{\mathsf{T}}(\mathbf{PQ}^{\mathsf{T}}-\mathbf{QP}^{\mathsf{T}})\mathbf{B}=(\mathbf{A}^{\mathsf{T}}\mathbf{P})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})-(\mathbf{A}^{\mathsf{T}}\mathbf{Q})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+            .\end{align*}
+        \item \textbf{Quadrics and dual quadrics}: A quadric is a surface in $\mathbb{P}^3$ defined by the equation
+            \[
+                \mathbf{X}^{\mathsf{T}}\mathtt{Q}\mathbf{X} = 0
+            \]
+            where $\mathtt{Q}$ is a symmetric $4 \times 4$ matrix. Often the matrix $\mathtt{Q}$ and the quadric surface it defines are not distinguished, and we will simply refer to the quadric $\mathtt{Q}$. Many of the properties of quadrics follow directly from those of conics.
+            \begin{enumerate}
+                \item[(i)] A quadric has 9 degrees of freedom. These correspond to the ten independent elements of a $4 \times 4$ symmetric matrix less one for scale.
+                \item[(ii)] Nine points in general position define a quadric.
+                \item[(iii)] If the matrix $\mathtt{Q}$ is singular, then the quadric is degenerate, and may be defined by fewer points.
+                \item[(iv)] A quadric defines a polarity between a point and a plane, in a similar manner to the polarity defined by a conic between a point and a line (section 2.8.1). The plane $\boldsymbol{\pi} = \mathtt{Q}\mathbf{X}$ is the polar plane of $\mathbf{X}$ with respect to $\mathtt{Q}$. In the case that $\mathtt{Q}$ is non-singular and $\mathbf{X}$ is outside the quadric, the polar plane is defined by the points of contact with $\mathtt{Q}$ of the cone of rays through $\mathbf{X}$ tangent to $\mathtt{Q}$. If $\mathbf{X}$ lies on $\mathtt{Q}$, then $\mathtt{Q}\mathbf{X}$ is the tangent plane to $\mathtt{Q}$ at $\mathbf{X}$.
+                \item[(v)] The intersection of a plane $\boldsymbol{\pi}$ with a quadric $\mathtt{Q}$ is a conic $\mathtt{C}$. Computing the conic can be tricky because it requires a coordinate system for the plane. Recall from (3.7) that a coordinate system for the plane can be defined by the complement space to $\boldsymbol{\pi}$ as $\mathbf{X} = \mathtt{M}\mathbf{x}$. Points on $\boldsymbol{\pi}$ are on $\mathtt{Q}$ if $\mathbf{X}^{\mathsf{T}}\mathtt{Q}\mathbf{X} = \mathbf{x}^{\mathsf{T}}\mathtt{M}^{\mathsf{T}}\mathtt{Q}\mathtt{M}\mathbf{x} = 0$. These points lie on a conic $\mathtt{C}$, since $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$, with $\mathtt{C} = \mathtt{M}^{\mathsf{T}}\mathtt{Q}\mathtt{M}$.
+                \item[(vi)] Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, a (point) quadric transforms as
+                    \[
+                        \mathtt{Q}' = \mathtt{H}^{-\mathsf{T}}\mathtt{Q}\mathtt{H}^{-1}.
+                    \]
+            \end{enumerate}
+            The dual of a quadric is also a quadric. Dual quadrics are equations on planes: the tangent planes $\boldsymbol{\pi}$ to the point quadric $\mathtt{Q}$ satisfy $\boldsymbol{\pi}^{\mathsf{T}}\mathtt{Q}^{*}\boldsymbol{\pi} = 0$, where $\mathtt{Q}^{*} = \operatorname{adjoint} \mathtt{Q}$, or $\mathtt{Q}^{-1}$ if $\mathtt{Q}$ is invertible. Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, a dual quadric transforms as
+            \[
+                \mathtt{Q}^{*'} = \mathtt{H}\mathtt{Q}^{*}\mathtt{H}^{\mathsf{T}}.
+            \]
+            The algebra of imaging a quadric is far simpler for a dual quadric than a point quadric.
+        \item \textbf{Classification of quadrics}: 
 
 
     \end{itemize}
@@ -3641,6 +3787,35 @@
     \pagebreak 
     \unsect{Part 0 Results and Definitions}
     \begin{itemize}
+        \item \textbf{Dimension relationship}: An \(n\)-dimensional projective space \(\mathbb{P}^{n}\) is constructed from an \((n+1)\)-dimensional real vector space \(\mathbb{R}^{n+1}\), meaning the vector space always has one more dimension than the projective space.
+            \begin{itemize}
+                \item \textbf{Collapsing one dimension:} Because scaling a vector by \(\lambda \) does not change the projective point it represents, you lose 1 degree of freedom (the distance along the ray from the origin).
+                \item \textbf{Homogeneous coordinates:} A point in \(\mathbb{P}^{n}\) requires \(n+1\) coordinates, written as \((x_1, x_2, \dots, x_n, x_{n+1})^T\), even though the space itself only has \(n\) geometric degrees of freedom.
+            \end{itemize}
+            \begin{itemize}
+                \item \textbf{Point in \(\mathbb{P}^{3}\) \(\leftrightarrow \) 1D Subspace in \(\mathbb{R}^{4}\)}
+                    \begin{itemize}
+                        \item Take a single non-zero vector \(\mathbf{X} \in \mathbb{R}^4\).
+                        \item All of its scalar multiples \(\{\lambda \mathbf{X} \mid \lambda \in \mathbb{R}\}\) form a 1D line through the origin in \(\mathbb{R}^{4}\).
+                        \item Because every vector on this 1D line is equivalent under scaling, the entire 1D subspace collapses to one single point (0D) in \(\mathbb{P}^{3}\).
+                    \end{itemize}
+                \item \textbf{Line in \(\mathbb{P}^{3}\) \(\leftrightarrow \) 2D Subspace in \(\mathbb{R}^{4}\)}
+                    \begin{itemize}
+                        \item A projective line is spanned by two distinct points \(\mathbf{A}\) and \(\mathbf{B}\), giving all linear combinations \(\alpha \mathbf{A} + \beta \mathbf{B}\).
+                        \item In \(\mathbb{R}^{4}\), the set \(\{\alpha \mathbf{A} + \beta \mathbf{B} \mid \alpha, \beta \in \mathbb{R}\}\) is a 2D plane through the origin (since \(\mathbf{A}\) and \(\mathbf{B}\) are linearly independent).
+                        \item Quotienting out overall scaling \((\alpha, \beta) \sim (\lambda\alpha, \lambda\beta)\) leaves 1 degree of freedom (the ratio \(\alpha : \beta\)), which traces out a 1D line in \(\mathbb{P}^{3}\).
+                    \end{itemize}
+                \item \textbf{Plane in \(\mathbb{P}^{3}\) \(\leftrightarrow \) 3D Subspace in \(\mathbb{R}^{4}\)}:
+                    \begin{itemize}
+                        \item A plane \(\mathbf{\pi }\) is the solution set to a single homogeneous linear equation:
+                            \begin{align*}
+                                \mathbf{\pi }^{\mathsf{T}}\mathbf{X}=\pi _{1}X+\pi _{2}Y+\pi _{3}Z+\pi _{4}T=0
+                            .\end{align*}
+                        \item In \(\mathbb{R}^{4}\), one linear constraint on 4 variables leaves \(4 - 1 = 3\) free variables, so the null space of \(\mathbf{\pi }^{\mathsf{T}}\) is a 3D hyperplane through the origin.
+                        \item Quotienting out scaling reduces those 3 dimensions to \(3 - 1 = 2\) dimensions, which is a 2D plane in \(\mathbb{P}^{3}\).
+                    \end{itemize}
+            \end{itemize}
+
         \item \textbf{Induce}: When mathematicians say one object induces another, they mean the first object gives rise to a corresponding version or property on the second without needing arbitrary extra choices
             \bigbreak \noindent 
             Saying a structure on a vector space is induced by a norm means that once you define how to measure vector lengths (a norm), that length formula automatically gives you a way to measure distances (a metric) and define open sets (a topology) without needing any extra choices.
@@ -3940,7 +4115,7 @@
             \bigbreak \noindent 
             If two world lines \(\boldsymbol{\ell} = (l_1, l_2, l_3)^{\mathsf{T}}\) and \(\mathbf{m} = (m_1, m_2, m_3)^{\mathsf{T}}\) are orthogonal, their normal vectors are perpendicular, meaning \(l_1 m_1 + l_2 m_2 = 0\)
             \begin{align*}
-                \mathbfit{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=l_{1}m_{1}+l_{2}m_{2}=0
+                \mathbf{\ell }^{\mathsf{T}}\mathtt{C}_{\infty }^{*}\mathbf{m}=l_{1}m_{1}+l_{2}m_{2}=0
             .\end{align*}
             \begin{itemize}
                 \item \textbf{Lines transform covariantly:} \(\boldsymbol{\ell}' = \mathtt{H}_A^{-\mathsf{T}}\boldsymbol{\ell}\) and \(\mathbf{m}' = \mathtt{H}_A^{-\mathsf{T}}\mathbf{m}\) (often written without primes in textbook derivations once you switch coordinate frames).
@@ -3948,7 +4123,7 @@
             \end{itemize}
             Substituting the transformed lines and transformed conic back into the orthogonality condition shows that the \(\mathtt{H}\) matrices cancel out:
             \begin{align*}
-                \mathbfit{\ell }^{\prime \mathsf{T}}\mathtt{C}_{\infty }^{*\prime }\mathbf{m}^{\prime }&=\left(\mathtt{H}^{-\mathsf{T}}\mathbfit{\ell }\right)^{\mathsf{T}}\left(\mathtt{H}\mathtt{C}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\right)\left(\mathtt{H}^{-\mathsf{T}}\mathbf{m}\right) \\
+                \mathbf{\ell }^{\prime \mathsf{T}}\mathtt{C}_{\infty }^{*\prime }\mathbf{m}^{\prime }&=\left(\mathtt{H}^{-\mathsf{T}}\mathbf{\ell }\right)^{\mathsf{T}}\left(\mathtt{H}\mathtt{C}_{\infty }^{*}\mathtt{H}^{\mathsf{T}}\right)\left(\mathtt{H}^{-\mathsf{T}}\mathbf{m}\right) \\
                 &=\mathbf{\ell}^{T}C^{\ast}_{\infty}\mathbf{m} = 0
             .\end{align*}
         \item \textbf{Result 2.25}: Once the conic $\mathtt{C}_{\infty }^{*}$ is identified on the projective plane then projective distortion may be rectified up to a similarity.
@@ -4121,6 +4296,67 @@
             \begin{align*}
                 \text{codim}(S)=\dim (\text{Ambient\ Space})-\dim (S)
             .\end{align*}
+        \item \textbf{Bilinear product}: In linear algebra, a bilinear (usually a bilinear map or bilinear form) is a function of two vector inputs that is linear in each slot separately when you hold the other fixed. In other words, it is not linear in the pair (v, w) jointly (because scaling both by c scales the output by c²), but fixing either argument leaves a standard linear map in the other.
+        \item \textbf{Line intersection}: Suppose two lines $\mathcal{L}$, $\hat{\mathcal{L}}$ are the joins of the points $\mathbf{A}, \mathbf{B}$ and $\hat{\mathbf{A}}, \hat{\mathbf{B}}$ respectively. The lines intersect if and only if the four points are coplanar. A necessary and sufficient condition for this is that $\det[\mathbf{A}, \mathbf{B}, \hat{\mathbf{A}}, \hat{\mathbf{B}}] = 0$. It can be shown that the determinant expands as
+            \begin{align*}
+                \det[\mathbf{A}, \mathbf{B}, \hat{\mathbf{A}}, \hat{\mathbf{B}}] &= l_{12}\hat{l}_{34} + \hat{l}_{12}l_{34} + l_{13}\hat{l}_{42} + \hat{l}_{13}l_{42} + l_{14}\hat{l}_{23} + \hat{l}_{14}l_{23} \\
+                                                                                 &= (\mathcal{L} \mid \hat{\mathcal{L}}).
+            \end{align*}
+        \item \textbf{Result 3.5}: Two lines $\mathcal{L}$ and $\hat{\mathcal{L}}$ are coplanar (and thus intersect) if and only if $(\mathcal{L}|\hat{\mathcal{L}})= 0$.
+            \begin{enumerate}
+                \item[(i)] A 6-vector $\mathcal{L}$ only represents a line in $\mathbb{P}^3$ if $(\mathcal{L} \mid \mathcal{L}) = 0$. This is simply repeating the Klein quadric constraint (3.12) above.
+
+                \item[(ii)] Suppose two lines $\mathcal{L}$, $\hat{\mathcal{L}}$ are the intersections of the planes $\mathbf{P}, \mathbf{Q}$ and $\hat{\mathbf{P}}, \hat{\mathbf{Q}}$ respectively. Then
+                    \[
+                        (\mathcal{L} \mid \hat{\mathcal{L}}) = \det[\mathbf{P}, \mathbf{Q}, \hat{\mathbf{P}}, \hat{\mathbf{Q}}]
+                    \]
+                    and again the lines intersect if and only if $(\mathcal{L} \mid \hat{\mathcal{L}}) = 0$.
+
+                \item[(iii)] If $\mathcal{L}$ is the intersection of two planes $\mathbf{P}$ and $\mathbf{Q}$ and $\hat{\mathcal{L}}$ is the join of two points $\mathbf{A}$ and $\mathbf{B}$, then
+                    \[
+                        (\mathcal{L} \mid \hat{\mathcal{L}}) = (\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B}) - (\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+                    \]
+            \end{enumerate}
+        \item \textbf{Recall: Conics}: A conic is a curve in \(\mathbb{P}^{2}\) defined by the equation
+            \begin{align*}
+                \mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x}=0
+            .\end{align*}
+            where \(\mathtt{C}\) is a symmetric \(3 \times 3\) matrix. Often the matrix \(\mathtt{C}\) and the conic curve it defines are not distinguished, and we will simply refer to the conic \(\mathtt{C}\). Many of the properties of conics mirror those of quadrics one dimension down:
+            \begin{enumerate}
+                \item[(i)] A conic has 5 degrees of freedom. These correspond to the six independent elements of a \(3 \times 3\) symmetric matrix less one for scale.
+                \item[(ii)] Five points in general position define a conic.
+                \item[(iii)] If the matrix \(\mathtt{C}\) is singular, then the conic is degenerate (such as a pair of lines or a repeated line), and may be defined by fewer points.
+                \item[(iv)] A conic defines a polarity between a point and a line. The line \(\mathbf{l} = \mathtt{C}\mathbf{x}\) is the polar line of \(\mathbf{x}\) with respect to \(\mathtt{C}\). In the case that \(\mathtt{C}\) is non-singular and \(\mathbf{x}\) is outside the conic, the polar line connects the points of contact with \(\mathtt{C}\) of the two lines through \(\mathbf{x}\) tangent to \(\mathtt{C}\). If \(\mathbf{x}\) lies on \(\mathtt{C}\), then \(\mathtt{C}\mathbf{x}\) is the tangent line to \(\mathtt{C}\) at \(\mathbf{x}\).
+                \item[(v)] The intersection of a line \(\mathbf{l}\) with a conic \(\mathtt{C}\) is a pair of points (a 0-dimensional point conic / degenerate binary form). Parameterizing the line via its null space as \(\mathbf{x} = \mathtt{N}\mathbf{u}\) (where \(\mathbf{l}^{\mathsf{T}}\mathtt{N} = \mathbf{0}^{\mathsf{T}}\) and \(\mathtt{N}\) is \(3 \times 2\)), points on \(\mathbf{l}\) lie on \(\mathtt{C}\) if \(\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x} = \mathbf{u}^{\mathsf{T}}\mathtt{N}^{\mathsf{T}}\mathtt{C}\mathtt{N}\mathbf{u} = 0\), giving the \(2 \times 2\) quadratic form \(\mathtt{Q}_{1\text{D}} = \mathtt{N}^{\mathsf{T}}\mathtt{C}\mathtt{N}\).
+                \item[(vi)] Under the point transformation \(\mathbf{x}' = \mathtt{H}\mathbf{x}\), a (point) conic transforms as
+            \end{enumerate}
+            \begin{align*}
+                \mathtt{C}^{\prime }=\mathtt{H}^{-\mathsf{T}}\mathtt{CH}^{-1}
+            .\end{align*}
+            The dual of a conic is also a conic (a line conic / dual conic). Dual conics are equations on lines: the tangent lines \(\mathbf{l}\) to the point conic \(\mathtt{C}\) satisfy \(\mathbf{l}^{\mathsf{T}}\mathtt{C}^{*}\mathbf{l} = 0\), where \(\mathtt{C}^{*} = \operatorname{adjoint}\mathtt{C}\), or \(\mathtt{C}^{-1}\) if \(\mathtt{C}\) is invertible. Under the point transformation \(\mathbf{x}' = \mathtt{H}\mathbf{x}\), a dual conic transforms as
+            \begin{align*}
+                \mathtt{C}^{*^{\prime }}=\mathtt{HC}^{*}\mathtt{H}^{\mathsf{T}}
+            .\end{align*}
+        \item \textbf{Quadrics and dual quadrics}: A quadric is a surface in $\mathbb{P}^3$ defined by the equation
+            \[
+                \mathbf{X}^{\mathsf{T}}\mathtt{Q}\mathbf{X} = 0
+            \]
+            where $\mathtt{Q}$ is a symmetric $4 \times 4$ matrix. Often the matrix $\mathtt{Q}$ and the quadric surface it defines are not distinguished, and we will simply refer to the quadric $\mathtt{Q}$. Many of the properties of quadrics follow directly from those of conics.
+            \begin{enumerate}
+                \item[(i)] A quadric has 9 degrees of freedom. These correspond to the ten independent elements of a $4 \times 4$ symmetric matrix less one for scale.
+                \item[(ii)] Nine points in general position define a quadric.
+                \item[(iii)] If the matrix $\mathtt{Q}$ is singular, then the quadric is degenerate, and may be defined by fewer points.
+                \item[(iv)] A quadric defines a polarity between a point and a plane, in a similar manner to the polarity defined by a conic between a point and a line (section 2.8.1). The plane $\boldsymbol{\pi} = \mathtt{Q}\mathbf{X}$ is the polar plane of $\mathbf{X}$ with respect to $\mathtt{Q}$. In the case that $\mathtt{Q}$ is non-singular and $\mathbf{X}$ is outside the quadric, the polar plane is defined by the points of contact with $\mathtt{Q}$ of the cone of rays through $\mathbf{X}$ tangent to $\mathtt{Q}$. If $\mathbf{X}$ lies on $\mathtt{Q}$, then $\mathtt{Q}\mathbf{X}$ is the tangent plane to $\mathtt{Q}$ at $\mathbf{X}$.
+                \item[(v)] The intersection of a plane $\boldsymbol{\pi}$ with a quadric $\mathtt{Q}$ is a conic $\mathtt{C}$. Computing the conic can be tricky because it requires a coordinate system for the plane. Recall from (3.7) that a coordinate system for the plane can be defined by the complement space to $\boldsymbol{\pi}$ as $\mathbf{X} = \mathtt{M}\mathbf{x}$. Points on $\boldsymbol{\pi}$ are on $\mathtt{Q}$ if $\mathbf{X}^{\mathsf{T}}\mathtt{Q}\mathbf{X} = \mathbf{x}^{\mathsf{T}}\mathtt{M}^{\mathsf{T}}\mathtt{Q}\mathtt{M}\mathbf{x} = 0$. These points lie on a conic $\mathtt{C}$, since $\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x} = 0$, with $\mathtt{C} = \mathtt{M}^{\mathsf{T}}\mathtt{Q}\mathtt{M}$.
+                \item[(vi)] Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, a (point) quadric transforms as
+                    \[
+                        \mathtt{Q}' = \mathtt{H}^{-\mathsf{T}}\mathtt{Q}\mathtt{H}^{-1}.
+                    \]
+            \end{enumerate}
+            The dual of a quadric is also a quadric. Dual quadrics are equations on planes: the tangent planes $\boldsymbol{\pi}$ to the point quadric $\mathtt{Q}$ satisfy $\boldsymbol{\pi}^{\mathsf{T}}\mathtt{Q}^{*}\boldsymbol{\pi} = 0$, where $\mathtt{Q}^{*} = \operatorname{adjoint} \mathtt{Q}$, or $\mathtt{Q}^{-1}$ if $\mathtt{Q}$ is invertible. Under the point transformation $\mathbf{X}' = \mathtt{H}\mathbf{X}$, a dual quadric transforms as
+            \[
+                \mathtt{Q}^{*'} = \mathtt{H}\mathtt{Q}^{*}\mathtt{H}^{\mathsf{T}}.
+            \]
 
 
         \end{itemize}
