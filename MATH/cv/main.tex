@@ -4771,6 +4771,11 @@
                 \begin{pmatrix} X_{1} \\ X_{2} \\ X_{3} \\ X_{4} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \\ \theta^{3} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} + a_{14}\theta^{3} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} + a_{24}\theta^{3} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} + a_{34}\theta^{3} \\ a_{41} + a_{42}\theta + a_{43}\theta^{2} + a_{44}\theta^{3} \end{pmatrix}
             \]
             where $\mathtt{A}$ is a non-singular $4 \times 4$ matrix.
+        \item \textbf{Properties of a twisted cubic}: Let $\mathbf{c}$ be a non-singular twisted cubic. Then $\mathbf{c}$ is not contained within any plane of $\mathbb{P}^3$; it intersects a general plane at three distinct points. A twisted cubic has 12 degrees of freedom (counted as 15 for the matrix $\mathtt{A}$, less 3 for a 1D projectivity on the parametrization $\theta$, which leaves the curve unaltered). Requiring the curve to pass through a point $\mathbf{X}$ places two constraints on $\mathbf{c}$, since $\mathbf{X} = \mathtt{A}(1, \theta, \theta^{2}, \theta^{3})^{\mathsf{T}}$ is three independent ratios, but only two constraints once $\theta$ is eliminated. Thus, there is a unique $\mathbf{c}$ through six points in general position. Finally, all non-degenerate twisted cubics are projectively equivalent. This is clear from the definition: 
+            \begin{align*}
+                \begin{pmatrix} X_{1} \\ X_{2} \\ X_{3} \\ X_{4} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \\ \theta^{3} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} + a_{14}\theta^{3} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} + a_{24}\theta^{3} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} + a_{34}\theta^{3} \\ a_{41} + a_{42}\theta + a_{43}\theta^{2} + a_{44}\theta^{3} \end{pmatrix}
+            .\end{align*}
+            A projective transformation $\mathtt{A}^{-1}$ maps $\mathbf{c}$ to the standard form $\mathbf{c}(\theta') = (1, \theta', \theta'^{2}, \theta'^{3})^{\mathsf{T}}$, and since all twisted cubics can be mapped to this curve, it follows that all twisted cubics are projectively equivalent.
 
 
         \end{itemize}
