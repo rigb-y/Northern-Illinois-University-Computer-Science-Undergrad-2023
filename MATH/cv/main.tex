@@ -3748,11 +3748,11 @@
             \end{enumerate}
             Notice that terms 1 and 4 are identical, and terms 2 and 3 are identical:
             \begin{align*}
-                \mathrm{tr}\>(\mathtt{L}^{*}\^{\mathtt{L}})=2(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})-2(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})
+                \mathrm{tr}\>(\mathtt{L}^{*}\hat{\mathtt{L}})=2(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})-2(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})
             .\end{align*}
             Multiplying both sides by \(-\frac{1}{2}\) cancels the factor of \(2\) and flips the signs:
             \begin{align*}
-                (\mathcal{L}\mid \^{\mathcal{L}})=-\frac{1}{2}\>\mathrm{tr}\>(\mathtt{L}^{*}\^{\mathtt{L}})=(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})-(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
+                (\mathcal{L}\mid \hat{\mathcal{L}})=-\frac{1}{2}\>\mathrm{tr}\>(\mathtt{L}^{*}\hat{\mathtt{L}})=(\mathbf{P}^{\mathsf{T}}\mathbf{A})(\mathbf{Q}^{\mathsf{T}}\mathbf{B})-(\mathbf{Q}^{\mathsf{T}}\mathbf{A})(\mathbf{P}^{\mathsf{T}}\mathbf{B})
             .\end{align*}
             Finally, because \(\mathbf{A}^{\mathsf{T}}\mathbf{P} = \mathbf{P}^{\mathsf{T}}\mathbf{A}\) and \(\mathbf{A}^{\mathsf{T}}\mathbf{Q} = \mathbf{Q}^{\mathsf{T}}\mathbf{A}\), you can factor \(\mathbf{A}^{\mathsf{T}}\) out on the left and \(\mathbf{B}\) out on the right to see that this scalar expression is simply the bilinear form \(\mathbf{A}^{\mathsf{T}}\mathtt{L}^*\mathbf{B}\):
             \begin{align*}
@@ -3779,7 +3779,257 @@
                 \mathtt{Q}^{*'} = \mathtt{H}\mathtt{Q}^{*}\mathtt{H}^{\mathsf{T}}.
             \]
             The algebra of imaging a quadric is far simpler for a dual quadric than a point quadric.
-        \item \textbf{Classification of quadrics}: 
+        \item \textbf{Classification of quadrics}:  Since the matrix, $\mathtt{Q}$, representing a quadric is symmetric, it may be decomposed as $\mathtt{Q} = \mathtt{U}^{\mathsf{T}}\mathtt{D}\mathtt{U}$ where $\mathtt{U}$ is a real orthogonal matrix and $\mathtt{D}$ is a real diagonal matrix. Further, by appropriate scaling of the rows of $\mathtt{U}$, one may write $\mathtt{Q} = \mathtt{H}^{\mathsf{T}}\mathtt{D}\mathtt{H}$ where $\mathtt{D}$ is diagonal with entries equal to $0, 1$, or $-1$. We may further ensure that the zero entries of $\mathtt{D}$ appear last along the diagonal, and that the $+1$ entries appear first. Now, replacement of $\mathtt{Q} = \mathtt{H}^{\mathsf{T}}\mathtt{D}\mathtt{H}$ by $\mathtt{D}$ is equivalent to a projective transformation effected by the matrix $\mathtt{H}$ (see (3.16)). Thus, up to projective equivalence, we may assume that the quadric is represented by a matrix $\mathtt{D}$ of the given simple form.
+        \item \textbf{Signature}: The signature of a diagonal matrix $\mathtt{D}$, denoted $\sigma(\mathtt{D})$, is defined to be the number of $+1$ entries minus the number of $-1$ entries. This definition is extended to arbitrary real symmetric matrices $\mathtt{Q}$ by defining $\sigma(\mathtt{Q}) = \sigma(\mathtt{D})$ such that $\mathtt{Q} = \mathtt{H}^{\mathsf{T}}\mathtt{D}\mathtt{H}$, where $\mathtt{H}$ is a real matrix. It may be proved that the signature is well defined, being independent of the particular choice of $\mathtt{H}$. Since the matrix representing a quadric is defined only up to sign, we may assume that its signature is non-negative. Then, the projective type of a quadric is uniquely determined by its rank and signature. This will allow us to enumerate the different projective equivalence classes of quadrics.
+            \bigbreak \noindent 
+            A quadric represented by a diagonal matrix $\mathrm{diag}(d_{1}, d_{2}, d_{3}, d_{4})$ corresponds to a set of points satisfying an equation $d_{1}X^{2} + d_{2}Y^{2} + d_{3}Z^{2} + d_{4}T^{2} = 0$. One may set $T = 1$ to get an equation for the non-infinite points on the quadric.
+            \bigbreak \noindent 
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}lllXX@{}}
+                    \toprule
+                    \textbf{Rank} & $\sigma$ & \textbf{Diagonal} & \textbf{Equation} & \textbf{Realization} \\
+                    \midrule
+                    4 & 4 & $(1, 1, 1, 1)$ & $X^2 + Y^2 + Z^2 + 1 = 0$ & No real points \\[2ex]
+                      & 2 & $(1, 1, 1, -1)$ & $X^2 + Y^2 + Z^2 = 1$ & Sphere \\[2ex]
+                      & 0 & $(1, 1, -1, -1)$ & $X^2 + Y^2 = Z^2 + 1$ & Hyperboloid of one sheet \\[2ex]
+                    3 & 3 & $(1, 1, 1, 0)$ & $X^2 + Y^2 + Z^2 = 0$ & One point $(0, 0, 0, 1)^{\mathsf{T}}$ \\[2ex]
+                      & 1 & $(1, 1, -1, 0)$ & $X^2 + Y^2 = Z^2$ & Cone at the origin \\[2ex]
+                    2 & 2 & $(1, 1, 0, 0)$ & $X^2 + Y^2 = 0$ & Single line ($Z$-axis) \\[2ex]
+                      & 0 & $(1, -1, 0, 0)$ & $X^2 = Y^2$ & Two planes $X = \pm Y$ \\[2ex]
+                    1 & 1 & $(1, 0, 0, 0)$ & $X^2 = 0$ & The plane $X = 0$ \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+        \item \textbf{Ruled quadrics}: Quadrics fall into two classes – ruled and unruled quadrics. A ruled quadric is one that contains a straight line.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/33.png}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/34.png}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/35.png}
+            \bigbreak \noindent 
+            More particularly, as shown in figure 3.3, the non-degenerate ruled quadric (hyperboloid of one sheet) contains two families of straight lines called generators.
+            \bigbreak \noindent 
+            The most interesting of the quadrics are the two quadrics of rank 4. Note that these two quadrics differ even in their topological type. The quadric of signature 2 (the sphere) is (obviously enough) topologically a sphere. On the other hand, the hyperboloid of 1 sheet is not topologically equivalent (homeomorphic) to a sphere. In fact, it is topologically a torus (topologically equivalent to $S^{1} \times S^{1}$). This gives the clearest indication that they are not projectively equivalent.
+        \item \textbf{Tracing a curve}: In standard Euclidean space (\(\mathbb{R}^{2}\) or \(\mathbb{R}^{3}\)), you can describe every finite point on a 1D curve using a single continuous real number parameter \(\theta \), much like sliding a single dial along a track.
+            \bigbreak \noindent 
+            Because a curve is a 1-dimensional object, it only has one degree of freedom—you can only move forward or backward along it.
+            \bigbreak \noindent 
+            Instead of defining a curve implicitly (like \(x^2 + y^2 = 1\)), you express each coordinate as a function of the single variable \(\theta \):
+            \begin{itemize}
+                \item \textbf{In 2D (\(\mathbb{R}^{2}\)):} \(\mathbf{x}(\theta) = \big(x(\theta),\, y(\theta)\big)\)
+                \item \textbf{In 3D (\(\mathbb{R}^{3}\)):} \(\mathbf{X}(\theta) = \big(X(\theta),\, Y(\theta),\, Z(\theta)\big)\)
+            \end{itemize}
+            As you vary \(\theta \) continuously through the real numbers (\(\mathbb{R}\)), the output coordinates trace out the path of the curve.
+            \begin{itemize}
+                \item \textbf{A parabola in \(\mathbb{R}^{2}\):} Using \(\mathbf{x}(\theta) = (\theta,\, \theta^2)\), plugging in \(\theta = 0\) gives \((0,0)\), \(\theta = 1\) gives \((1,1)\), and \(\theta = -2\) gives \((-2,4)\).
+                \item \textbf{A twisted cubic in \(\mathbb{R}^{3}\):} Using \(\mathbf{X}(\theta) = (\theta,\, \theta^2,\, \theta^3)\), a single number \(\theta \) determines the exact \(X\), \(Y\), and \(Z\) coordinates simultaneously.
+            \end{itemize}
+        \item \textbf{Canonical curve}: A canonical curve is a standardized, simplest-possible coordinate representation of a geometric object.
+            \bigbreak \noindent 
+            In projective geometry, many curves that look completely different in Euclidean space (like a circle, an ellipse, a parabola, and a hyperbola) are projectively equivalent—meaning you can transform one into any other using a projective transformation (homography \(\mathtt{A}\)).
+            \bigbreak \noindent 
+            Because they are all the same object under a change of projective coordinates, mathematicians pick one cleanest, simplest representative to study. That representative is the canonical form (or canonical curve), obtained by setting the transformation matrix to the identity matrix (\(\mathtt{A} = \mathtt{I}\)):
+        \item \textbf{Rational normal curve and the Veronese embedding}: The rational normal curve of degree \(n\) is the simplest non-degenerate curve that genuinely fills an \(n\)-dimensional projective space \(\mathbb{P}^{n}\) without getting trapped in a lower-dimensional hyperplane.
+            \bigbreak \noindent 
+            A curve is a 1-dimensional object, so you need a 1-dimensional parameter space to trace it out. In projective geometry, that parameter space is the projective line \(\mathbb{P}^{1}\).
+            \bigbreak \noindent 
+            In canonical form (using homogeneous parameters \([s : t] \in \mathbb{P}^1\), or setting \(s = 1, t = \theta\)), the rational normal curve in \(\mathbb{P}^{n}\) is defined by the Veronese map of degree \(n\):
+            \begin{align*}
+                \nu _{n}:\mathbb{P}^{1}\rightarrow \mathbb{P}^{n},\qquad [s:t]\mapsto \left(\begin{matrix}s^{n}\\ s^{n-1}t\\ \vdots \\ st^{n-1}\\ t^{n}\end{matrix}\right)\quad \xrightarrow{s=1,\,t=\theta }\quad \left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \vdots \\ \theta ^{n}\end{matrix}\right)
+            .\end{align*}
+            \bigbreak \noindent 
+            Any curve in \(\mathbb{P}^{n}\) obtained by multiplying this canonical vector by an invertible \((n+1) \times (n+1)\) matrix \(\mathtt{A}\) is a rational normal curve.
+            \bigbreak \noindent 
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}llp{3.6cm}X@{}}
+                    \toprule
+                    \textbf{Dimension} & \textbf{Curve Name} & \textbf{Canonical Parametrization ($s=1, t=\theta$)} & \textbf{Defining Properties} \\
+                    \midrule
+                    $n = 1$ ($\mathbb{P}^{1}$) & Projective Line & $\begin{pmatrix} 1 & \theta \end{pmatrix}^{\mathsf{T}}$ & Degree 1; spans $\mathbb{P}^{1}$; determined by 3 points (via cross-ratio / projective basis). \\[2ex]
+                    $n = 2$ ($\mathbb{P}^{2}$) & Conic & $\begin{pmatrix} 1 & \theta & \theta^{2} \end{pmatrix}^{\mathsf{T}}$ & Degree 2; non-collinear; determined by $2 + 3 = 5$ general points. \\[2ex]
+                    $n = 3$ ($\mathbb{P}^{3}$) & Twisted Cubic & $\begin{pmatrix} 1 & \theta & \theta^{2} & \theta^{3} \end{pmatrix}^{\mathsf{T}}$ & Degree 3; non-planar; determined by $3 + 3 = 6$ general points. \\[2ex]
+                    $n = 4$ ($\mathbb{P}^{4}$) & Rational Normal Quartic & $\begin{pmatrix} 1 & \theta & \theta^{2} & \theta^{3} & \theta^{4} \end{pmatrix}^{\mathsf{T}}$ & Degree 4; not contained in any $\mathbb{P}^{3}$ hyperplane; determined by $4 + 3 = 7$ points. \\[2ex]
+                    General $n$ ($\mathbb{P}^{n}$) & Rational Normal Curve & $\begin{pmatrix} 1 & \theta & \cdots & \theta^{n} \end{pmatrix}^{\mathsf{T}}$ & Degree $n$; spans $\mathbb{P}^{n}$; determined by $n + 3$ points in general position. \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+            \bigbreak \noindent 
+            In standard Euclidean coordinates, you trace a curve with a single real number \(\theta \in \mathbb{R}\). However, \(\mathbb{R}\) is missing a point at infinity (\(\theta \to \infty\)). To include infinity cleanly without dividing by zero, we upgrade \(\theta \) to homogeneous coordinates \([s : t]\), where \((s, t) \neq (0, 0)\) and \([s : t] = [\lambda s : \lambda t]\) for any non-zero scalar \(\lambda \).
+            \bigbreak \noindent 
+            Whenever \(s \neq 0\), we can divide both coordinates by \(s\):
+            \begin{align*}
+                [s:t]=\left[1:\frac{t}{s}\right]
+            .\end{align*}
+            Setting \(\theta = \frac{t}{s}\) (or equivalently \(s = 1, t = \theta\)) recovers the familiar single parameter \(\theta \in \mathbb{R}\).
+            \bigbreak \noindent 
+            When \(s = 0\), we get \([0 : 1]\), which represents the single point at infinity (\(\theta = \infty\)).
+            \bigbreak \noindent 
+            The target space \(\mathbb{P}^{n}\) is \(n\)-dimensional projective space. Every point in \(\mathbb{P}^{n}\) is represented by a column vector of \(n + 1\) homogeneous coordinates:
+            \begin{align*}
+                \mathbf{X}=\left(\begin{matrix}X_{0}\\ X_{1}\\ \vdots \\ X_{n}\end{matrix}\right)\in \mathbb{P}^{n}
+            .\end{align*}
+            Again, scaling the entire vector by any non-zero constant \(\lambda \) gives the exact same point in \(\mathbb{P}^{n}\).
+            \bigbreak \noindent 
+            The symbol \(\nu_n : \mathbb{P}^1 \to \mathbb{P}^n\) defines a function named \(\nu _{n}\) (the degree-\(n\) Veronese embedding) that takes a point \([s : t]\) on the 1D projective line and maps it into \(n\)-dimensional projective space \(\mathbb{P}^{n}\).
+            \bigbreak \noindent 
+            To map \([s : t]\) into \(\mathbb{P}^{n}\), we need \(n + 1\) output coordinates. We construct them by listing every possible monomial of total degree \(n\) made from \(s\) and \(t\):
+            \begin{align*}
+                \nu _{n}([s:t])=\left(\begin{matrix}s^{n}\\ s^{n-1}t\\ s^{n-2}t^{2}\\ \vdots \\ st^{n-1}\\ t^{n}\end{matrix}\right)
+            .\end{align*}
+            In every single entry, the exponents of \(s\) and \(t\) add up to \(n\) (e.g., \((n-1) + 1 = n\)). Why does this matter? Because if you scale the input \([s : t]\) by \(\lambda \), every single entry scales by \(\lambda ^{n}\):
+            \begin{align*}
+                \nu _{n}([\lambda s:\lambda t])=\left(\begin{matrix}\lambda ^{n}s^{n}\\ \lambda ^{n}s^{n-1}t\\ \vdots \\ \lambda ^{n}t^{n}\end{matrix}\right)=\lambda ^{n}\left(\begin{matrix}s^{n}\\ s^{n-1}t\\ \vdots \\ t^{n}\end{matrix}\right)
+            .\end{align*}
+            In \(\mathbb{P}^{n}\), multiplying a vector by \(\lambda ^{n}\) leaves the projective point unchanged. If the rows had different degrees, scaling the input would distort the output point and break the map.
+            \bigbreak \noindent 
+            For every finite point (\(s \neq 0\)), we plug in \(s = 1\) and \(t = \theta\):
+            \begin{align*}
+                \left(\begin{matrix}1^{n}\\ 1^{n-1}\theta \\ 1^{n-2}\theta ^{2}\\ \vdots \\ 1\cdot \theta ^{n-1}\\ \theta ^{n}\end{matrix}\right)=\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \vdots \\ \theta ^{n-1}\\ \theta ^{n}\end{matrix}\right)
+            .\end{align*}
+            And for the one missing point at infinity \([s : t] = [0 : 1]\), plugging \(s = 0, t = 1\) into the homogeneous formula smoothly produces \(\left(\begin{matrix}0&0&\cdots &0&1\end{matrix}\right)^{T}\), closing the curve into a complete loop in \(\mathbb{P}^{n}\).
+            \bigbreak \noindent 
+            The vector \(\left(\begin{matrix}1&\theta &\theta ^{2}&\cdots &\theta ^{n}\end{matrix}\right)^{T}\) is only one specific curve sitting in a fixed orientation inside \(\mathbb{P}^{n}\) (the canonical curve). To get all rational normal curves in \(\mathbb{P}^{n}\), we apply a general projective transformation:
+            \begin{align*}
+                \mathbf{X}(\theta )=\mathtt{A}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \vdots \\ \theta ^{n}\end{matrix}\right)
+            .\end{align*}
+            where \(\mathtt{A}\) is an \((n + 1) \times (n + 1)\) matrix.
+            \bigbreak \noindent 
+            Veronese map \(\nu_2 : \mathbb{P}^1 \to \mathbb{P}^2\):
+            \begin{align*}
+                [s:t]\mapsto \left(\begin{matrix}s^{2}\\ st\\ t^{2}\end{matrix}\right)\xrightarrow{s=1,\,t=\theta }\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\end{matrix}\right)
+            .\end{align*}
+            In Euclidean coordinates \((x, y) = (\theta, \theta^2)\), this is the standard parabola \(y = x^2\).
+
+        \item \textbf{Twisted cubics}: The twisted cubic may be considered to be a 3-dimensional analogue of a 2D conic (although in other ways it is a quadric surface which is the 3-dimensional analogue of a 2D conic.)
+            \bigbreak \noindent 
+            A conic in the 2-dimensional projective plane may be described as a parametrized curve given by the equation
+            \[
+                \begin{pmatrix} x_{1} \\ x_{2} \\ x_{3} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} \end{pmatrix}
+            \]
+            where $\mathtt{A}$ is a non-singular $3 \times 3$ matrix. In an analogous manner, a twisted cubic is defined to be a curve in $\mathbb{P}^3$ given in parametric form as
+            \[
+                \begin{pmatrix} X_{1} \\ X_{2} \\ X_{3} \\ X_{4} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \\ \theta^{3} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} + a_{14}\theta^{3} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} + a_{24}\theta^{3} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} + a_{34}\theta^{3} \\ a_{41} + a_{42}\theta + a_{43}\theta^{2} + a_{44}\theta^{3} \end{pmatrix}
+            \]
+            where $\mathtt{A}$ is a non-singular $4 \times 4$ matrix.
+            \bigbreak \noindent 
+            A 2D conic generalizes to 3D in two different ways depending on what property you want to preserve:
+            \begin{itemize}
+                \item \textbf{By implicit equation (degree 2):} In \(\mathbb{P}^{2}\), a conic is defined by a quadratic polynomial \(\mathbf{x}^T \mathtt{C} \mathbf{x} = 0\) (a 1D curve). Raising the dimension to \(\mathbb{P}^{3}\) while keeping the equation quadratic (\(\mathbf{X}^T \mathtt{Q} \mathbf{X} = 0\)) produces a 2D quadric surface (like a sphere or hyperboloid), not a curve.
+                \item \textbf{By parametric curve (rational normal curve):} If you want a 1D curve in \(\mathbb{P}^{3}\) that cannot be flattened onto a single plane, a degree-2 parametrization isn't enough (a degree-2 parametric curve in 3D always lies inside a single plane). You must raise the polynomial degree to 3. This makes the twisted cubic the 3D member of the rational normal curve family (degree \(n\) in \(\mathbb{P}^{n}\)).
+            \end{itemize}
+            In both equations, the expression splits into two parts: a canonical curve and a projective transformation \(\mathtt{A}\).
+            \bigbreak \noindent 
+            A twisted cubic does not fill \(\mathbb{P}^{3}\); it is a 1-dimensional curve embedded inside 3-dimensional projective space
+            \bigbreak \noindent 
+            A twisted cubic is the image of the projective line \(\mathbb{P}^{1}\) under the degree-3 Veronese map \([s : t] \mapsto [s^3 : s^2t : st^2 : t^3]\). Because it is parametrized by a single ratio θ = t/s, it has only 1 degree of freedom (codimension 2 in \(\mathbb{P}^{3}\)), meaning it is a thin, 1D "wire" twisting through 3D space—just like a circle is a 1D curve sitting inside a 2D plane
+            \bigbreak \noindent 
+            While the curve itself doesn't fill \(\mathbb{P}^{3}\), it is non-degenerate (skew)—meaning it does not lie inside any single plane \(\mathbb{P}^{2}\). In fact, any four distinct points on a twisted cubic are linearly independent and span all of \(\mathbb{P}^{3}\)
+        \item \textbf{Properties of a twisted cubic}: Let $\mathbf{c}$ be a non-singular twisted cubic. Then $\mathbf{c}$ is not contained within any plane of $\mathbb{P}^3$; it intersects a general plane at three distinct points. A twisted cubic has 12 degrees of freedom (counted as 15 for the matrix $\mathtt{A}$, less 3 for a 1D projectivity on the parametrization $\theta$, which leaves the curve unaltered). Requiring the curve to pass through a point $\mathbf{X}$ places two constraints on $\mathbf{c}$, since $\mathbf{X} = \mathtt{A}(1, \theta, \theta^{2}, \theta^{3})^{\mathsf{T}}$ is three independent ratios, but only two constraints once $\theta$ is eliminated. Thus, there is a unique $\mathbf{c}$ through six points in general position. Finally, all non-degenerate twisted cubics are projectively equivalent. This is clear from the definition: 
+            \begin{align*}
+                \begin{pmatrix} X_{1} \\ X_{2} \\ X_{3} \\ X_{4} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \\ \theta^{3} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} + a_{14}\theta^{3} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} + a_{24}\theta^{3} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} + a_{34}\theta^{3} \\ a_{41} + a_{42}\theta + a_{43}\theta^{2} + a_{44}\theta^{3} \end{pmatrix}
+            .\end{align*}
+            A projective transformation $\mathtt{A}^{-1}$ maps $\mathbf{c}$ to the standard form $\mathbf{c}(\theta') = (1, \theta', \theta'^{2}, \theta'^{3})^{\mathsf{T}}$, and since all twisted cubics can be mapped to this curve, it follows that all twisted cubics are projectively equivalent.
+            \bigbreak \noindent 
+            A plane in \(\mathbb{P}^{3}\) is defined by a homogeneous vector \(\boldsymbol{\pi} = (\pi_1, \pi_2, \pi_3, \pi_4)^{\mathsf{T}}\). Any point \(\mathbf{X}(\theta)\) on the curve lies on the plane if \(\boldsymbol{\pi}^{\mathsf{T}} \mathbf{X}(\theta) = 0\). Substituting the curve's definition gives:
+            \begin{align*}
+                \mathbfit{\pi }^{\mathsf{T}}\mathtt{A}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)=c_{0}+c_{1}\theta +c_{2}\theta ^{2}+c_{3}\theta ^{3}=0
+            .\end{align*}
+            Because \(\mathtt{A}\) is a non-singular \(4 \times 4\) matrix and \(\boldsymbol{\pi} \neq \mathbf{0}\), the row vector \(\mathbf{c}^{\mathsf{T}} = \boldsymbol{\pi}^{\mathsf{T}} \mathtt{A}\) cannot be the zero vector. Thus, the cubic polynomial cannot vanish identically for all \(\theta \), meaning the curve never lies inside a plane.
+            \bigbreak \noindent 
+            By the Fundamental Theorem of Algebra (working over \(\mathbb{C}\), or in general position over \(\mathbb{R}\)), a non-zero degree-3 polynomial has 3 roots. Each root \(\theta _{i}\) corresponds to a distinct intersection point where the curve pierces the plane. (In \(\mathbb{R}\mathbb{P}^3\), a plane intersects it in either 3 real points, or 1 real point and 2 complex conjugate points).
+            \bigbreak \noindent 
+            \(\mathtt{A}\) is a \(4 \times 4\) matrix (\(16\) entries), defined up to an overall non-zero scale factor (\(16 - 1 = 15\) DoF).
+            \bigbreak \noindent 
+             The parameter \(\theta \) is actually an inhomogeneous coordinate on the projective line \(\mathbb{P}^{1}\) (where \((s, t)^{\mathsf{T}}\) maps to \(\theta = t/s\)). If you apply a 1D projective transformation (a Möbius transformation) to \(\theta \):
+             \begin{align*}
+                 \theta \mapsto \~{\theta }=\frac{\alpha \theta +\beta }{\gamma \theta +\delta }
+             .\end{align*}
+             you trace out the exact same geometric set of points in \(\mathbb{P}^{3}\), just at different "speeds" or starting positions. A \(2 \times 2\) homogeneous matrix has \(4 - 1 = 3\) DoF.
+             \bigbreak \noindent 
+             A point \(\mathbf{X} \in \mathbb{P}^3\) has \(3\) degrees of freedom (4 coordinates up to scale, i.e., 3 independent ratios). Setting \(\mathbf{X} \sim \mathtt{A}(1, \theta, \theta^2, \theta^3)^{\mathsf{T}}\) gives \(3\) scalar equations. However, we also introduced \(1\) unknown parameter \(\theta \) for that specific point. Eliminating \(\theta \) leaves \(3 - 1 = 2\) algebraic constraints on the curve's parameters.
+             \bigbreak \noindent 
+             Since the curve has \(12\) DoF and each point provides \(2\) constraints, \(12 \div 2 = 6\) points in general position (no four coplanar) uniquely determine the curve. (Compare this to a 2D conic: \(5\) DoF, \(1\) constraint per point \(\implies 5\) points).
+             \bigbreak \noindent 
+             In \(\mathbb{P}^{3}\), "general position" for a set of points means that no subset of points satisfies a lower-dimensional linear dependency than is forced by the dimension of the space.
+             \bigbreak \noindent 
+             Specifically, in a \(3\)-dimensional projective space \(\mathbb{P}^{3}\):
+             \begin{itemize}
+                 \item Any \(2\) points lie on a line (\(1\text{D}\)).
+                 \item Any \(3\) points lie on a plane (\(2\text{D}\)).
+                 \item Any \(4\) points are the maximum number of points that can be linearly independent in \(\mathbb{R}^{4}\) (which corresponds to \(\mathbb{P}^{3}\)).
+             \end{itemize}
+             Forcing \(4\) points onto the same plane is the first non-trivial linear degeneracy possible in \(3\text{D}\) space.
+             \bigbreak \noindent 
+             Let the given 3D point have homogeneous coordinates \(\mathbf{X} = (X_1, X_2, X_3, X_4)^{\mathsf{T}}\), and let the right-hand side vector be \(\mathbf{Y}(\theta) = \mathtt{A}(1, \theta, \theta^2, \theta^3)^{\mathsf{T}} = (Y_1(\theta), Y_2(\theta), Y_3(\theta), Y_4(\theta))^{\mathsf{T}}\).
+             \bigbreak \noindent 
+             In projective space \(\mathbb{P}^{3}\), the symbol \(\sim \) means equality up to an unknown non-zero scale factor \(\lambda \):
+             \begin{align*}
+                 \left(\begin{matrix}X_{1}\\ X_{2}\\ X_{3}\\ X_{4}\end{matrix}\right)=\lambda \left(\begin{matrix}Y_{1}(\theta )\\ Y_{2}(\theta )\\ Y_{3}(\theta )\\ Y_{4}(\theta )\end{matrix}\right)
+             .\end{align*}
+             This gives \(4\) component equations, but because \(\lambda \) is an arbitrary unknown scale factor, we eliminate \(\lambda \) by taking ratios (assuming \(X_4 \neq 0\)):
+             \begin{align*}
+                 \frac{X_{1}}{X_{4}}=\frac{Y_{1}(\theta )}{Y_{4}(\theta )},\qquad \frac{X_{2}}{X_{4}}=\frac{Y_{2}(\theta )}{Y_{4}(\theta )},\qquad \frac{X_{3}}{X_{4}}=\frac{Y_{3}(\theta )}{Y_{4}(\theta )}
+             .\end{align*}
+             Cross-multiplying gives \(3\) independent scalar polynomial equations in \(\theta \) and the entries \(a_{ij}\) of \(\mathtt{A}\):
+             \begin{enumerate}
+                 \item \(X_1 Y_4(\theta) - X_4 Y_1(\theta) = 0\)
+                 \item \(X_2 Y_4(\theta) - X_4 Y_2(\theta) = 0\)
+                 \item \(X_3 Y_4(\theta) - X_4 Y_3(\theta) = 0\)
+             \end{enumerate}
+             Look at the unknowns in those \(3\) equations:
+             \begin{itemize}
+                 \item The entries \(a_{ij}\) of \(\mathtt{A}\) (which define the curve itself).
+                 \item The scalar \(\theta \) (the specific "time" or parameter value at which the curve hits \(\mathbf{X}\)).
+             \end{itemize}
+             The problem only asks for the curve to pass through \(\mathbf{X}\) eventually—it does not specify which \(\theta \) value corresponds to \(\mathbf{X}\). Therefore, \(\theta \) is an extra unknown specific to that single point.
+             \bigbreak \noindent 
+             Suppose you use 1 of the 3 equations (say, \(X_3 Y_4(\theta) - X_4 Y_3(\theta) = 0\)) to solve for \(\theta \) in terms of the matrix entries \(a_{ij}\) and the point coordinates \(\mathbf{X}\):
+             \begin{align*}
+                 \theta =g(\mathtt{A},\mathbf{X})
+             .\end{align*}
+             Once \(\theta \) is determined by that first equation, you plug that expression for \(\theta \) into the remaining 2 equations:
+             \bigbreak \noindent 
+             By definition, any non-degenerate twisted cubic \(\mathbf{c}\) is generated by applying some invertible \(4 \times 4\) matrix \(\mathtt{A}\) to the parameter vector:
+             \begin{align*}
+                 \mathbf{X}(\theta )=\mathtt{A}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)
+             .\end{align*}
+             Because \(\mathbf{c}\) is non-degenerate, \(\mathtt{A}\) is guaranteed to be non-singular, meaning its inverse \(\mathtt{A}^{-1}\) exists and is itself a valid \(4 \times 4\) projective transformation of \(\mathbb{P}^{3}\).
+             \bigbreak \noindent 
+             If you apply \(\mathtt{H} = \mathtt{A}^{-1}\) to every point \(\mathbf{X}(\theta)\) on the curve, the matrices cancel out:
+             \begin{align*}
+                 \mathbf{X}^{\prime }(\theta )=\mathtt{A}^{-1}\mathbf{X}(\theta )=\mathtt{A}^{-1}\mathtt{A}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)=\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)
+             .\end{align*}
+             This target curve \(\mathbf{c}_0(\theta) = (1, \theta, \theta^2, \theta^3)^{\mathsf{T}}\) is the standard (or canonical) twisted cubic. So \(\mathtt{A}^{-1}\) simply "undoes" the coordinate distortion introduced by \(\mathtt{A}\).
+             \bigbreak \noindent 
+             Suppose you have any two non-degenerate twisted cubics:
+             \begin{itemize}
+                 \item Curve \(\mathbf{c}_{1}\), defined by matrix \(\mathtt{A}_{1}\)
+                 \item Curve \(\mathbf{c}_{2}\), defined by matrix \(\mathtt{A}_{2}\)
+             \end{itemize}
+             You can map \(\mathbf{c}_{1}\) onto \(\mathbf{c}_{2}\) in two steps via the standard curve \(\mathbf{c}_{0}\):
+             \begin{enumerate}
+                 \item Apply \(\mathtt{A}_{1}^{-1}\) to map \(\mathbf{c}_1 \longrightarrow \mathbf{c}_0\).
+                 \item Apply \(\mathtt{A}_{2}\) to map \(\mathbf{c}_0 \longrightarrow \mathbf{c}_2\).
+             \end{enumerate}
+             Combining these into a single projective transformation \(\mathtt{H} = \mathtt{A}_2 \mathtt{A}_1^{-1}\) maps \(\mathbf{c}_{1}\) directly onto \(\mathbf{c}_{2}\):
+             \begin{align*}
+                 \mathtt{H}\,\mathbf{c}_{1}(\theta )=\left(\mathtt{A}_{2}\mathtt{A}_{1}^{-1}\right)\mathtt{A}_{1}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)=\mathtt{A}_{2}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)=\mathbf{c}_{2}(\theta )
+             .\end{align*}
+             Because such an \(\mathtt{H}\) always exists for any pair of non-singular matrices \(\mathtt{A}_{1}\) and \(\mathtt{A}_{2}\), all non-degenerate twisted cubics belong to a single projective equivalence class.
+             \bigbreak \noindent 
+             \fig{.4}{./figures/36.png}
+
+
+
+
+
+
+
+
+
+
+
 
 
     \end{itemize}
@@ -3787,6 +4037,109 @@
     \pagebreak 
     \unsect{Part 0 Results and Definitions}
     \begin{itemize}
+        \item \textbf{Riemann sphere and M\"obius transformations}: A M\"obius transformation is simply the projective linear transformation of the complex projective line \(\mathbb{CP}^{1}\) (the Riemann sphere), written in inhomogeneous coordinates as \(f(z) = \frac{az+b}{cz+d}\) with \(ad - bc \neq 0\).
+            \bigbreak \noindent 
+            Represent a point on \(\mathbb{CP}^{1}\) in homogeneous coordinates as \([x_0 : x_1]\), with affine coordinate \(z = x_0 / x_1\) (and \([1:0] \leftrightarrow \infty\)). An invertible matrix \(A \in \operatorname{GL}(2,\mathbb{C})\) acts linearly on \(\mathbb{C}^{2}\), descending to a well-defined map on lines through the origin:
+            \begin{align*}
+                \left(\begin{matrix}x_{0}^{\prime }\\ x_{1}^{\prime }\end{matrix}\right)=\left(\begin{matrix}a&b\\ c&d\end{matrix}\right)\left(\begin{matrix}x_{0}\\ x_{1}\end{matrix}\right),\qquad ad-bc\ne 0
+            .\end{align*}
+            Dehomogenizing gives the rational map
+            \begin{align*}
+                f(z)=\frac{az+b}{cz+d},\qquad f(-d/c)=\infty ,\quad f(\infty )=a/c
+            .\end{align*}
+        \item \textbf{Fixing projective frames}: You need $n+1$ linearly independent points (forming a basis of the underlying vector space \(\mathbb{K}^{n+1}\)), plus one extra "unit" point—making $n+2$ points in general position—to uniquely fix a projective coordinate system (projective frame) for \(\mathbb{P}^{n}\).
+        \item \textbf{Spanning vs fixing}: Spanning means every point in \(\mathbb{P}^{n}\) can be reached as a linear combination of your chosen basis vectors, while fixing means locking down the relative scales of those vectors so every point gets a single, unambiguous homogeneous coordinate.
+            \bigbreak \noindent 
+            In an ordinary vector space \(\mathbb{K}^{n+1}\), picking n+1 linearly independent vectors immediately fixes a coordinate system because each vector has a fixed length and direction. In projective space \(\mathbb{P}^{n}\), a point is an entire 1D line through the origin in \(\mathbb{K}^{n+1}\), so picking a point doesn't pick a specific vector—it only picks a direction, leaving its length completely arbitrary.
+            \bigbreak \noindent 
+            Suppose you pick $n+1$ points \(\mathbf{p}_0, \mathbf{p}_1, \dots, \mathbf{p}_n \in \mathbb{P}^n\) that do not all lie on the same hyperplane.
+            \begin{itemize}
+                \item If you choose any non-zero representative vectors \(\mathbf{v}_0, \dots, \mathbf{v}_n\) for these points, they form a basis of \(\mathbb{K}^{n+1}\).
+                \item Because they form a basis, every point \(\mathbf{x} \in \mathbb{P}^n\) has a representative vector \(\mathbf{X}\) that can be written as:
+                    \begin{align*}
+                        \mathbf{X}=c_{0}\mathbf{v}_{0}+c_{1}\mathbf{v}_{1}+\dots +c_{n}\mathbf{v}_{n}
+                    .\end{align*}
+            \end{itemize}
+            Someone else could pick the exact same geometric points \(\mathbf{p}_{i}\), but represent them with scaled vectors \(\tilde{\mathbf{v}}_i = \lambda_i \mathbf{v}_i\) (with different \(\lambda _{i}\) for each point). For the same point \(\mathbf{x}\), the new coordinates become:
+            \begin{align*}
+                \left[\frac{c_{0}}{\lambda _{0}}:\frac{c_{1}}{\lambda _{1}}:\dots :\frac{c_{n}}{\lambda _{n}}\right]
+            .\end{align*}
+            Unless all \(\lambda _{i}\) are equal, \([c_0 : \dots : c_n]\) and \([c_0/\lambda_0 : \dots : c_n/\lambda_n]\) are different points in \(\mathbb{P}^{n}\). Knowing the n+1 reference points isn't enough to assign coordinates because their relative weights are uncalibrated.
+            \bigbreak \noindent 
+            To calibrate those relative scales \(\lambda_0, \dots, \lambda_n\), you introduce one more point \(\mathbf{u} \in \mathbb{P}^n\)—called the unit point—which does not lie on any hyperplane spanned by n of your first $n+1$ points.
+            \bigbreak \noindent 
+            Pick any representative vector \(\mathbf{U}\) for the unit point \(\mathbf{u}\). Because \(\mathbf{v}_0, \dots, \mathbf{v}_n\) span \(\mathbb{K}^{n+1}\), \(\mathbf{U}\) has a unique expansion:
+            \begin{align*}
+                \mathbf{U}=\mu _{0}\mathbf{v}_{0}+\mu _{1}\mathbf{v}_{1}+\dots +\mu _{n}\mathbf{v}_{n}
+            .\end{align*}
+            Because \(\mathbf{u}\) isn't on any of the coordinate hyperplanes, none of the coefficients \(\mu _{i}\) are zero.
+            \bigbreak \noindent 
+            Now, absorb each \(\mu _{i}\) into its corresponding basis vector by defining \(\mathbf{e}_i = \mu_i \mathbf{v}_i\). In this rescaled basis, the unit point becomes:
+            \begin{align*}
+                \mathbf{U}=1\mathbf{e}_{0}+1\mathbf{e}_{1}+\dots +1\mathbf{e}_{n}\implies \mathbf{u}=[1:1:\dots :1]
+            .\end{align*}
+            Once \(\mathbf{u}\) is forced to have equal coordinates \([1 : 1 : \dots : 1]\), the individual scales of \(\mathbf{e}_0, \dots, \mathbf{e}_n\) are locked together. You can still multiply all of them by a single shared scalar \(\alpha \) (which replaces \(\mathbf{U}\) with \(\alpha \mathbf{U}\)), but you can no longer scale one basis vector independently of the others. Every point in \(\mathbb{P}^{n}\) now has a unique homogeneous coordinate.
+            \bigbreak \noindent 
+            In the projective plane \(\mathbb{P}^{2}\), a projective frame needs 4 points (no 3 collinear):
+            \begin{enumerate}
+                \item The 3 spanning vertices (\(\mathbf{p}_0, \mathbf{p}_1, \mathbf{p}_2\)): These form a reference triangle and get assigned \([1:0:0]\), \([0:1:0]\), and \([0:0:1]\). They define the three coordinate axes (sides of the triangle), but leave the "tick marks" along each axis unscaled.
+                \item The 4th unit point (\(\mathbf{u}\)): Placed anywhere off the three sides of the triangle and assigned \([1:1:1]\). Geometrically, drawing lines from each vertex through \(\mathbf{u}\) to the opposite side marks the "unit" calibration point (\([0:1:1]\), \([1:0:1]\), \([1:1:0]\)) on every side, locking down the coordinate grid across the entire plane.
+            \end{enumerate}
+            Suppose you pick three reference points \(\mathbf{p}_0, \mathbf{p}_1, \mathbf{p}_2\) to be your coordinate corners \([1:0:0]\), \([0:1:0]\), and \([0:0:1]\).
+            \bigbreak \noindent 
+            Because projective points don't have fixed lengths, you might pick these three vectors to represent your corners:
+            \begin{align*}
+                \mathbf{v}_{0}=\left(\begin{matrix}1\\ 0\\ 0\end{matrix}\right),\quad \mathbf{v}_{1}=\left(\begin{matrix}0\\ 1\\ 0\end{matrix}\right),\quad \mathbf{v}_{2}=\left(\begin{matrix}0\\ 0\\ 1\end{matrix}\right)
+            .\end{align*}
+            Now suppose a mystery point \(\mathbf{x}\) has the vector \(\mathbf{X} = \begin{pmatrix} 2 \\ 6 \\ 10 \end{pmatrix}\). Using your vectors, you write:
+            \begin{align*}
+                \mathbf{X}=2\mathbf{v}_{0}+6\mathbf{v}_{1}+10\mathbf{v}_{2}\implies \mathbf{x}=[2:6:10]=[1:3:5]
+            .\end{align*}
+            Your friend picks the exact same three geometric points \(\mathbf{p}_0, \mathbf{p}_1, \mathbf{p}_2\), which is completely legal in projective geometry because scaling a vector doesn't change the projective point:
+            \begin{align*}
+                \tilde{\mathbf{v}}_{0}=\left(\begin{matrix}2\\ 0\\ 0\end{matrix}\right),\quad \tilde{\mathbf{v}}_{1}=\left(\begin{matrix}0\\ 3\\ 0\end{matrix}\right),\quad \tilde{\mathbf{v}}_{2}=\left(\begin{matrix}0\\ 0\\ 10\end{matrix}\right)
+            .\end{align*}
+            When your friend writes the exact same mystery point \(\mathbf{X} = \begin{pmatrix} 2 \\ 6 \\ 10 \end{pmatrix}\) in their basis, they get:
+            \begin{align*}
+                \mathbf{X}=1\tilde{\mathbf{v}}_{0}+2\tilde{\mathbf{v}}_{1}+1\tilde{\mathbf{v}}_{2}\implies \mathbf{x}=[1:2:1]
+            .\end{align*}
+            Notice that \([1 : 3 : 5]\) and \([1 : 2 : 1]\) are not scalar multiples of each other! You and your friend disagree on the coordinates of \(\mathbf{x}\) because your basis vectors had different hidden lengths (\(\lambda_0=2, \lambda_1=3, \lambda_2=10\)).
+            \bigbreak \noindent 
+            To stop this disagreement, you both agree on a 4th point \(\mathbf{u}\) (the unit point) and agree that in the final coordinate system, \(\mathbf{u}\) must have coordinates \([1 : 1 : 1]\).
+            \bigbreak \noindent 
+            Suppose the unit point \(\mathbf{u}\) is represented by the vector \(\mathbf{U} = \begin{pmatrix} 4 \\ 12 \\ 20 \end{pmatrix}\).
+            \begin{align*}
+                \mathbf{U}=4\mathbf{v}_{0}+12\mathbf{v}_{1}+20\mathbf{v}_{2}
+            .\end{align*}
+            If $\mu_0$ were $0$, then $\mathbf{U} = 0\mathbf{v}_0 + 12\mathbf{v}_1 + 20\mathbf{v}_2$, which means $\mathbf{u}$ would lie directly on the line connecting $\mathbf{p}_1$ and $\mathbf{p}_2$. That's why we require $\mathbf{u}$ not to lie on any line/hyperplane formed by your reference points---it guarantees $\mu_0, \mu_1, \mu_2$ are all non-zero so we can divide/multiply by them safely.
+            \bigbreak \noindent 
+            Instead of using \(\mathbf{v}_0, \mathbf{v}_1, \mathbf{v}_2\), you rescale each basis vector by its coefficient from \(\mathbf{U}\):
+            \[
+                \mathbf{e}_{0} = 4\mathbf{v}_{0} = \begin{pmatrix} 4 \\ 0 \\ 0 \end{pmatrix}, \quad 
+                \mathbf{e}_{1} = 12\mathbf{v}_{1} = \begin{pmatrix} 0 \\ 12 \\ 0 \end{pmatrix}, \quad 
+                \mathbf{e}_{2} = 20\mathbf{v}_{2} = \begin{pmatrix} 0 \\ 0 \\ 20 \end{pmatrix}
+            \]
+            Look what happens when you write \(\mathbf{U}\) using \(\mathbf{e}_0, \mathbf{e}_1, \mathbf{e}_2\):
+            \[
+                \mathbf{U} = 1\mathbf{e}_{0} + 1\mathbf{e}_{1} + 1\mathbf{e}_{2} \implies \mathbf{u} = [1 : 1 : 1]
+            \]
+            What happens if your friend starts with their differently scaled vectors
+            $(\tilde{\mathbf{v}}_0, \tilde{\mathbf{v}}_1, \tilde{\mathbf{v}}_2)$ and does the
+            exact same calibration using
+            \[
+                \mathbf{U} = \begin{pmatrix} 4 \\ 12 \\ 20 \end{pmatrix}?
+            \]
+            Your friend expands $\mathbf{U}$ in their basis:
+            \[
+                \mathbf{U} = 2\tilde{\mathbf{v}}_0 + 4\tilde{\mathbf{v}}_1 + 2\tilde{\mathbf{v}}_2.
+            \]
+            They absorb their coefficients $(2, 4, 2)$ into their basis vectors:
+            \[
+                \tilde{\mathbf{e}}_0 = 2\tilde{\mathbf{v}}_0 = \begin{pmatrix} 4 \\ 0 \\ 0 \end{pmatrix}, \quad
+                \tilde{\mathbf{e}}_1 = 4\tilde{\mathbf{v}}_1 = \begin{pmatrix} 0 \\ 12 \\ 0 \end{pmatrix}, \quad
+                \tilde{\mathbf{e}}_2 = 2\tilde{\mathbf{v}}_2 = \begin{pmatrix} 0 \\ 0 \\ 20 \end{pmatrix}.
+            \]
+            They end up with the exact same basis vectors $\mathbf{e}_0, \mathbf{e}_1, \mathbf{e}_2$ as you!
         \item \textbf{Dimension relationship}: An \(n\)-dimensional projective space \(\mathbb{P}^{n}\) is constructed from an \((n+1)\)-dimensional real vector space \(\mathbb{R}^{n+1}\), meaning the vector space always has one more dimension than the projective space.
             \begin{itemize}
                 \item \textbf{Collapsing one dimension:} Because scaling a vector by \(\lambda \) does not change the projective point it represents, you lose 1 degree of freedom (the distance along the ray from the origin).
@@ -4357,6 +4710,67 @@
             \[
                 \mathtt{Q}^{*'} = \mathtt{H}\mathtt{Q}^{*}\mathtt{H}^{\mathsf{T}}.
             \]
+        \item \textbf{Classification of quadrics}:  Since the matrix, $\mathtt{Q}$, representing a quadric is symmetric, it may be decomposed as $\mathtt{Q} = \mathtt{U}^{\mathsf{T}}\mathtt{D}\mathtt{U}$ where $\mathtt{U}$ is a real orthogonal matrix and $\mathtt{D}$ is a real diagonal matrix. Further, by appropriate scaling of the rows of $\mathtt{U}$, one may write $\mathtt{Q} = \mathtt{H}^{\mathsf{T}}\mathtt{D}\mathtt{H}$ where $\mathtt{D}$ is diagonal with entries equal to $0, 1$, or $-1$. We may further ensure that the zero entries of $\mathtt{D}$ appear last along the diagonal, and that the $+1$ entries appear first. Now, replacement of $\mathtt{Q} = \mathtt{H}^{\mathsf{T}}\mathtt{D}\mathtt{H}$ by $\mathtt{D}$ is equivalent to a projective transformation effected by the matrix $\mathtt{H}$ (see (3.16)). Thus, up to projective equivalence, we may assume that the quadric is represented by a matrix $\mathtt{D}$ of the given simple form.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/33.png}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/34.png}
+            \bigbreak \noindent 
+            \fig{.4}{./figures/35.png}
+        \item \textbf{Signature}: The signature of a diagonal matrix $\mathtt{D}$, denoted $\sigma(\mathtt{D})$, is defined to be the number of $+1$ entries minus the number of $-1$ entries. This definition is extended to arbitrary real symmetric matrices $\mathtt{Q}$ by defining $\sigma(\mathtt{Q}) = \sigma(\mathtt{D})$ such that $\mathtt{Q} = \mathtt{H}^{\mathsf{T}}\mathtt{D}\mathtt{H}$, where $\mathtt{H}$ is a real matrix. It may be proved that the signature is well defined, being independent of the particular choice of $\mathtt{H}$. Since the matrix representing a quadric is defined only up to sign, we may assume that its signature is non-negative. Then, the projective type of a quadric is uniquely determined by its rank and signature. This will allow us to enumerate the different projective equivalence classes of quadrics.
+        \item \textbf{Quadric classification}:             
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}lllXX@{}}
+                    \toprule
+                    \textbf{Rank} & $\sigma$ & \textbf{Diagonal} & \textbf{Equation} & \textbf{Realization} \\
+                    \midrule
+                    4 & 4 & $(1, 1, 1, 1)$ & $X^2 + Y^2 + Z^2 + 1 = 0$ & No real points \\[2ex]
+                      & 2 & $(1, 1, 1, -1)$ & $X^2 + Y^2 + Z^2 = 1$ & Sphere \\[2ex]
+                      & 0 & $(1, 1, -1, -1)$ & $X^2 + Y^2 = Z^2 + 1$ & Hyperboloid of one sheet \\[2ex]
+                    3 & 3 & $(1, 1, 1, 0)$ & $X^2 + Y^2 + Z^2 = 0$ & One point $(0, 0, 0, 1)^{\mathsf{T}}$ \\[2ex]
+                      & 1 & $(1, 1, -1, 0)$ & $X^2 + Y^2 = Z^2$ & Cone at the origin \\[2ex]
+                    2 & 2 & $(1, 1, 0, 0)$ & $X^2 + Y^2 = 0$ & Single line ($Z$-axis) \\[2ex]
+                      & 0 & $(1, -1, 0, 0)$ & $X^2 = Y^2$ & Two planes $X = \pm Y$ \\[2ex]
+                    1 & 1 & $(1, 0, 0, 0)$ & $X^2 = 0$ & The plane $X = 0$ \\
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+        \item \textbf{Ruled quadrics}: Quadrics fall into two classes – ruled and unruled quadrics. A ruled quadric is one that contains a straight line.
+        \item \textbf{Tracing a curve}: In standard Euclidean space (\(\mathbb{R}^{2}\) or \(\mathbb{R}^{3}\)), you can describe every finite point on a 1D curve using a single continuous real number parameter \(\theta \), much like sliding a single dial along a track.
+            \bigbreak \noindent 
+            Because a curve is a 1-dimensional object, it only has one degree of freedom—you can only move forward or backward along it.
+            \bigbreak \noindent 
+            Instead of defining a curve implicitly (like \(x^2 + y^2 = 1\)), you express each coordinate as a function of the single variable \(\theta \):
+            \begin{itemize}
+                \item \textbf{In 2D (\(\mathbb{R}^{2}\)):} \(\mathbf{x}(\theta) = \big(x(\theta),\, y(\theta)\big)\)
+                \item \textbf{In 3D (\(\mathbb{R}^{3}\)):} \(\mathbf{X}(\theta) = \big(X(\theta),\, Y(\theta),\, Z(\theta)\big)\)
+            \end{itemize}
+        \item \textbf{Canonical curve}: A canonical curve is a standardized, simplest-possible coordinate representation of a geometric object.
+            \bigbreak \noindent 
+            In projective geometry, many curves that look completely different in Euclidean space (like a circle, an ellipse, a parabola, and a hyperbola) are projectively equivalent—meaning you can transform one into any other using a projective transformation (homography \(\mathtt{A}\)).
+            \bigbreak \noindent 
+            Because they are all the same object under a change of projective coordinates, mathematicians pick one cleanest, simplest representative to study. That representative is the canonical form (or canonical curve), obtained by setting the transformation matrix to the identity matrix (\(\mathtt{A} = \mathtt{I}\)):
+        \item \textbf{Rational normal curve and the Veronese embedding}: The rational normal curve of degree \(n\) is the simplest non-degenerate curve that genuinely fills an \(n\)-dimensional projective space \(\mathbb{P}^{n}\) without getting trapped in a lower-dimensional hyperplane.
+            \bigbreak \noindent 
+            A curve is a 1-dimensional object, so you need a 1-dimensional parameter space to trace it out. In projective geometry, that parameter space is the projective line \(\mathbb{P}^{1}\).
+            \bigbreak \noindent 
+            In canonical form (using homogeneous parameters \([s : t] \in \mathbb{P}^1\), or setting \(s = 1, t = \theta\)), the rational normal curve in \(\mathbb{P}^{n}\) is defined by the Veronese map of degree \(n\):
+            \begin{align*}
+                \nu _{n}:\mathbb{P}^{1}\rightarrow \mathbb{P}^{n},\qquad [s:t]\mapsto \left(\begin{matrix}s^{n}\\ s^{n-1}t\\ \vdots \\ st^{n-1}\\ t^{n}\end{matrix}\right)\quad \xrightarrow{s=1,\,t=\theta }\quad \left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \vdots \\ \theta ^{n}\end{matrix}\right)
+            .\end{align*}
+            \bigbreak \noindent 
+            Any curve in \(\mathbb{P}^{n}\) obtained by multiplying this canonical vector by an invertible \((n+1) \times (n+1)\) matrix \(\mathtt{A}\) is a rational normal curve.
+        \item \textbf{Twisted cubics}: The twisted cubic may be considered to be a 3-dimensional analogue of a 2D conic (although in other ways it is a quadric surface which is the 3-dimensional analogue of a 2D conic.)
+            \bigbreak \noindent 
+            A conic in the 2-dimensional projective plane may be described as a parametrized curve given by the equation
+            \[
+                \begin{pmatrix} x_{1} \\ x_{2} \\ x_{3} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} \end{pmatrix}
+            \]
+            where $\mathtt{A}$ is a non-singular $3 \times 3$ matrix. In an analogous manner, a twisted cubic is defined to be a curve in $\mathbb{P}^3$ given in parametric form as
+            \[
+                \begin{pmatrix} X_{1} \\ X_{2} \\ X_{3} \\ X_{4} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \\ \theta^{3} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} + a_{14}\theta^{3} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} + a_{24}\theta^{3} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} + a_{34}\theta^{3} \\ a_{41} + a_{42}\theta + a_{43}\theta^{2} + a_{44}\theta^{3} \end{pmatrix}
+            \]
+            where $\mathtt{A}$ is a non-singular $4 \times 4$ matrix.
 
 
         \end{itemize}
