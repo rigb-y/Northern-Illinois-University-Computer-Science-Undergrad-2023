@@ -4019,17 +4019,19 @@
              Because such an \(\mathtt{H}\) always exists for any pair of non-singular matrices \(\mathtt{A}_{1}\) and \(\mathtt{A}_{2}\), all non-degenerate twisted cubics belong to a single projective equivalence class.
              \bigbreak \noindent 
              \fig{.4}{./figures/36.png}
-
-
-
-
-
-
-
-
-
-
-
+             \bigbreak \noindent 
+             \textit{Table 3.2}. Geometric properties invariant to commonly occurring transformations of 3-space. The matrix $\mathtt{A}$ is an invertible $3 \times 3$ matrix, $\mathtt{R}$ is a 3D rotation matrix, $\mathbf{t} = (t_{\mathrm{X}}, t_{\mathrm{Y}}, t_{\mathrm{Z}})^{\mathsf{T}}$ a 3D translation, $\mathbf{v}$ a general 3-vector, $v$ a scalar, and $\mathbf{0} = (0, 0, 0)^{\mathsf{T}}$ a null 3-vector. The distortion column shows typical effects of the transformations on a cube. Transformations higher in the table can produce all the actions of the ones below. These range from Euclidean, where only translations and rotations occur, to projective where five points can be transformed to any other five points (provided no three points are collinear, or four coplanar).
+        \item \textbf{The hierarchy of transformations}: There are a number of specializations of a projective transformation of 3-space which will appear frequently throughout this book. Each specialization is a subgroup, and is identified by its matrix form, or equivalently by its invariants.
+            \bigbreak \noindent 
+            This table lists only the additional properties of the 3-space transformations over their 2-space counterparts
+            \bigbreak \noindent 
+            The 15 degrees of freedom of a projective transformation are accounted for as seven for a similarity (three for rotation, three for translation, one for isotropic scaling), five for affine scalings, and three for the projective part of the transformation.
+            \bigbreak \noindent 
+            Two of the most important characterizations of these transformations are parallelism and angles. For example, after an affine transformation lines which were originally parallel remain parallel, but angles are skewed; and after a projective transformation parallelism is lost.
+            \bigbreak \noindent 
+            \fig{.4}{./figures/37.png}
+        \item \textbf{The screw decomposition}: A Euclidean transformation on the plane may be considered as a specialization of a Euclidean transformation of 3-space with the restrictions that the translation vector $\mathbf{t}$ lies in the plane, and the rotation axis is perpendicular to the plane. However, Euclidean actions on 3-space are more general than this because the rotation axis and translation are not perpendicular in general. The screw decomposition enables any Euclidean action (a rotation composed with a translation) to be reduced to a situation almost as simple as the 2D case. The screw decomposition is that
+        \item \textbf{Result 3.6}: Any particular translation and rotation is equivalent to a rotation about a screw axis together with a translation along the screw axis. The screw axis is parallel to the rotation axis.
 
 
     \end{itemize}
@@ -4037,6 +4039,32 @@
     \pagebreak 
     \unsect{Part 0 Results and Definitions}
     \begin{itemize}
+        \item \textbf{Rotation DOF}: A pure rotation in 3D space has 3 degrees of freedom (typically roll, pitch, and yaw), and in general \(n\)-dimensional space it has \(\frac{n(n-1)}{2}\) degrees of freedom—so 1 in 2D
+        \item \textbf{Guassian curvature}: Gaussian curvature (\(K\)) is a measure of how a surface curves at a point, defined as the product of its two principal curvatures, \(K = \kappa_1 \kappa_2\). Unlike mean curvature, it is an intrinsic invariant: bending a surface without stretching, tearing, or folding leaves \(K\) unchanged
+            \bigbreak \noindent 
+            Principal curvatures (\(\kappa_1, \kappa_2\)) are the maximum and minimum normal curvatures of a smooth surface at a point, measuring how strongly the surface bends in its most-curved and least-curved tangent directions
+            \bigbreak \noindent 
+            In differential geometry, normal curvatures measure how much a surface bends along a specific tangent direction at a point, by projecting the surface's bending onto its unit normal vector
+        \item \textbf{Degrees of freedom for a rotation matrix}: 
+            To be a valid 3D rotation, \(\mathtt{R}\) must belong to the special orthogonal group \(\text{SO}(3)\), meaning:
+            \begin{align*}
+                \mathtt{R}^{\mathsf{T}}\mathtt{R}=\mathtt{I}_{3\times 3}\quad \text{and}\quad \det (\mathtt{R})=+1
+            .\end{align*}
+            \begin{enumerate}
+                \item Start with raw entries: A \(3 \times 3\) real matrix has \(9\) initial parameters.
+                \item Apply orthogonality (\(\mathtt{R}^{\mathsf{T}}\mathtt{R} = \mathtt{I}\)): Since \(\mathtt{R}^{\mathsf{T}}\mathtt{R}\) is symmetric, equating it to \(\mathtt{I}\) imposes \(6\) independent scalar equations:
+                \begin{itemize}
+                    \item 3 unit-length constraints: Each column of \(\mathtt{R}\) must have norm \(1\) (\(\mathbf{r}_i^{\mathsf{T}}\mathbf{r}_i = 1\) for \(i = 1, 2, 3\)).
+                    \item 3 mutual-orthogonality constraints: Distinct columns must be perpendicular (\(\mathbf{r}_1^{\mathsf{T}}\mathbf{r}_2 = 0\), \(\mathbf{r}_1^{\mathsf{T}}\mathbf{r}_3 = 0\), \(\mathbf{r}_2^{\mathsf{T}}\mathbf{r}_3 = 0\)).
+                \end{itemize}
+                \item Apply proper orientation (\(\det(\mathtt{R}) = +1\)): Orthogonality forces \(\det(\mathtt{R}) = \pm 1\), which splits \(\text{O}(3)\) into two disconnected components. Requiring \(+1\) selects the connected component containing the identity (ruling out reflections) without removing a continuous dimension.
+                \item Remaining freedom:
+                \begin{align*}
+                    9\text{\ entries}-6\text{\ constraints}=\mathbf{3}\text{\ DOF}
+                .\end{align*}
+            \end{enumerate}
+            When you impose \(\mathtt{R}^{\mathsf{T}}\mathtt{R} = \mathtt{I}\), you have already forced \(\det(\mathtt{R})\) to be either \(+1\) or \(-1\). Choosing \(+1\) picks between two discrete possibilities rather than shaving off a continuous degree of freedom.
+
         \item \textbf{Riemann sphere and M\"obius transformations}: A M\"obius transformation is simply the projective linear transformation of the complex projective line \(\mathbb{CP}^{1}\) (the Riemann sphere), written in inhomogeneous coordinates as \(f(z) = \frac{az+b}{cz+d}\) with \(ad - bc \neq 0\).
             \bigbreak \noindent 
             Represent a point on \(\mathbb{CP}^{1}\) in homogeneous coordinates as \([x_0 : x_1]\), with affine coordinate \(z = x_0 / x_1\) (and \([1:0] \leftrightarrow \infty\)). An invertible matrix \(A \in \operatorname{GL}(2,\mathbb{C})\) acts linearly on \(\mathbb{C}^{2}\), descending to a well-defined map on lines through the origin:
@@ -4776,9 +4804,16 @@
                 \begin{pmatrix} X_{1} \\ X_{2} \\ X_{3} \\ X_{4} \end{pmatrix} = \mathtt{A} \begin{pmatrix} 1 \\ \theta \\ \theta^{2} \\ \theta^{3} \end{pmatrix} = \begin{pmatrix} a_{11} + a_{12}\theta + a_{13}\theta^{2} + a_{14}\theta^{3} \\ a_{21} + a_{22}\theta + a_{23}\theta^{2} + a_{24}\theta^{3} \\ a_{31} + a_{32}\theta + a_{33}\theta^{2} + a_{34}\theta^{3} \\ a_{41} + a_{42}\theta + a_{43}\theta^{2} + a_{44}\theta^{3} \end{pmatrix}
             .\end{align*}
             A projective transformation $\mathtt{A}^{-1}$ maps $\mathbf{c}$ to the standard form $\mathbf{c}(\theta') = (1, \theta', \theta'^{2}, \theta'^{3})^{\mathsf{T}}$, and since all twisted cubics can be mapped to this curve, it follows that all twisted cubics are projectively equivalent.
+        \item \textbf{The screw decomposition}: A Euclidean transformation on the plane may be considered as a specialization of a Euclidean transformation of 3-space with the restrictions that the translation vector $\mathbf{t}$ lies in the plane, and the rotation axis is perpendicular to the plane. However, Euclidean actions on 3-space are more general than this because the rotation axis and translation are not perpendicular in general. The screw decomposition enables any Euclidean action (a rotation composed with a translation) to be reduced to a situation almost as simple as the 2D case. The screw decomposition is that
+        \item \textbf{Result 3.6 (Chasles's theorem)}: Any particular translation and rotation is equivalent to a rotation about a screw axis together with a translation along the screw axis. The screw axis is parallel to the rotation axis.
+            \bigbreak \noindent 
+            In the case of a translation and an orthogonal rotation axis (termed planar motion), the motion is equivalent to a rotation alone about the screw axis.
+            \bigbreak \noindent 
+            \textbf{\textit{Proof.}} 
 
 
-        \end{itemize}
+
+    \end{itemize}
 
     \pagebreak 
     \unsect{Additional geometry}
