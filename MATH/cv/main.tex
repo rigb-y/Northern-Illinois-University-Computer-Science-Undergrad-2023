@@ -4031,7 +4031,71 @@
             \bigbreak \noindent 
             \fig{.4}{./figures/37.png}
         \item \textbf{The screw decomposition}: A Euclidean transformation on the plane may be considered as a specialization of a Euclidean transformation of 3-space with the restrictions that the translation vector $\mathbf{t}$ lies in the plane, and the rotation axis is perpendicular to the plane. However, Euclidean actions on 3-space are more general than this because the rotation axis and translation are not perpendicular in general. The screw decomposition enables any Euclidean action (a rotation composed with a translation) to be reduced to a situation almost as simple as the 2D case. The screw decomposition is that
-        \item \textbf{Result 3.6}: Any particular translation and rotation is equivalent to a rotation about a screw axis together with a translation along the screw axis. The screw axis is parallel to the rotation axis.
+        \item \textbf{Result 3.6 (Chasles's theorem)}: Any particular translation and rotation is equivalent to a rotation about a screw axis together with a translation along the screw axis. The screw axis is parallel to the rotation axis.
+            \bigbreak \noindent 
+            In the case of a translation and an orthogonal rotation axis (termed planar motion), the motion is equivalent to a rotation alone about the screw axis.
+            \bigbreak \noindent 
+            \textbf{\textit{Proof.}} We will sketch a constructive geometric proof that can easily be visualized. Consider first the 2D case -- a Euclidean transformation on the plane. It is evident from figure 3.6 that a screw axis exists for such 2D transformations. 
+            \bigbreak \noindent 
+            \fig{.4}{./figures/38.png}
+            \bigbreak \noindent 
+            The key is that rotating around \(S\) moves the origin of the triangle along a circular arc. In the figure, look at the two lines connecting \(S\) to the origins \(O\) and \(O'_\perp\). Both origins are equally far from \(S\)
+            \[
+                \|O-S\|=\|O'_\perp-S\|
+            \]
+            This means both origins lie on the same circle centered at \(S\). The vector pointing from \(S\) to \(O\) points down and right.
+            \bigbreak \noindent 
+            After rotating it \(90^\circ\) counterclockwise, it points up and right, directly toward \(O'_\perp\). The origin therefore moves along the circle to the desired location.
+            \bigbreak \noindent 
+            Every point of the triangle rotates around \(S\) by the same angle. Consequently,
+            \begin{itemize}
+                \item The triangle's origin reaches \(O'_\perp\).
+                \item The triangle's orientation changes by \(\theta\).
+                \item The triangle retains its shape and size.
+            \end{itemize}
+            This produces the same final configuration as the original rotation and translation.
+            \bigbreak \noindent 
+            We deliberately choose \(S\) so that
+            \[
+                O'_\perp=S+R(\theta)(O-S)
+            \]
+            Here, \(O-S\) is the vector from the pivot to the original origin. Rotating that vector and adding \(S\) gives the new origin.
+            \bigbreak \noindent 
+            The translation occurs naturally because the origin is some distance away from the pivot. If you rotated around \(O\) itself, the origin would remain stationary.
+            \bigbreak \noindent 
+            Adding \(S\) does not change the vector's direction. It converts the displacement from the pivot into the position of the new origin.
+            \bigbreak \noindent 
+            For the 3D case, decompose the translation $\mathbf{t}$ into two components $\mathbf{t} = \mathbf{t}_{\parallel} + \mathbf{t}_{\perp}$, parallel and orthogonal respectively to the rotation axis direction ($\mathbf{t}_{\parallel} = (\mathbf{t} \cdot \mathbf{a})\mathbf{a}, \mathbf{t}_{\perp} = \mathbf{t} - (\mathbf{t} \cdot \mathbf{a})\mathbf{a}$). 
+            \bigbreak \noindent 
+            Then the Euclidean motion is partitioned into two parts: first a rotation about the screw axis, which covers the rotation and $\mathbf{t}_{\perp}$; second a translation by $\mathbf{t}_{\parallel}$ along the screw axis. The complete motion is illustrated in figure 3.7
+            \bigbreak \noindent 
+            \fig{.4}{./figures/39.png}
+            \bigbreak \noindent 
+            The screw decomposition can be determined from the fixed points of the $4\times 4$ matrix representing the Euclidean transformation.
+            \bigbreak \noindent 
+            The 3D version uses the same idea as the 2D figure. The difference is that the screw axis is now a line, and the object can also move along that line.
+            \begin{itemize}
+                \item \(\mathbf t_\parallel\) moves the object along the rotation axis.
+                \item \(\mathbf t_\perp\) moves the object sideways, perpendicular to the rotation axis.
+            \end{itemize}
+            There are two equivalent ways to describe the motion.
+            \begin{itemize}
+                \item Original motion
+                    \begin{enumerate}
+                        \item Rotate about the original axis by \(\theta\).
+                        \item Translate by \(\mathbf t_\perp\).
+                        \item Translate by \(\mathbf t_\parallel\).
+                    \end{enumerate}
+                \item Screw motion
+                    \begin{enumerate}
+                        \item Rotate about the shifted screw axis by \(\theta\).
+                        \item Translate by \(\mathbf t_\parallel\) along the screw axis.
+                    \end{enumerate}
+            \end{itemize}
+            The shifted axis is chosen so that the rotation itself produces the displacement \(\mathbf t_\perp\).
+            \bigbreak \noindent 
+            The origin moves along a circular arc from \(O\) to \(O'_\perp\). The straight-line displacement between those points is \(\mathbf t_\perp\).
+        \item \textbf{The plane at infinity}: 
 
 
     \end{itemize}
@@ -4808,9 +4872,6 @@
         \item \textbf{Result 3.6 (Chasles's theorem)}: Any particular translation and rotation is equivalent to a rotation about a screw axis together with a translation along the screw axis. The screw axis is parallel to the rotation axis.
             \bigbreak \noindent 
             In the case of a translation and an orthogonal rotation axis (termed planar motion), the motion is equivalent to a rotation alone about the screw axis.
-            \bigbreak \noindent 
-            \textbf{\textit{Proof.}} 
-
 
 
     \end{itemize}
