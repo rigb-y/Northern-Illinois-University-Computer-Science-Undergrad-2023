@@ -3922,7 +3922,7 @@
             \bigbreak \noindent 
             A twisted cubic does not fill \(\mathbb{P}^{3}\); it is a 1-dimensional curve embedded inside 3-dimensional projective space
             \bigbreak \noindent 
-            A twisted cubic is the image of the projective line \(\mathbb{P}^{1}\) under the degree-3 Veronese map \([s : t] \mapsto [s^3 : s^2t : st^2 : t^3]\). Because it is parametrized by a single ratio θ = t/s, it has only 1 degree of freedom (codimension 2 in \(\mathbb{P}^{3}\)), meaning it is a thin, 1D "wire" twisting through 3D space—just like a circle is a 1D curve sitting inside a 2D plane
+            A twisted cubic is the image of the projective line $\mathbb{P}^{1}$ under the degree-3 Veronese map $[s : t] \mapsto [s^3 : s^2t : st^2 : t^3]$. Because it is parametrized by a single ratio $\theta = t/s$, it has only 1 degree of freedom (codimension 2 in $\mathbb{P}^{3}$), meaning it is a thin, 1D ``wire'' twisting through 3D space---just like a circle is a 1D curve sitting inside a 2D plane.
             \bigbreak \noindent 
             While the curve itself doesn't fill \(\mathbb{P}^{3}\), it is non-degenerate (skew)—meaning it does not lie inside any single plane \(\mathbb{P}^{2}\). In fact, any four distinct points on a twisted cubic are linearly independent and span all of \(\mathbb{P}^{3}\)
         \item \textbf{Properties of a twisted cubic}: Let $\mathbf{c}$ be a non-singular twisted cubic. Then $\mathbf{c}$ is not contained within any plane of $\mathbb{P}^3$; it intersects a general plane at three distinct points. A twisted cubic has 12 degrees of freedom (counted as 15 for the matrix $\mathtt{A}$, less 3 for a 1D projectivity on the parametrization $\theta$, which leaves the curve unaltered). Requiring the curve to pass through a point $\mathbf{X}$ places two constraints on $\mathbf{c}$, since $\mathbf{X} = \mathtt{A}(1, \theta, \theta^{2}, \theta^{3})^{\mathsf{T}}$ is three independent ratios, but only two constraints once $\theta$ is eliminated. Thus, there is a unique $\mathbf{c}$ through six points in general position. Finally, all non-degenerate twisted cubics are projectively equivalent. This is clear from the definition: 
@@ -3933,7 +3933,7 @@
             \bigbreak \noindent 
             A plane in \(\mathbb{P}^{3}\) is defined by a homogeneous vector \(\boldsymbol{\pi} = (\pi_1, \pi_2, \pi_3, \pi_4)^{\mathsf{T}}\). Any point \(\mathbf{X}(\theta)\) on the curve lies on the plane if \(\boldsymbol{\pi}^{\mathsf{T}} \mathbf{X}(\theta) = 0\). Substituting the curve's definition gives:
             \begin{align*}
-                \mathbfit{\pi }^{\mathsf{T}}\mathtt{A}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)=c_{0}+c_{1}\theta +c_{2}\theta ^{2}+c_{3}\theta ^{3}=0
+                \mathbf{\pi }^{\mathsf{T}}\mathtt{A}\left(\begin{matrix}1\\ \theta \\ \theta ^{2}\\ \theta ^{3}\end{matrix}\right)=c_{0}+c_{1}\theta +c_{2}\theta ^{2}+c_{3}\theta ^{3}=0
             .\end{align*}
             Because \(\mathtt{A}\) is a non-singular \(4 \times 4\) matrix and \(\boldsymbol{\pi} \neq \mathbf{0}\), the row vector \(\mathbf{c}^{\mathsf{T}} = \boldsymbol{\pi}^{\mathsf{T}} \mathtt{A}\) cannot be the zero vector. Thus, the cubic polynomial cannot vanish identically for all \(\theta \), meaning the curve never lies inside a plane.
             \bigbreak \noindent 
@@ -3943,7 +3943,7 @@
             \bigbreak \noindent 
              The parameter \(\theta \) is actually an inhomogeneous coordinate on the projective line \(\mathbb{P}^{1}\) (where \((s, t)^{\mathsf{T}}\) maps to \(\theta = t/s\)). If you apply a 1D projective transformation (a Möbius transformation) to \(\theta \):
              \begin{align*}
-                 \theta \mapsto \~{\theta }=\frac{\alpha \theta +\beta }{\gamma \theta +\delta }
+                 \theta \mapsto \tilde{\theta }=\frac{\alpha \theta +\beta }{\gamma \theta +\delta }
              .\end{align*}
              you trace out the exact same geometric set of points in \(\mathbb{P}^{3}\), just at different "speeds" or starting positions. A \(2 \times 2\) homogeneous matrix has \(4 - 1 = 3\) DoF.
              \bigbreak \noindent 
@@ -4125,7 +4125,7 @@
             \begin{itemize}
                 \item \(\mathbf{E}_1 = (1, i, 0, 0)^{\mathsf{T}}\) and \(\mathbf{E}_2 = (1, -i, 0, 0)^{\mathsf{T}}\) (eigenvalues \(e^{i\theta}, e^{-i\theta}\)):
                     \begin{itemize}
-                        \item Their fourth coordinate is \(0\), so they lie on \(\mathbfit{\pi }_{\infty }\).
+                        \item Their fourth coordinate is \(0\), so they lie on \(\mathbf{\pi }_{\infty }\).
                         \item Their first two coordinates satisfy \(X^2 + Y^2 = 0\), representing isotropic/null directions (related to the circular points at infinity) rather than real Euclidean planes.
                     \end{itemize}
                 \item \(\mathbf{E}_3 = (0, 0, 1, 0)^{\mathsf{T}}\) (eigenvalue \(1\)):
@@ -4134,12 +4134,12 @@
                     \end{itemize}
                 \item \(\mathbf{E}_4 = (0, 0, 0, 1)^{\mathsf{T}}\) (eigenvalue \(1\)):
                     \begin{itemize}
-                        \item Represents the plane at infinity \(\mathbfit{\pi }_{\infty }\).
+                        \item Represents the plane at infinity \(\mathbf{\pi }_{\infty }\).
                     \end{itemize}
             \end{itemize}
             Because \(\lambda = 1\) has algebraic multiplicity \(2\) (with two independent eigenvectors \(\mathbf{E}_{3}\) and \(\mathbf{E}_{4}\)), any linear combination
             \begin{align*}
-                \mathbfit{\pi }(\alpha ,\beta )=\alpha \mathbf{E}_{3}+\beta \mathbf{E}_{4}=(0,0,\alpha ,\beta )^{\mathsf{T}}
+                \mathbf{\pi }(\alpha ,\beta )=\alpha \mathbf{E}_{3}+\beta \mathbf{E}_{4}=(0,0,\alpha ,\beta )^{\mathsf{T}}
             \end{align*}
             is also a fixed plane. Both \(\mathbf{E}_3 = (0, 0, 1, 0)^{\mathsf{T}}\) and \(\mathbf{E}_4 = (0, 0, 0, 1)^{\mathsf{T}}\) satisfy \(\mathtt{H}_{\mathrm{E}}^{\mathsf{T}}\mathbf{E}_i = 1 \cdot \mathbf{E}_i\).
             \bigbreak \noindent 
@@ -4161,11 +4161,11 @@
             \bigbreak \noindent 
             In \(\mathbb{P}^{3}\), \(\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}\) is literally the eigenvector \(\mathbf{E}_{4}\), which makes it a member of the fixed pencil and forces the pencil's axis to be the ideal line where all horizontal planes meet at infinity.
             \bigbreak \noindent 
-            A plane $\boldsymbol{\pi}$ intersects $\boldsymbol{\pi}_{\infty }$ in a line which is the line at infinity, $\mathbf{\ell}_{\infty }$, of the plane $\boldsymbol{\pi}$. A projective transformation of \mathbb{P}^{3} induces a subordinate plane projective transformation on $\boldsymbol{\pi}$
+            A plane $\boldsymbol{\pi}$ intersects $\boldsymbol{\pi}_{\infty}$ in a line which is the line at infinity, $\boldsymbol{\ell}_{\infty}$, of the plane $\boldsymbol{\pi}$. A projective transformation of $\mathbb{P}^{3}$ induces a subordinate plane projective transformation on $\boldsymbol{\pi}$.
             \bigbreak \noindent 
             "subordinate" means a lower-dimensional transformation that is naturally inherited or restricted from a higher-dimensional one.
             \bigbreak \noindent 
-            Instead of defining a brand-new transformation from scratch on the 2D plane \(\mathbfit{\pi }\), you simply take the 3D transformation acting on the entire space \(\mathbb{P}^{3}\) and look at what it does specifically to the points living inside \(\mathbfit{\pi }\).
+            Instead of defining a brand-new transformation from scratch on the 2D plane \(\mathbf{\pi }\), you simply take the 3D transformation acting on the entire space \(\mathbb{P}^{3}\) and look at what it does specifically to the points living inside \(\mathbf{\pi }\).
         \item \textbf{Affine properties of a reconstruction}: It will be seen that the projective coordinates of the (Euclidean) scene can be reconstructed from multiple views. Once $\boldsymbol{\pi}_{\infty}$ is identified in projective 3-space, i.e.\ its projective coordinates are known, it is then possible to determine affine properties of the reconstruction such as whether geometric entities are parallel -- they are parallel if they intersect on $\boldsymbol{\pi}_{\infty}$. 
             \bigbreak \noindent 
             A more algorithmic approach is to transform $\mathbb{P}^3$ so that the identified $\boldsymbol{\pi}_{\infty}$ is moved to its canonical position at $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$. After this mapping we then have the situation that the Euclidean scene, where $\boldsymbol{\pi}_{\infty}$ has the coordinates $(0, 0, 0, 1)^{\mathsf{T}}$, and our reconstruction are related by a projective transformation that fixes $\boldsymbol{\pi}_{\infty}$ at $(0, 0, 0, 1)^{\mathsf{T}}$. It follows from result 3.7 that the scene and reconstruction are related by an affine transformation. Thus affine properties can now be measured directly from the coordinates of the entities.
@@ -4186,16 +4186,16 @@
             \bigbreak \noindent 
             The conic $\Omega _{\infty }$ is a geometric representation of the 5 additional degrees of freedom that are required to specify metric properties in an affine coordinate frame. A key property of $\Omega _{\infty }$ is that it is a fixed conic under any similarity transformation. 
             \bigbreak \noindent 
-            The absolute conic (\(\Omega _{\infty }\)) is a purely imaginary 2D curve lying entirely on the plane at infinity (\(\mathbfit{\pi }_{\infty }\)) that encodes Euclidean angles and length ratios within 3D projective space (\(\mathbb{P}^{3}\)).
+            The absolute conic (\(\Omega _{\infty }\)) is a purely imaginary 2D curve lying entirely on the plane at infinity (\(\mathbf{\pi }_{\infty }\)) that encodes Euclidean angles and length ratios within 3D projective space (\(\mathbb{P}^{3}\)).
             \bigbreak \noindent 
             It acts as the 3D generalization of the circular points (\(\mathbf{I}, \mathbf{J}\)) in planar projective geometry
             \bigbreak \noindent 
             In 3D projective space (\(\mathbb{P}^{3}\)), a single quadratic equation (like \(X_1^2 + X_2^2 + X_3^2 = 0\)) defines a 2D quadric surface. To define a 1D curve (a conic), you must intersect two surfaces:
             \begin{itemize}
-                \item \(X_4 = 0\): Restricts points to the plane at infinity (\(\mathbfit{\pi }_{\infty }\)).
+                \item \(X_4 = 0\): Restricts points to the plane at infinity (\(\mathbf{\pi }_{\infty }\)).
                 \item \(X_1^2 + X_2^2 + X_3^2 = 0\): Restricts those ideal directions to a specific quadratic curve.
             \end{itemize}
-            Geometrically, \(X_1^2 + X_2^2 + X_3^2 = 0\) in \(\mathbb{P}^{3}\) is a degenerate quadric (a cone with its vertex at the origin), and \(\Omega _{\infty }\) is the slice of that cone where it hits \(\mathbfit{\pi }_{\infty }\).
+            Geometrically, \(X_1^2 + X_2^2 + X_3^2 = 0\) in \(\mathbb{P}^{3}\) is a degenerate quadric (a cone with its vertex at the origin), and \(\Omega _{\infty }\) is the slice of that cone where it hits \(\mathbf{\pi }_{\infty }\).
             \bigbreak \noindent 
             In 3D projective space (\(\mathbb{P}^{3}\)), one equation removes one degree of freedom, meaning a single equation carves out a 2D surface, so you must intersect two surfaces to isolate a 1D curve.
             \bigbreak \noindent 
@@ -4208,10 +4208,10 @@
             \end{itemize}
             The sum of squares \(X_1^2 + X_2^2 + X_3^2 = 0\) defines a 2D cone because it is a homogeneous quadratic equation in three variables: scaling any solution by a non-zero number produces another solution, which geometrically sweeps out straight lines through the origin.
             \bigbreak \noindent 
-            Because a cone is made of straight lines (rays) passing through the origin, every single ray on that 2D cone hits the plane at infinity (\(\mathbfit{\pi }_{\infty }\), where \(X_4 = 0\)) at one specific point.
+            Because a cone is made of straight lines (rays) passing through the origin, every single ray on that 2D cone hits the plane at infinity (\(\mathbf{\pi }_{\infty }\), where \(X_4 = 0\)) at one specific point.
             \begin{itemize}
                 \item The 2D cone (\(X_1^2 + X_2^2 + X_3^2 = 0\)) is the collection of all lines through the origin pointing in isotropic directions.
-                \item The 1D absolute conic (\(\Omega _{\infty }\), adding \(X_4 = 0\)) is the cross-section where that 2D cone intersects \(\mathbfit{\pi }_{\infty }\)—turning each 1D ray into a 0D point on \(\mathbfit{\pi }_{\infty }\), reducing the 2D surface to a 1D curve.
+                \item The 1D absolute conic (\(\Omega _{\infty }\), adding \(X_4 = 0\)) is the cross-section where that 2D cone intersects \(\mathbf{\pi }_{\infty }\)—turning each 1D ray into a 0D point on \(\mathbf{\pi }_{\infty }\), reducing the 2D surface to a 1D curve.
             \end{itemize}
             In projective geometry, a cone is defined simply as any surface made of straight lines passing through a single vertex—and the cross-section of \(X^2 + Y^2 + Z^2 = 0\) actually is a circle (just an imaginary one).
             \bigbreak \noindent 
@@ -4237,7 +4237,7 @@
             \bigbreak \noindent 
             Instead, it consists entirely of complex (imaginary) points, such as \((1, i, 0, 0)^{\mathsf{T}}\).
             \begin{itemize}
-                \item Every real plane \(\mathbfit{\pi }\) intersects \(\mathbfit{\pi }_{\infty }\) in a line \(\mathbfit{\ell }_{\infty }\).
+                \item Every real plane \(\mathbf{\pi }\) intersects \(\mathbf{\pi }_{\infty }\) in a line \(\mathbf{\ell }_{\infty }\).
                 \item That line intersects \(\Omega _{\infty }\) in two complex conjugate points—these are precisely the circular points of that specific plane.
             \end{itemize}
             In 3D projective space (\(\mathbb{P}^{3}\)), any two distinct 2D planes intersect in a 1D line (just as two flat sheets of paper cross along a single straight crease).
@@ -4251,23 +4251,23 @@
                         X_{4}=0
                     .\end{align*}
             \end{itemize}
-            When you intersect them by setting \(X_4 = 0\) inside the equation for \(\mathbfit{\pi }\), the \(dX_{4}\) term vanishes, leaving:
+            When you intersect them by setting \(X_4 = 0\) inside the equation for \(\mathbf{\pi }\), the \(dX_{4}\) term vanishes, leaving:
             \begin{align*}
                 n_{1}X_{1}+n_{2}X_{2}+n_{3}X_{3}=0,\quad X_{4}=0
             .\end{align*}
-            Now, restrict your view to the 2D plane at infinity (\(\boldsymbol{\pi}_{\infty} \cong \mathbb{P}^2\)). Inside \(\mathbfit{\pi }_{\infty }\):
+            Now, restrict your view to the 2D plane at infinity (\(\boldsymbol{\pi}_{\infty} \cong \mathbb{P}^2\)). Inside \(\mathbf{\pi }_{\infty }\):
             \begin{itemize}
-                \item \(\mathbfit{\ell }_{\infty }\) is a line (\(n_1 X_1 + n_2 X_2 + n_3 X_3 = 0\)).
+                \item \(\mathbf{\ell }_{\infty }\) is a line (\(n_1 X_1 + n_2 X_2 + n_3 X_3 = 0\)).
                 \item \(\Omega _{\infty }\) is a non-degenerate conic (\(X_1^2 + X_2^2 + X_3^2 = 0\)).
             \end{itemize}
-            By Bézout's theorem, a line and a conic in a 2D projective plane always intersect in 2 points (counting multiplicity). Because \(\mathbfit{\pi }\) is a real plane (so \(n_1, n_2, n_3 \in \mathbb{R}\)) while \(\Omega _{\infty }\) contains no real points:
+            By Bézout's theorem, a line and a conic in a 2D projective plane always intersect in 2 points (counting multiplicity). Because \(\mathbf{\pi }\) is a real plane (so \(n_1, n_2, n_3 \in \mathbb{R}\)) while \(\Omega _{\infty }\) contains no real points:
             \begin{enumerate}
                 \item Neither intersection point can be real.
                 \item Since the polynomial equations have real coefficients, any complex solutions must come in a complex conjugate pair (\(\mathbf{I}\) and \(\mathbf{J} = \overline{\mathbf{I}}\)).
             \end{enumerate}
             You can see this directly using the standard horizontal plane \(X_3 = 0\) (the \(xy\)-plane):
             \begin{enumerate}
-                \item Find \(\mathbfit{\ell }_{\infty }\): Intersect \(X_3 = 0\) with \(\mathbfit{\pi }_{\infty }\) (\(X_4 = 0\)). Points on \(\mathbfit{\ell }_{\infty }\) have the form \((X_1, X_2, 0, 0)^{\mathsf{T}}\).
+                \item Find \(\mathbf{\ell }_{\infty }\): Intersect \(X_3 = 0\) with \(\mathbf{\pi }_{\infty }\) (\(X_4 = 0\)). Points on \(\mathbf{\ell }_{\infty }\) have the form \((X_1, X_2, 0, 0)^{\mathsf{T}}\).
                 \item Intersect with \(\Omega _{\infty }\): Plug \((X_1, X_2, 0, 0)^{\mathsf{T}}\) into \(X_1^2 + X_2^2 + X_3^2 = 0\):
                     \begin{align*}
                         X_{1}^{2}+X_{2}^{2}+0^{2}=0\implies X_{1}^{2}+X_{2}^{2}=0\implies X_{2}=\pm iX_{1}
@@ -4281,8 +4281,8 @@
             \bigbreak \noindent 
             To lie on the intersection line \(\boldsymbol{\ell}_{\infty} = \boldsymbol{\pi} \cap \boldsymbol{\pi}_{\infty}\), a point \(\mathbf{X}_{\infty }\) must satisfy two conditions simultaneously:
             \begin{enumerate}
-                \item It lies on \(\mathbfit{\pi }_{\infty }\): Its fourth coordinate is \(X_4 = 0\), so it is a direction \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\).
-                \item It lies on \(\mathbfit{\pi }\): Plugging \((X_1, X_2, X_3, 0)^{\mathsf{T}}\) into the plane equation \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{X} = 0\) gives:
+                \item It lies on \(\mathbf{\pi }_{\infty }\): Its fourth coordinate is \(X_4 = 0\), so it is a direction \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\).
+                \item It lies on \(\mathbf{\pi }\): Plugging \((X_1, X_2, X_3, 0)^{\mathsf{T}}\) into the plane equation \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{X} = 0\) gives:
                     \begin{align*}
                         n_{1}X_{1}+n_{2}X_{2}+n_{3}X_{3}+d(0)=0\implies \mathbf{n}^{\mathsf{T}}\mathbf{d}=0
                     .\end{align*}
@@ -4303,8 +4303,8 @@
             .\end{align*}
             The terms \(\frac{x_0}{t}, \frac{y_0}{t}, \frac{z_0}{t}\) all go to \(0\). Two parallel lines starting at different locations \(\mathbf{P}_{0}\) and \(\mathbf{Q}_{0}\) arrive at the exact same point at infinity.
             \bigbreak \noindent 
-            All that distinguishes one point on \(\mathbfit{\pi }_{\infty }\) from another is the ratio \((d_1 : d_2 : d_3)\)—the orientation of the ray.
-        \item \textbf{The \(3 \times 3\) Conic Matrix (\(\mathtt{C} = \mathtt{I}\))}: Because every point on \(\mathbfit{\pi }_{\infty }\) has \(X_4 = 0\) in a metric frame, you can drop the fourth coordinate and parameterize the plane at infinity using 3-vectors \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\) representing 3D directions.
+            All that distinguishes one point on \(\mathbf{\pi }_{\infty }\) from another is the ratio \((d_1 : d_2 : d_3)\)—the orientation of the ray.
+        \item \textbf{The \(3 \times 3\) Conic Matrix (\(\mathtt{C} = \mathtt{I}\))}: Because every point on \(\mathbf{\pi }_{\infty }\) has \(X_4 = 0\) in a metric frame, you can drop the fourth coordinate and parameterize the plane at infinity using 3-vectors \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\) representing 3D directions.
             \bigbreak \noindent 
             Within this 2D projective plane (\(\boldsymbol{\pi}_{\infty} \cong \mathbb{P}^2\)), the condition \(X_1^2 + X_2^2 + X_3^2 = 0\) takes the standard planar conic form:
             \begin{align*}
@@ -4324,7 +4324,7 @@
     \begin{itemize}
         \item \textbf{Isotropic direction}: An isotropic direction is a non-zero complex vector \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}} \in \mathbb{C}^3\) whose Euclidean dot product with itself is zero (\(\mathbf{d}^{\mathsf{T}}\mathbf{d} = X_1^2 + X_2^2 + X_3^2 = 0\)), meaning it has zero Euclidean length despite not being the zero vector.
             \bigbreak \noindent 
-            In standard 3D real space (\(\mathbb{R}^{3}\)), the squared length of a vector is X₁² + X₂² + X₃². Because squares of real numbers are always non-negative, the only vector with zero length is the zero vector \((0,0,0)^{\mathsf{T}}\).
+            In standard 3D real space ($\mathbb{R}^{3}$), the squared length of a vector is $X_{1}^{2} + X_{2}^{2} + X_{3}^{2}$. Because squares of real numbers are always non-negative, the only vector with zero length is the zero vector $(0, 0, 0)^{\mathsf{T}}$.
             \bigbreak \noindent 
             The word isotropic means "the same in every direction." In Euclidean geometry, rotations and uniform scalings preserve angles and length ratios.
             \bigbreak \noindent 
@@ -4421,7 +4421,7 @@
                     \midrule
                     \(0+N\)	&\(\ldots,-6,-3,0,3,6,\ldots\) \\[2ex]
                     \(1+N\)	&\(\ldots,-5,-2,1,4,7,\ldots\) \\[2ex]
-                    \(2+N\)	&\(\ldots,-4,-1,2,5,8,\ldots\)
+                    \(2+N\)	&\(\ldots,-4,-1,2,5,8,\ldots\) \\
                     \bottomrule
                 \end{tabularx}
             \end{center}
@@ -5219,7 +5219,7 @@
             \end{enumerate}
         \item \textbf{Subordinate transformation}: "Subordinate" means a lower-dimensional transformation that is naturally inherited or restricted from a higher-dimensional one.
             \bigbreak \noindent 
-            Instead of defining a brand-new transformation from scratch on the 2D plane \(\mathbfit{\pi }\), you simply take the 3D transformation acting on the entire space \(\mathbb{P}^{3}\) and look at what it does specifically to the points living inside \(\mathbfit{\pi }\).
+            Instead of defining a brand-new transformation from scratch on the 2D plane \(\mathbf{\pi }\), you simply take the 3D transformation acting on the entire space \(\mathbb{P}^{3}\) and look at what it does specifically to the points living inside \(\mathbf{\pi }\).
         \item \textbf{The absolute conic}: The absolute conic, $\Omega_{\infty}$, is a (point) conic on $\boldsymbol{\pi}_{\infty}$. In a metric frame $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$, and points on $\Omega_{\infty}$ satisfy
             \[
                 \left.
