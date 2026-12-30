@@ -3066,7 +3066,7 @@
                 \item Instead, the pivot point \(\mathbf{p}\) gets pushed all the way out to the line at infinity in the direction of \(\mathbf{t}\), becoming \((t_x, t_y, 0)^{\mathsf{T}}\). All 3 eigenvalues merge into \(\lambda = 1\), and \(H_{E}\) can no longer be diagonalized (it becomes a Jordan block).
             \end{itemize}
         \item \textbf{A similarity matrix}: The two ideal fixed points are again the circular points. The eigenvalues are $\{1, se^{i\theta }, se^{-i\theta }\}$. The action can be understood as a rotation and isotropic scaling by $s$ about the finite fixed point. Note that the eigenvalues of the circular points again encode the angle of rotation.
-        \item \textbf{An affine matrix}: The two ideal fixed points can be real or complex conjugates, but the fixed line $\mathbf{l}_{\infty }=(0, 0, 1)^{\mathsf{T}}$ through these points is real in either case
+        \item \textbf{An affine matrix}: The two ideal fixed points can be real or complex conjugates, but the fixed line $\mathbf{\ell}_{\infty }=(0, 0, 1)^{\mathsf{T}}$ through these points is real in either case
 
 
 
@@ -3075,7 +3075,7 @@
     \pagebreak 
     \subsection{Projective Geometry and Transformations of 3D}
     \begin{itemize}
-        \item \textbf{Intro}: For example, in $\mathbb{P}^{3}$ Euclidean 3-space is augmented with a set of ideal points which are on a plane at infinity, $\boldsymbol{\pi}_{\infty }$. This is the analogue of $\mathbf{l}_{\infty }$ in $\mathbb{P}^{2}$. Parallel lines, and now parallel planes, intersect on $\boldsymbol{\pi}_{\infty }$. Not surprisingly, homogeneous coordinates again play an important role, here with all dimensions increased by one        
+        \item \textbf{Intro}: For example, in $\mathbb{P}^{3}$ Euclidean 3-space is augmented with a set of ideal points which are on a plane at infinity, $\boldsymbol{\pi}_{\infty }$. This is the analogue of $\mathbf{\ell}_{\infty }$ in $\mathbb{P}^{2}$. Parallel lines, and now parallel planes, intersect on $\boldsymbol{\pi}_{\infty }$. Not surprisingly, homogeneous coordinates again play an important role, here with all dimensions increased by one        
             \bigbreak \noindent 
             However, additional properties appear by virtue of the extra dimension. For example, two lines always intersect on the projective plane, but they need not intersect in 3-space.
         \item \textbf{Points and projective transformations}: A point $\mathbf{X}$ in 3-space is represented in homogeneous coordinates as a 4-vector. Specifically, the homogeneous vector $\mathbf{X} = (X_1, X_2, X_3, X_4)^{\mathsf{T}}$ with $X_4 \ne 0$ represents the point $(X, Y, Z)^{\mathsf{T}}$ of $\mathbb{R}^3$ with inhomogeneous coordinates
@@ -3496,7 +3496,7 @@
             \begin{enumerate}
                 \item[(i)] $\mathtt{L}$ has rank 2. Its 2-dimensional null-space is spanned by the pencil of planes with the line as axis (in fact $\mathtt{LW}^{*\mathsf{T}} = \mathtt{0}$, with $\mathtt{0}$ a $4 \times 2$ null-matrix).
                 \item[(ii)] The representation has the required 4 degrees of freedom for a line. This is accounted as follows: the skew-symmetric matrix has 6 independent non-zero elements, but only their 5 ratios are significant, and furthermore because $\det \mathtt{L} = 0$ the elements satisfy a (quadratic) constraint (see below). The net number of degrees of freedom is then 4.
-                \item[(iii)] The relation $\mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}$ is the generalization to 4-space of the vector product formula $\mathbf{l} = \mathbf{x} \times \mathbf{y}$ of $\mathbb{P}^2$ for a line $\mathbf{l}$ defined by two points $\mathbf{x}$ and $\mathbf{y}$ all represented by 3-vectors.
+                \item[(iii)] The relation $\mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}$ is the generalization to 4-space of the vector product formula $\mathbf{\ell} = \mathbf{x} \times \mathbf{y}$ of $\mathbb{P}^2$ for a line $\mathbf{\ell}$ defined by two points $\mathbf{x}$ and $\mathbf{y}$ all represented by 3-vectors.
                 \item[(iv)] The matrix $\mathtt{L}$ is independent of the points $\mathbf{A}$ and $\mathbf{B}$ used to define it, since if a different point $\mathbf{C}$ on the line is used, with $\mathbf{C} = \mathbf{A} + \mu \mathbf{B}$, then the resulting matrix is
                     \begin{align*}
                         \hat{\mathtt{L}} &= \mathbf{AC}^{\mathsf{T}} - \mathbf{CA}^{\mathsf{T}} = \mathbf{A}(\mathbf{A}^{\mathsf{T}} + \mu \mathbf{B}^{\mathsf{T}}) - (\mathbf{A} + \mu \mathbf{B})\mathbf{A}^{\mathsf{T}} \\
@@ -4095,7 +4095,226 @@
             The shifted axis is chosen so that the rotation itself produces the displacement \(\mathbf t_\perp\).
             \bigbreak \noindent 
             The origin moves along a circular arc from \(O\) to \(O'_\perp\). The straight-line displacement between those points is \(\mathbf t_\perp\).
-        \item \textbf{The plane at infinity}: 
+        \item \textbf{The plane at infinity}: In planar projective geometry identifying the line at infinity, $\mathbf{\ell}_{\infty }$, allowed affine properties of the plane to be measured. Identifying the circular points on $\mathbf{\ell}_{\infty }$ then allowed the measurement of metric properties. In the projective geometry of 3-space the corresponding geometric entities are the plane at infinity, $\boldsymbol{\pi}_{\infty }$, and the absolute conic, $\Omega_{\infty }$
+            \bigbreak \noindent 
+            The plane at infinity has the canonical position $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$ in affine 3-space. It contains the directions $\mathbf{D} = (X_{1}, X_{2}, X_{3}, 0)^{\mathsf{T}}$, and enables the identification of affine properties such as parallelism. In particular:
+            \begin{itemize}
+                \item Two planes are parallel if, and only if, their line of intersection is on $\boldsymbol{\pi}_{\infty}$.
+                \item A line is parallel to another line, or to a plane, if the point of intersection is on $\boldsymbol{\pi}_{\infty}$.
+            \end{itemize}
+            We then have in $\mathbb{P}^3$ that any pair of planes intersect in a line, with parallel planes intersecting in a line on the plane at infinity.
+            \bigbreak \noindent 
+            The plane $\boldsymbol{\pi}_{\infty}$ is a geometric representation of the 3 degrees of freedom required to specify affine properties in a projective coordinate frame. In loose terms, the plane at infinity is a fixed plane under any affine transformation, but ``sees'' (is moved by) a projective transformation. The 3 degrees of freedom of $\boldsymbol{\pi}_{\infty}$ thus measure the projective component of a general homography -- they account for the 15 degrees of freedom of this general transformation compared to an affinity (12 dof). More formally:
+        \item \textbf{Result 3.7}: The plane at infinity, $\boldsymbol{\pi}_{\infty }$, is a fixed plane under the projective transformation $H$ if, and only if, $H$ is an affinity
+            \begin{enumerate}
+                \item[(i)] The plane $\boldsymbol{\pi}_{\infty}$ is, in general, only fixed as a set under an affinity; it is not fixed pointwise.
+                \item[(ii)] Under a particular affinity (for example a Euclidean motion) there may be planes in addition to $\boldsymbol{\pi}_{\infty}$ which are fixed. However, only $\boldsymbol{\pi}_{\infty}$ is fixed under any affinity.
+            \end{enumerate}
+        \item \textbf{Example}:  Consider the Euclidean transformation represented by the matrix
+            \[
+                \mathtt{H}_{\mathrm{E}} = \begin{pmatrix} \mathtt{R} & \mathbf{0} \\ \mathbf{0}^{\mathsf{T}} & 1 \end{pmatrix} = \begin{bmatrix} \cos \theta & -\sin \theta & 0 & 0 \\ \sin \theta & \cos \theta & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}.
+            \]
+            This is a rotation by $\theta$ about the $Z$-axis with a zero translation (it is a planar screw motion, see section 3.4.1). Geometrically it is evident that the family of $XY$-planes orthogonal to the rotation axis are simply rotated about the $Z$-axis by this transformation. This means that there is a pencil of fixed planes orthogonal to the $Z$-axis. The planes are fixed as sets, but not pointwise as any (finite) point (not on the axis) is rotated in horizontal circles by this Euclidean action. Algebraically, the fixed planes of $\mathtt{H}$ are the eigenvectors of $\mathtt{H}^{\mathsf{T}}$ (refer to section 2.9). In this case the eigenvalues are $\{e^{i\theta}, e^{-i\theta}, 1, 1\}$. and the corresponding eigenvectors of $\mathtt{H}_{\mathrm{E}}^{\mathsf{T}}$ are
+            \[
+                \mathbf{E}_{1} = \begin{pmatrix} 1 \\ i \\ 0 \\ 0 \end{pmatrix}, \quad
+                \mathbf{E}_{2} = \begin{pmatrix} 1 \\ -i \\ 0 \\ 0 \end{pmatrix}, \quad
+                \mathbf{E}_{3} = \begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \quad
+                \mathbf{E}_{4} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}.
+            \]
+            The eigenvectors $\mathbf{E}_{1}$ and $\mathbf{E}_{2}$ do not correspond to real planes. The eigenvectors $\mathbf{E}_{3}$ and $\mathbf{E}_{4}$ are degenerate. Thus there is a pencil of fixed planes which is spanned by these eigenvectors. The axis of this pencil is the line of intersection of the planes (perpendicular to the $Z$-axis) with $\boldsymbol{\pi}_{\infty}$, and the pencil includes $\boldsymbol{\pi}_{\infty}$.
+            \begin{itemize}
+                \item \(\mathbf{E}_1 = (1, i, 0, 0)^{\mathsf{T}}\) and \(\mathbf{E}_2 = (1, -i, 0, 0)^{\mathsf{T}}\) (eigenvalues \(e^{i\theta}, e^{-i\theta}\)):
+                    \begin{itemize}
+                        \item Their fourth coordinate is \(0\), so they lie on \(\mathbfit{\pi }_{\infty }\).
+                        \item Their first two coordinates satisfy \(X^2 + Y^2 = 0\), representing isotropic/null directions (related to the circular points at infinity) rather than real Euclidean planes.
+                    \end{itemize}
+                \item \(\mathbf{E}_3 = (0, 0, 1, 0)^{\mathsf{T}}\) (eigenvalue \(1\)):
+                    \begin{itemize}
+                        \item Represents the finite plane \(Z = 0\) (the \(XY\)-plane).
+                    \end{itemize}
+                \item \(\mathbf{E}_4 = (0, 0, 0, 1)^{\mathsf{T}}\) (eigenvalue \(1\)):
+                    \begin{itemize}
+                        \item Represents the plane at infinity \(\mathbfit{\pi }_{\infty }\).
+                    \end{itemize}
+            \end{itemize}
+            Because \(\lambda = 1\) has algebraic multiplicity \(2\) (with two independent eigenvectors \(\mathbf{E}_{3}\) and \(\mathbf{E}_{4}\)), any linear combination
+            \begin{align*}
+                \mathbfit{\pi }(\alpha ,\beta )=\alpha \mathbf{E}_{3}+\beta \mathbf{E}_{4}=(0,0,\alpha ,\beta )^{\mathsf{T}}
+            \end{align*}
+            is also a fixed plane. Both \(\mathbf{E}_3 = (0, 0, 1, 0)^{\mathsf{T}}\) and \(\mathbf{E}_4 = (0, 0, 0, 1)^{\mathsf{T}}\) satisfy \(\mathtt{H}_{\mathrm{E}}^{\mathsf{T}}\mathbf{E}_i = 1 \cdot \mathbf{E}_i\).
+            \bigbreak \noindent 
+            Because matrix multiplication is linear, any non-zero linear combination \(\boldsymbol{\pi}(\alpha, \beta) = \alpha \mathbf{E}_3 + \beta \mathbf{E}_4\) (where \(\alpha, \beta \in \mathbb{R}\) are not both zero) also satisfies:
+            \begin{align*}
+                \mathtt{H}_{\mathrm{E}}^{\mathsf{T}}(\alpha \mathbf{E}_{3}+\beta \mathbf{E}_{4})=\alpha (\mathtt{H}_{\mathrm{E}}^{\mathsf{T}}\mathbf{E}_{3})+\beta (\mathtt{H}_{\mathrm{E}}^{\mathsf{T}}\mathbf{E}_{4})=\alpha \mathbf{E}_{3}+\beta \mathbf{E}_{4}
+            .\end{align*}
+            Instead of two isolated eigenvectors, the eigenvalue \(\lambda = 1\) spans a 2-dimensional vector subspace (the eigenspace) of fixed plane vectors.
+            \bigbreak \noindent 
+            In projective 3-space \(\mathbb{P}^{3}\), a homogeneous vector \(\boldsymbol{\pi} = (\pi_1, \pi_2, \pi_3, \pi_4)^{\mathsf{T}}\) represents a plane via the incidence equation \(\boldsymbol{\pi}^{\mathsf{T}} \mathbf{X} = 0\):
+            \begin{align*}
+                \pi _{1}X+\pi _{2}Y+\pi _{3}Z+\pi _{4}W=0
+            .\end{align*}
+            For \(\mathbf{E}_1 = (1, i, 0, 0)^{\mathsf{T}}\), this plane equation becomes:
+            \begin{align*}
+                X+iY=0
+            .\end{align*}
+            Because homogeneous coordinates are defined only up to an overall non-zero scalar multiple, a vector with complex entries can represent a real plane only if multiplying it by a single complex scalar makes all entries real simultaneously. Here, the ratio \(\pi_2 / \pi_1 = i\) is strictly imaginary, so no scalar multiple of \(\mathbf{E}_{1}\) or \(\mathbf{E}_{2}\) is ever purely real.
+            \bigbreak \noindent 
+            In \(\mathbb{P}^{3}\), \(\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}\) is literally the eigenvector \(\mathbf{E}_{4}\), which makes it a member of the fixed pencil and forces the pencil's axis to be the ideal line where all horizontal planes meet at infinity.
+            \bigbreak \noindent 
+            A plane $\boldsymbol{\pi}$ intersects $\boldsymbol{\pi}_{\infty }$ in a line which is the line at infinity, $\mathbf{\ell}_{\infty }$, of the plane $\boldsymbol{\pi}$. A projective transformation of \mathbb{P}^{3} induces a subordinate plane projective transformation on $\boldsymbol{\pi}$
+            \bigbreak \noindent 
+            "subordinate" means a lower-dimensional transformation that is naturally inherited or restricted from a higher-dimensional one.
+            \bigbreak \noindent 
+            Instead of defining a brand-new transformation from scratch on the 2D plane \(\mathbfit{\pi }\), you simply take the 3D transformation acting on the entire space \(\mathbb{P}^{3}\) and look at what it does specifically to the points living inside \(\mathbfit{\pi }\).
+        \item \textbf{Affine properties of a reconstruction}: It will be seen that the projective coordinates of the (Euclidean) scene can be reconstructed from multiple views. Once $\boldsymbol{\pi}_{\infty}$ is identified in projective 3-space, i.e.\ its projective coordinates are known, it is then possible to determine affine properties of the reconstruction such as whether geometric entities are parallel -- they are parallel if they intersect on $\boldsymbol{\pi}_{\infty}$. 
+            \bigbreak \noindent 
+            A more algorithmic approach is to transform $\mathbb{P}^3$ so that the identified $\boldsymbol{\pi}_{\infty}$ is moved to its canonical position at $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$. After this mapping we then have the situation that the Euclidean scene, where $\boldsymbol{\pi}_{\infty}$ has the coordinates $(0, 0, 0, 1)^{\mathsf{T}}$, and our reconstruction are related by a projective transformation that fixes $\boldsymbol{\pi}_{\infty}$ at $(0, 0, 0, 1)^{\mathsf{T}}$. It follows from result 3.7 that the scene and reconstruction are related by an affine transformation. Thus affine properties can now be measured directly from the coordinates of the entities.
+        \item \textbf{The absolute conic}: The absolute conic, $\Omega_{\infty}$, is a (point) conic on $\boldsymbol{\pi}_{\infty}$. In a metric frame $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$, and points on $\Omega_{\infty}$ satisfy
+            \[
+                \left.
+                    \begin{aligned}
+                        X_{1}^{2} + X_{2}^{2} + X_{3}^{2} &= 0 \\
+                        X_{4} &= 0
+                    \end{aligned}
+                \right\}.
+            \]
+            Note that two equations are required to define $\Omega_{\infty}$. For directions on $\boldsymbol{\pi}_{\infty}$ (i.e.\ points with $X_{4} = 0$) the defining equation can be written
+            \[
+                (X_{1}, X_{2}, X_{3})\mathtt{I}(X_{1}, X_{2}, X_{3})^{\mathsf{T}} = 0
+            \]
+            so that $\Omega_{\infty}$ corresponds to a conic $\mathtt{C}$ with matrix $\mathtt{C} = \mathtt{I}$. It is thus a conic of purely imaginary points on $\boldsymbol{\pi}_{\infty}$.
+            \bigbreak \noindent 
+            The conic $\Omega _{\infty }$ is a geometric representation of the 5 additional degrees of freedom that are required to specify metric properties in an affine coordinate frame. A key property of $\Omega _{\infty }$ is that it is a fixed conic under any similarity transformation. 
+            \bigbreak \noindent 
+            The absolute conic (\(\Omega _{\infty }\)) is a purely imaginary 2D curve lying entirely on the plane at infinity (\(\mathbfit{\pi }_{\infty }\)) that encodes Euclidean angles and length ratios within 3D projective space (\(\mathbb{P}^{3}\)).
+            \bigbreak \noindent 
+            It acts as the 3D generalization of the circular points (\(\mathbf{I}, \mathbf{J}\)) in planar projective geometry
+            \bigbreak \noindent 
+            In 3D projective space (\(\mathbb{P}^{3}\)), a single quadratic equation (like \(X_1^2 + X_2^2 + X_3^2 = 0\)) defines a 2D quadric surface. To define a 1D curve (a conic), you must intersect two surfaces:
+            \begin{itemize}
+                \item \(X_4 = 0\): Restricts points to the plane at infinity (\(\mathbfit{\pi }_{\infty }\)).
+                \item \(X_1^2 + X_2^2 + X_3^2 = 0\): Restricts those ideal directions to a specific quadratic curve.
+            \end{itemize}
+            Geometrically, \(X_1^2 + X_2^2 + X_3^2 = 0\) in \(\mathbb{P}^{3}\) is a degenerate quadric (a cone with its vertex at the origin), and \(\Omega _{\infty }\) is the slice of that cone where it hits \(\mathbfit{\pi }_{\infty }\).
+            \bigbreak \noindent 
+            In 3D projective space (\(\mathbb{P}^{3}\)), one equation removes one degree of freedom, meaning a single equation carves out a 2D surface, so you must intersect two surfaces to isolate a 1D curve.
+            \bigbreak \noindent 
+            Visualizing the Specific Equation: \(X_1^2 + X_2^2 + X_3^2 = 0\)
+            \bigbreak \noindent 
+            Notice that the variable \(X_{4}\) is completely missing from the equation \(X_1^2 + X_2^2 + X_3^2 = 0\).
+            \begin{itemize}
+                \item If you find any tuple \((X_1, X_2, X_3)\) that satisfies \(X_1^2 + X_2^2 + X_3^2 = 0\), you can pair it with any value of \(X_4 \in \mathbb{C}\) and the equation still holds.
+                \item In inhomogeneous coordinates (\(X = X_1/X_4\), \(Y = X_2/X_4\), \(Z = X_3/X_4\)), this single equation is \(X^2 + Y^2 + Z^2 = 0\). That is a 2D cone in 3D space with its apex at the origin \((0,0,0)\)—not a 1D curve.
+            \end{itemize}
+            The sum of squares \(X_1^2 + X_2^2 + X_3^2 = 0\) defines a 2D cone because it is a homogeneous quadratic equation in three variables: scaling any solution by a non-zero number produces another solution, which geometrically sweeps out straight lines through the origin.
+            \bigbreak \noindent 
+            Because a cone is made of straight lines (rays) passing through the origin, every single ray on that 2D cone hits the plane at infinity (\(\mathbfit{\pi }_{\infty }\), where \(X_4 = 0\)) at one specific point.
+            \begin{itemize}
+                \item The 2D cone (\(X_1^2 + X_2^2 + X_3^2 = 0\)) is the collection of all lines through the origin pointing in isotropic directions.
+                \item The 1D absolute conic (\(\Omega _{\infty }\), adding \(X_4 = 0\)) is the cross-section where that 2D cone intersects \(\mathbfit{\pi }_{\infty }\)—turning each 1D ray into a 0D point on \(\mathbfit{\pi }_{\infty }\), reducing the 2D surface to a 1D curve.
+            \end{itemize}
+            In projective geometry, a cone is defined simply as any surface made of straight lines passing through a single vertex—and the cross-section of \(X^2 + Y^2 + Z^2 = 0\) actually is a circle (just an imaginary one).
+            \bigbreak \noindent 
+            If you slice a standard real cone \(X^2 + Y^2 - Z^2 = 0\) with a flat plane like \(Z = 1\), you get the equation of a circle:
+            \begin{align*}
+                X^{2}+Y^{2}=1
+            .\end{align*}
+            Now do the exact same slice (\(Z = 1\)) on our equation \(X^2 + Y^2 + Z^2 = 0\):
+            \begin{align*}
+                X^{2}+Y^{2}+1^{2}=0\implies X^{2}+Y^{2}=-1
+            .\end{align*}
+            In complex geometry, \(X^2 + Y^2 = r^2\) is still the equation of a circle—it is simply a circle whose radius is an imaginary number (\(r = i\), so \(r^2 = -1\)).
+            \bigbreak \noindent 
+            More broadly, in geometry, a cone does not even require a circular base:
+            \begin{itemize}
+                \item Take any 1D curve \(C\) (a circle, an ellipse, a parabola, or even a squiggle) sitting on a plane.
+                \item Pick a single vertex point \(V\) not on that plane.
+                \item Connect \(V\) to every point on \(C\) with straight lines.
+            \end{itemize}
+            The resulting 2D surface is a cone with apex \(V\)
+            \bigbreak \noindent 
+            For real coordinates \((X_1, X_2, X_3)\), the sum of squares \(X_1^2 + X_2^2 + X_3^2 = 0\) only holds when \(X_1 = X_2 = X_3 = 0\). Since \((0, 0, 0, 0)^{\mathsf{T}}\) is not a valid homogeneous point in \(\mathbb{P}^{3}\), no real points lie on \(\Omega _{\infty }\).
+            \bigbreak \noindent 
+            Instead, it consists entirely of complex (imaginary) points, such as \((1, i, 0, 0)^{\mathsf{T}}\).
+            \begin{itemize}
+                \item Every real plane \(\mathbfit{\pi }\) intersects \(\mathbfit{\pi }_{\infty }\) in a line \(\mathbfit{\ell }_{\infty }\).
+                \item That line intersects \(\Omega _{\infty }\) in two complex conjugate points—these are precisely the circular points of that specific plane.
+            \end{itemize}
+            In 3D projective space (\(\mathbb{P}^{3}\)), any two distinct 2D planes intersect in a 1D line (just as two flat sheets of paper cross along a single straight crease).
+            \begin{itemize}
+                \item Let \(\boldsymbol{\pi} = (n_1, n_2, n_3, d)^{\mathsf{T}}\) be any ordinary real plane in 3D space, defined by the equation:
+                    \begin{align*}
+                        n_{1}X_{1}+n_{2}X_{2}+n_{3}X_{3}+dX_{4}=0
+                    .\end{align*}
+                \item Let \(\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}\) be the plane at infinity, defined by:
+                    \begin{align*}
+                        X_{4}=0
+                    .\end{align*}
+            \end{itemize}
+            When you intersect them by setting \(X_4 = 0\) inside the equation for \(\mathbfit{\pi }\), the \(dX_{4}\) term vanishes, leaving:
+            \begin{align*}
+                n_{1}X_{1}+n_{2}X_{2}+n_{3}X_{3}=0,\quad X_{4}=0
+            .\end{align*}
+            Now, restrict your view to the 2D plane at infinity (\(\boldsymbol{\pi}_{\infty} \cong \mathbb{P}^2\)). Inside \(\mathbfit{\pi }_{\infty }\):
+            \begin{itemize}
+                \item \(\mathbfit{\ell }_{\infty }\) is a line (\(n_1 X_1 + n_2 X_2 + n_3 X_3 = 0\)).
+                \item \(\Omega _{\infty }\) is a non-degenerate conic (\(X_1^2 + X_2^2 + X_3^2 = 0\)).
+            \end{itemize}
+            By Bézout's theorem, a line and a conic in a 2D projective plane always intersect in 2 points (counting multiplicity). Because \(\mathbfit{\pi }\) is a real plane (so \(n_1, n_2, n_3 \in \mathbb{R}\)) while \(\Omega _{\infty }\) contains no real points:
+            \begin{enumerate}
+                \item Neither intersection point can be real.
+                \item Since the polynomial equations have real coefficients, any complex solutions must come in a complex conjugate pair (\(\mathbf{I}\) and \(\mathbf{J} = \overline{\mathbf{I}}\)).
+            \end{enumerate}
+            You can see this directly using the standard horizontal plane \(X_3 = 0\) (the \(xy\)-plane):
+            \begin{enumerate}
+                \item Find \(\mathbfit{\ell }_{\infty }\): Intersect \(X_3 = 0\) with \(\mathbfit{\pi }_{\infty }\) (\(X_4 = 0\)). Points on \(\mathbfit{\ell }_{\infty }\) have the form \((X_1, X_2, 0, 0)^{\mathsf{T}}\).
+                \item Intersect with \(\Omega _{\infty }\): Plug \((X_1, X_2, 0, 0)^{\mathsf{T}}\) into \(X_1^2 + X_2^2 + X_3^2 = 0\):
+                    \begin{align*}
+                        X_{1}^{2}+X_{2}^{2}+0^{2}=0\implies X_{1}^{2}+X_{2}^{2}=0\implies X_{2}=\pm iX_{1}
+                    .\end{align*}
+                \item Result: Setting \(X_1 = 1\) gives the two intersection points:
+                    \begin{align*}
+                        \mathbf{I}=\left(\begin{matrix}1\\ i\\ 0\\ 0\end{matrix}\right),\qquad \mathbf{J}=\left(\begin{matrix}1\\ -i\\ 0\\ 0\end{matrix}\right)
+                    .\end{align*}
+            \end{enumerate}
+            In 3D projective geometry, any point with \(X_4 = 0\) has the form \(\mathbf{X}_{\infty} = (X_1, X_2, X_3, 0)^{\mathsf{T}}\), which represents a 3D direction vector \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\).
+            \bigbreak \noindent 
+            To lie on the intersection line \(\boldsymbol{\ell}_{\infty} = \boldsymbol{\pi} \cap \boldsymbol{\pi}_{\infty}\), a point \(\mathbf{X}_{\infty }\) must satisfy two conditions simultaneously:
+            \begin{enumerate}
+                \item It lies on \(\mathbfit{\pi }_{\infty }\): Its fourth coordinate is \(X_4 = 0\), so it is a direction \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\).
+                \item It lies on \(\mathbfit{\pi }\): Plugging \((X_1, X_2, X_3, 0)^{\mathsf{T}}\) into the plane equation \(\boldsymbol{\pi}^{\mathsf{T}}\mathbf{X} = 0\) gives:
+                    \begin{align*}
+                        n_{1}X_{1}+n_{2}X_{2}+n_{3}X_{3}+d(0)=0\implies \mathbf{n}^{\mathsf{T}}\mathbf{d}=0
+                    .\end{align*}
+            \end{enumerate}
+            \(\mathbf{X}_{\infty} = (X_1, X_2, X_3, 0)^{\mathsf{T}}\) represents a 3D direction because taking the limit of a point moving infinitely far along a ray in direction \(\mathbf{d}\) causes its finite starting position to vanish, leaving only \(\mathbf{d}\) behind.
+            \bigbreak \noindent 
+            Consider a 3D line starting at any finite point \(\mathbf{P}_0 = (x_0, y_0, z_0)^{\mathsf{T}}\) and moving in the direction \(\mathbf{d} = (d_1, d_2, d_3)^{\mathsf{T}}\). Any finite point along this ray at distance parameter \(t\) has homogeneous coordinates:
+            \begin{align*}
+                \mathbf{X}(t)=\left(\begin{matrix}x_{0}+td_{1}\\ y_{0}+td_{2}\\ z_{0}+td_{3}\\ 1\end{matrix}\right)
+            .\end{align*}
+            Because homogeneous coordinates are invariant to non-zero scaling, divide the entire vector by \(t\) (for \(t \neq 0\)):
+            \begin{align*}
+                \mathbf{X}(t)\sim \left(\begin{matrix}\frac{x_{0}}{t}+d_{1}\\ \frac{y_{0}}{t}+d_{2}\\ \frac{z_{0}}{t}+d_{3}\\ \frac{1}{t}\end{matrix}\right)
+            .\end{align*}
+            Now let the point travel infinitely far down the ray (\(t \to \infty\)):
+            \begin{align*}
+                \lim _{t\rightarrow \infty }\mathbf{X}(t)=\left(\begin{matrix}0+d_{1}\\ 0+d_{2}\\ 0+d_{3}\\ 0\end{matrix}\right)=\left(\begin{matrix}d_{1}\\ d_{2}\\ d_{3}\\ 0\end{matrix}\right)
+            .\end{align*}
+            The terms \(\frac{x_0}{t}, \frac{y_0}{t}, \frac{z_0}{t}\) all go to \(0\). Two parallel lines starting at different locations \(\mathbf{P}_{0}\) and \(\mathbf{Q}_{0}\) arrive at the exact same point at infinity.
+            \bigbreak \noindent 
+            All that distinguishes one point on \(\mathbfit{\pi }_{\infty }\) from another is the ratio \((d_1 : d_2 : d_3)\)—the orientation of the ray.
+        \item \textbf{The \(3 \times 3\) Conic Matrix (\(\mathtt{C} = \mathtt{I}\))}: Because every point on \(\mathbfit{\pi }_{\infty }\) has \(X_4 = 0\) in a metric frame, you can drop the fourth coordinate and parameterize the plane at infinity using 3-vectors \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\) representing 3D directions.
+            \bigbreak \noindent 
+            Within this 2D projective plane (\(\boldsymbol{\pi}_{\infty} \cong \mathbb{P}^2\)), the condition \(X_1^2 + X_2^2 + X_3^2 = 0\) takes the standard planar conic form:
+            \begin{align*}
+                \mathbf{d}^{\mathsf{T}}\mathtt{C}\mathbf{d}=0\quad \text{where}\quad \mathtt{C}=\mathtt{I}_{3\times 3}
+            .\end{align*}
+
+
+
+
+
 
 
     \end{itemize}
@@ -4103,6 +4322,120 @@
     \pagebreak 
     \unsect{Part 0 Results and Definitions}
     \begin{itemize}
+        \item \textbf{Isotropic direction}: An isotropic direction is a non-zero complex vector \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}} \in \mathbb{C}^3\) whose Euclidean dot product with itself is zero (\(\mathbf{d}^{\mathsf{T}}\mathbf{d} = X_1^2 + X_2^2 + X_3^2 = 0\)), meaning it has zero Euclidean length despite not being the zero vector.
+            \bigbreak \noindent 
+            In standard 3D real space (\(\mathbb{R}^{3}\)), the squared length of a vector is X₁² + X₂² + X₃². Because squares of real numbers are always non-negative, the only vector with zero length is the zero vector \((0,0,0)^{\mathsf{T}}\).
+            \bigbreak \noindent 
+            The word isotropic means "the same in every direction." In Euclidean geometry, rotations and uniform scalings preserve angles and length ratios.
+            \bigbreak \noindent 
+            Normally, if you rotate a vector \(\mathbf{v}\), its components change. However, if you apply any 3D rotation matrix \(\mathtt{R}\) to an isotropic vector \(\mathbf{d}\), it remains isotropic:
+            \bigbreak \noindent 
+            \begin{align*}
+                (\mathtt{R}\mathbf{d})^{\mathsf{T}}(\mathtt{R}\mathbf{d})=\mathbf{d}^{\mathsf{T}}(\mathtt{R}^{\mathsf{T}}\mathtt{R})\mathbf{d}=\mathbf{d}^{\mathsf{T}}\mathtt{I}\mathbf{d}=0
+            .\end{align*}
+            In 2D, it is even stronger: the two isotropic directions \(\mathbf{I} = (1, i)^{\mathsf{T}}\) and \(\mathbf{J} = (1, -i)^{\mathsf{T}}\) are eigenvectors of every 2D rotation matrix—rotating them simply scales them by \(e^{\pm i\theta }\), leaving their projective direction completely unchanged.
+            \bigbreak \noindent 
+            A direction with zero Euclidean measure (\(d^2 = 0\)) is called "isotropic" because its angle with every other direction is indeterminate (\(\frac{0}{0}\)), meaning it treats all directions identically and remains completely invariant under rotations.
+        \item \textbf{Group conjugation}: Conjugation transforms an element \(h\) using another element \(g\).
+            \bigbreak \noindent 
+            Suppose \(G\) is a group of invertible matrices. Then
+            \[
+                A \longmapsto BAB^{-1}.
+            \]
+            This is closely related to a change of basis. Conjugation can be understood as expressing an operation relative to a transformed coordinate system.
+            \bigbreak \noindent 
+            In group theory, conjugation of \(b\) by \(a\) has the form
+            \[
+                aba^{-1}
+            \]
+            where \(a,b\in G\).
+
+            Some textbooks use the convention
+            \[
+                a^{-1}ba
+            \]
+            instead. Both describe conjugation, with inverse choices of conjugating element.
+        \item \textbf{Subgroups}: A subgroup is a subset of a group that is itself a group under the same operation.
+            \bigbreak \noindent 
+            If \(H\) is a subgroup of \(G\), we write
+            \[
+                H\leq G.
+            \]
+            To be a subgroup, \(H\) must satisfy three conditions.
+            \begin{enumerate}
+                \item Identity \(\ e\in H\).
+                \item Closure \(\ a,b\in H\implies ab\in H\).
+                \item Inverses \(\ a\in H\implies a^{-1}\in H\).
+            \end{enumerate}
+            Associativity is inherited from \(G\).
+        \item \textbf{Normal subgroups}: A normal subgroup is a subgroup that remains unchanged as a set under conjugation by every element of the larger group.
+            \bigbreak \noindent 
+            We write
+            \[
+                H\trianglelefteq G.
+            \]
+            The defining condition is
+            \[
+                gHg^{-1}=H\quad\text{for every }g\in G
+            \]
+            where
+            \[
+                gHg^{-1}=\{ghg^{-1}:h\in H\}.
+            \]
+            In other words, for every \(g\in G\) and \(h\in H\),
+            \[
+                ghg^{-1}\in H.
+            \]
+            Individual elements may change under conjugation, provided they remain in \(H\).
+        \item \textbf{Quotient groups}: A quotient group is a group formed by treating certain elements of an existing group as equivalent.
+            \bigbreak \noindent 
+            The central idea is that we take a group \(G\), choose a subgroup \(N\), and treat every element of \(N\) as the identity. This forces some other elements of \(G\) to become equivalent as well.
+            \bigbreak \noindent 
+            We write the resulting group as
+            \[
+                G/N
+            \]
+            where \(N\) must be a normal subgroup of \(G\).
+            \bigbreak \noindent 
+            Consider the integers under addition,
+            \[
+                G=(\mathbb Z,+).
+            \]
+            Choose the subgroup of multiples of 3,
+            \[
+                N=3\mathbb Z=\{\ldots,-6,-3,0,3,6,\ldots\}.
+            \]
+            Now declare two integers equivalent whenever their difference belongs to \(N\).
+            \[
+                a\sim b \iff a-b\in 3\mathbb Z.
+            \]
+            For example,
+            \[
+                1\sim 4\sim 7\sim 10
+            \]
+            because their differences are multiples of 3. This partitions the integers into three sets.
+            \begin{center}
+                \begin{tabularx}{\textwidth}{@{}XX@{}}
+                    \toprule
+                    \textbf{Coset}&	\textbf{Elements} \\
+                    \midrule
+                    \(0+N\)	&\(\ldots,-6,-3,0,3,6,\ldots\) \\[2ex]
+                    \(1+N\)	&\(\ldots,-5,-2,1,4,7,\ldots\) \\[2ex]
+                    \(2+N\)	&\(\ldots,-4,-1,2,5,8,\ldots\)
+                    \bottomrule
+                \end{tabularx}
+            \end{center}
+            These sets are called cosets. The quotient group is
+            \[
+                \mathbb Z/3\mathbb Z
+                =\{N,1+N,2+N\}.
+            \]
+            We usually abbreviate this as
+            \[
+                \mathbb Z_3=\{[0],[1],[2]\}.
+            \]
+            The quotient group has only three elements, each of which is itself a set of integers.
+        \item \textbf{Cosets}: In group theory, a coset is a "shifted" copy of a subgroup \(H\) inside a larger group \(G\). Given an element \(g \in G\), the left coset is \(gH = \{gh : h \in H\}\) and the right coset is \(Hg = \{hg : h \in H\}\)
         \item \textbf{Rotation DOF}: A pure rotation in 3D space has 3 degrees of freedom (typically roll, pitch, and yaw), and in general \(n\)-dimensional space it has \(\frac{n(n-1)}{2}\) degrees of freedom—so 1 in 2D
         \item \textbf{Guassian curvature}: Gaussian curvature (\(K\)) is a measure of how a surface curves at a point, defined as the product of its two principal curvatures, \(K = \kappa_1 \kappa_2\). Unlike mean curvature, it is an intrinsic invariant: bending a surface without stretching, tearing, or folding leaves \(K\) unchanged
             \bigbreak \noindent 
@@ -4616,7 +4949,7 @@
                 \begin{itemize}
                     \item \textbf{Fixed Points \& Eigenvalues:} It fixes the two complex circular points at infinity \(\mathbf{I} = (1, i, 0)^T\) and \(\mathbf{J} = (1, -i, 0)^T\) with eigenvalues \(e^{\mp i\theta }\) (encoding rotation), plus a third finite fixed point \(\mathbf{p} = (x_0, y_0, 1)^T\) called the pole with eigenvalue \(1\).
                     \item \textbf{Geometric Meaning:} Any 2D rotation plus translation is equivalent to a pure rotation by \(\theta \) around the pole \(\mathbf{p}\). Shifting the origin to \(\mathbf{p}\) via a change of basis (\(V = [\mathbf{I}, \mathbf{J}, \mathbf{p}]\)) eliminates the translation, diagonalizing \(H_{E}\) into pure complex scaling.
-                    \item \textbf{Pure Translation Special Case (\(\theta = 0\)):} No finite fixed point exists. The pole moves to infinity at \((t_x, t_y, 0)^T\), all three eigenvalues collapse to \(1\) (making \(H_{E}\) non-diagonalizable), the entire line at infinity \(\mathbf{l}_{\infty }\) is fixed pointwise, and all lines parallel to \(\mathbf{t}\) remain fixed.
+                    \item \textbf{Pure Translation Special Case (\(\theta = 0\)):} No finite fixed point exists. The pole moves to infinity at \((t_x, t_y, 0)^T\), all three eigenvalues collapse to \(1\) (making \(H_{E}\) non-diagonalizable), the entire line at infinity \(\mathbf{\ell}_{\infty }\) is fixed pointwise, and all lines parallel to \(\mathbf{t}\) remain fixed.
                 \end{itemize}
             \item \textbf{Similarity Matrix (\(H_{S}\))}:
                 \begin{itemize}
@@ -4625,7 +4958,7 @@
                 \end{itemize}
             \item \textbf{Affine Matrix (\(H_{A}\))}:
                 \begin{itemize}
-                    \item \textbf{Fixed Points:} Its two ideal fixed points on \(\mathbf{l}_{\infty }\) can be either real or complex conjugates depending on the linear submatrix, though the line at infinity \(\mathbf{l}_\infty = (0, 0, 1)^T\) connecting them is always real and invariant as a set.
+                    \item \textbf{Fixed Points:} Its two ideal fixed points on \(\mathbf{\ell}_{\infty }\) can be either real or complex conjugates depending on the linear submatrix, though the line at infinity \(\mathbf{\ell}_\infty = (0, 0, 1)^T\) connecting them is always real and invariant as a set.
                 \end{itemize}
             \item \textbf{Planes}: A plane in 3-space may be written as
                 \begin{align*}
@@ -4707,7 +5040,7 @@
             \begin{enumerate}
                 \item[(i)] $\mathtt{L}$ has rank 2. Its 2-dimensional null-space is spanned by the pencil of planes with the line as axis (in fact $\mathtt{LW}^{*\mathsf{T}} = \mathtt{0}$, with $\mathtt{0}$ a $4 \times 2$ null-matrix).
                 \item[(ii)] The representation has the required 4 degrees of freedom for a line. This is accounted as follows: the skew-symmetric matrix has 6 independent non-zero elements, but only their 5 ratios are significant, and furthermore because $\det \mathtt{L} = 0$ the elements satisfy a (quadratic) constraint (see below). The net number of degrees of freedom is then 4.
-                \item[(iii)] The relation $\mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}$ is the generalization to 4-space of the vector product formula $\mathbf{l} = \mathbf{x} \times \mathbf{y}$ of $\mathbb{P}^2$ for a line $\mathbf{l}$ defined by two points $\mathbf{x}$ and $\mathbf{y}$ all represented by 3-vectors.
+                \item[(iii)] The relation $\mathtt{L} = \mathbf{AB}^{\mathsf{T}} - \mathbf{BA}^{\mathsf{T}}$ is the generalization to 4-space of the vector product formula $\mathbf{\ell} = \mathbf{x} \times \mathbf{y}$ of $\mathbb{P}^2$ for a line $\mathbf{\ell}$ defined by two points $\mathbf{x}$ and $\mathbf{y}$ all represented by 3-vectors.
                 \item[(iv)] The matrix $\mathtt{L}$ is independent of the points $\mathbf{A}$ and $\mathbf{B}$ used to define it, since if a different point $\mathbf{C}$ on the line is used, with $\mathbf{C} = \mathbf{A} + \mu \mathbf{B}$, then the resulting matrix is
                     \begin{align*}
                         \hat{\mathtt{L}} &= \mathbf{AC}^{\mathsf{T}} - \mathbf{CA}^{\mathsf{T}} = \mathbf{A}(\mathbf{A}^{\mathsf{T}} + \mu \mathbf{B}^{\mathsf{T}}) - (\mathbf{A} + \mu \mathbf{B})\mathbf{A}^{\mathsf{T}} \\
@@ -4771,14 +5104,14 @@
                 \item[(i)] A conic has 5 degrees of freedom. These correspond to the six independent elements of a \(3 \times 3\) symmetric matrix less one for scale.
                 \item[(ii)] Five points in general position define a conic.
                 \item[(iii)] If the matrix \(\mathtt{C}\) is singular, then the conic is degenerate (such as a pair of lines or a repeated line), and may be defined by fewer points.
-                \item[(iv)] A conic defines a polarity between a point and a line. The line \(\mathbf{l} = \mathtt{C}\mathbf{x}\) is the polar line of \(\mathbf{x}\) with respect to \(\mathtt{C}\). In the case that \(\mathtt{C}\) is non-singular and \(\mathbf{x}\) is outside the conic, the polar line connects the points of contact with \(\mathtt{C}\) of the two lines through \(\mathbf{x}\) tangent to \(\mathtt{C}\). If \(\mathbf{x}\) lies on \(\mathtt{C}\), then \(\mathtt{C}\mathbf{x}\) is the tangent line to \(\mathtt{C}\) at \(\mathbf{x}\).
-                \item[(v)] The intersection of a line \(\mathbf{l}\) with a conic \(\mathtt{C}\) is a pair of points (a 0-dimensional point conic / degenerate binary form). Parameterizing the line via its null space as \(\mathbf{x} = \mathtt{N}\mathbf{u}\) (where \(\mathbf{l}^{\mathsf{T}}\mathtt{N} = \mathbf{0}^{\mathsf{T}}\) and \(\mathtt{N}\) is \(3 \times 2\)), points on \(\mathbf{l}\) lie on \(\mathtt{C}\) if \(\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x} = \mathbf{u}^{\mathsf{T}}\mathtt{N}^{\mathsf{T}}\mathtt{C}\mathtt{N}\mathbf{u} = 0\), giving the \(2 \times 2\) quadratic form \(\mathtt{Q}_{1\text{D}} = \mathtt{N}^{\mathsf{T}}\mathtt{C}\mathtt{N}\).
+                \item[(iv)] A conic defines a polarity between a point and a line. The line \(\mathbf{\ell} = \mathtt{C}\mathbf{x}\) is the polar line of \(\mathbf{x}\) with respect to \(\mathtt{C}\). In the case that \(\mathtt{C}\) is non-singular and \(\mathbf{x}\) is outside the conic, the polar line connects the points of contact with \(\mathtt{C}\) of the two lines through \(\mathbf{x}\) tangent to \(\mathtt{C}\). If \(\mathbf{x}\) lies on \(\mathtt{C}\), then \(\mathtt{C}\mathbf{x}\) is the tangent line to \(\mathtt{C}\) at \(\mathbf{x}\).
+                \item[(v)] The intersection of a line \(\mathbf{\ell}\) with a conic \(\mathtt{C}\) is a pair of points (a 0-dimensional point conic / degenerate binary form). Parameterizing the line via its null space as \(\mathbf{x} = \mathtt{N}\mathbf{u}\) (where \(\mathbf{\ell}^{\mathsf{T}}\mathtt{N} = \mathbf{0}^{\mathsf{T}}\) and \(\mathtt{N}\) is \(3 \times 2\)), points on \(\mathbf{\ell}\) lie on \(\mathtt{C}\) if \(\mathbf{x}^{\mathsf{T}}\mathtt{C}\mathbf{x} = \mathbf{u}^{\mathsf{T}}\mathtt{N}^{\mathsf{T}}\mathtt{C}\mathtt{N}\mathbf{u} = 0\), giving the \(2 \times 2\) quadratic form \(\mathtt{Q}_{1\text{D}} = \mathtt{N}^{\mathsf{T}}\mathtt{C}\mathtt{N}\).
                 \item[(vi)] Under the point transformation \(\mathbf{x}' = \mathtt{H}\mathbf{x}\), a (point) conic transforms as
             \end{enumerate}
             \begin{align*}
                 \mathtt{C}^{\prime }=\mathtt{H}^{-\mathsf{T}}\mathtt{CH}^{-1}
             .\end{align*}
-            The dual of a conic is also a conic (a line conic / dual conic). Dual conics are equations on lines: the tangent lines \(\mathbf{l}\) to the point conic \(\mathtt{C}\) satisfy \(\mathbf{l}^{\mathsf{T}}\mathtt{C}^{*}\mathbf{l} = 0\), where \(\mathtt{C}^{*} = \operatorname{adjoint}\mathtt{C}\), or \(\mathtt{C}^{-1}\) if \(\mathtt{C}\) is invertible. Under the point transformation \(\mathbf{x}' = \mathtt{H}\mathbf{x}\), a dual conic transforms as
+            The dual of a conic is also a conic (a line conic / dual conic). Dual conics are equations on lines: the tangent lines \(\mathbf{\ell}\) to the point conic \(\mathtt{C}\) satisfy \(\mathbf{\ell}^{\mathsf{T}}\mathtt{C}^{*}\mathbf{\ell} = 0\), where \(\mathtt{C}^{*} = \operatorname{adjoint}\mathtt{C}\), or \(\mathtt{C}^{-1}\) if \(\mathtt{C}\) is invertible. Under the point transformation \(\mathbf{x}' = \mathtt{H}\mathbf{x}\), a dual conic transforms as
             \begin{align*}
                 \mathtt{C}^{*^{\prime }}=\mathtt{HC}^{*}\mathtt{H}^{\mathsf{T}}
             .\end{align*}
@@ -4872,6 +5205,38 @@
         \item \textbf{Result 3.6 (Chasles's theorem)}: Any particular translation and rotation is equivalent to a rotation about a screw axis together with a translation along the screw axis. The screw axis is parallel to the rotation axis.
             \bigbreak \noindent 
             In the case of a translation and an orthogonal rotation axis (termed planar motion), the motion is equivalent to a rotation alone about the screw axis.
+        \item \textbf{The plane at infinity}: In planar projective geometry identifying the line at infinity, $\mathbf{\ell}_{\infty }$, allowed affine properties of the plane to be measured. Identifying the circular points on $\mathbf{\ell}_{\infty }$ then allowed the measurement of metric properties. In the projective geometry of 3-space the corresponding geometric entities are the plane at infinity, $\boldsymbol{\pi}_{\infty }$, and the absolute conic, $\Omega_{\infty }$
+            \bigbreak \noindent 
+            The plane at infinity has the canonical position $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$ in affine 3-space. It contains the directions $\mathbf{D} = (X_{1}, X_{2}, X_{3}, 0)^{\mathsf{T}}$, and enables the identification of affine properties such as parallelism. In particular:
+            \begin{itemize}
+                \item Two planes are parallel if, and only if, their line of intersection is on $\boldsymbol{\pi}_{\infty}$.
+                \item A line is parallel to another line, or to a plane, if the point of intersection is on $\boldsymbol{\pi}_{\infty}$.
+            \end{itemize}
+        \item \textbf{Result 3.7}: The plane at infinity, $\boldsymbol{\pi}_{\infty }$, is a fixed plane under the projective transformation $H$ if, and only if, $H$ is an affinity
+            \begin{enumerate}
+                \item[(i)] The plane $\boldsymbol{\pi}_{\infty}$ is, in general, only fixed as a set under an affinity; it is not fixed pointwise.
+                \item[(ii)] Under a particular affinity (for example a Euclidean motion) there may be planes in addition to $\boldsymbol{\pi}_{\infty}$ which are fixed. However, only $\boldsymbol{\pi}_{\infty}$ is fixed under any affinity.
+            \end{enumerate}
+        \item \textbf{Subordinate transformation}: "Subordinate" means a lower-dimensional transformation that is naturally inherited or restricted from a higher-dimensional one.
+            \bigbreak \noindent 
+            Instead of defining a brand-new transformation from scratch on the 2D plane \(\mathbfit{\pi }\), you simply take the 3D transformation acting on the entire space \(\mathbb{P}^{3}\) and look at what it does specifically to the points living inside \(\mathbfit{\pi }\).
+        \item \textbf{The absolute conic}: The absolute conic, $\Omega_{\infty}$, is a (point) conic on $\boldsymbol{\pi}_{\infty}$. In a metric frame $\boldsymbol{\pi}_{\infty} = (0, 0, 0, 1)^{\mathsf{T}}$, and points on $\Omega_{\infty}$ satisfy
+            \[
+                \left.
+                    \begin{aligned}
+                        X_{1}^{2} + X_{2}^{2} + X_{3}^{2} &= 0 \\
+                        X_{4} &= 0
+                    \end{aligned}
+                \right\}.
+            \]
+            Note that two equations are required to define $\Omega_{\infty}$. For directions on $\boldsymbol{\pi}_{\infty}$ (i.e.\ points with $X_{4} = 0$) the defining equation can be written
+            \[
+                (X_{1}, X_{2}, X_{3})\mathtt{I}(X_{1}, X_{2}, X_{3})^{\mathsf{T}} = 0
+            \]
+            so that $\Omega_{\infty}$ corresponds to a conic $\mathtt{C}$ with matrix $\mathtt{C} = \mathtt{I}$. It is thus a conic of purely imaginary points on $\boldsymbol{\pi}_{\infty}$.
+            \bigbreak \noindent 
+            The conic $\Omega _{\infty }$ is a geometric representation of the 5 additional degrees of freedom that are required to specify metric properties in an affine coordinate frame. A key property of $\Omega _{\infty }$ is that it is a fixed conic under any similarity transformation. 
+
 
 
     \end{itemize}
@@ -5879,7 +6244,7 @@
             The point stays on its sheet, and its horizontal arrow swings through \(\theta\) around the spot where the line pierces that sheet. That is precisely what rotating about the line means.
         \item \textbf{Finding the angle to swing around $\hat{n}$}: For roll \(\phi\), pitch \(\theta\), and yaw \(\psi\), form \(Q_3=R_z(\psi)R_y(\theta)R_x(\phi)\) using your plane convention. The angle of the equivalent single rotation about the axis is
             \[
-                \boxed{\alpha=\cos^{-1}\!\left(\frac{\operatorname{tr}(Q_3)-1}{2}\right)},
+                \alpha=\cos^{-1}\!\left(\frac{\operatorname{tr}(Q_3)-1}{2}\right),
             \]
             where \(\operatorname{tr}(Q_3)\) is the sum of the three diagonal entries. This gives the angle between \(0^\circ\) and \(180^\circ\).
             \bigbreak \noindent 
