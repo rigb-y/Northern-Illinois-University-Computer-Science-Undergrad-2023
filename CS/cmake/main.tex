@@ -1,0 +1,578 @@
+\documentclass{report}
+
+\input{~/dev/latex/template/preamble.tex}
+\input{~/dev/latex/template/macros.tex}
+
+\title{\Huge{}}
+\author{\huge{Nathan Warner}}
+\date{\huge{}}
+\fancyhf{}
+\rhead{}
+\fancyhead[R]{\itshape Warner} % Left header: Section name
+\fancyhead[L]{\itshape\leftmark}  % Right header: Page number
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt} % Optional: Removes the header line
+%\pagestyle{fancy}
+%\fancyhf{}
+%\lhead{Warner \thepage}
+%\rhead{}
+% \lhead{\leftmark}
+%\cfoot{\thepage}
+%\setborder
+% \usepackage[default]{sourcecodepro}
+% \usepackage[T1]{fontenc}
+
+% Change the title
+\hypersetup{
+    pdftitle={CMake}
+}
+
+\begin{document}
+    % \maketitle
+        \begin{titlepage}
+       \begin{center}
+           \vspace*{1cm}
+    
+           \textbf{CMake}
+    
+           \vspace{0.5cm}
+            
+                
+           \vspace{1.5cm}
+    
+           \textbf{Nathan Warner}
+    
+           \vfill
+                
+                
+           \vspace{0.8cm}
+         
+           \includegraphics[width=0.4\textwidth]{~/niu/seal.png}
+                
+           Computer Science \\
+           Northern Illinois University\\
+           United States\\
+           
+                
+       \end{center}
+    \end{titlepage}
+    \tableofcontents
+    \pagebreak 
+    \unsect{CMake}
+    \subsection{Part 0: An introduction}
+    \begin{itemize}
+        \item \textbf{CMake Generators}: CMake is a configuration program, sometimes called a "meta" build system. As with other configuration systems, CMake is not ultimately responsible for running the commands which produce the software build. Instead, CMake generates a build system based on project, environment, and user-provided configuration information.       
+            \bigbreak \noindent 
+            CMake supports multiple build systems as the output of this configuration process. These output backends are called "generators", because they generate the build system.
+            \bigbreak \noindent 
+            Which generator is used can be controlled via the CMAKE\_GENERATOR environment variable, or the cmake -G option.
+        \item \textbf{Outputs}: Software builds often have several variants which we might be interested in. These variants have names like Debug, Release, RelWithDebInfo, and MinSizeRel, with properties corresponding to the name of the given variant.
+            \bigbreak \noindent 
+            A single-configuration build system always builds the software the same way, if it is generated to produce Debug builds it will always produce a Debug build. A multi-configuration build system can produce different outputs depending on the configuration specified at build time.
+            \bigbreak \noindent 
+             The terms build configuration and build type are synonymous. When dealing with single-configuration generators, which only support a single variant, the generated variant is usually called the "build type".
+             \bigbreak \noindent 
+             When dealing with multi-configuration generators, the available variants are usually called the "build configurations". Selecting a variant at build time is usually called "selecting a configuration" and referred to by flags and variables as the "config".
+             \bigbreak \noindent 
+             However, this convention is not universal. Both technical and colloquial documentation often mix the two terms. Configuration and config are considered the more correct in contexts which generically address both single and multi-configuration generators.
+             \bigbreak \noindent 
+             When using a single-configuration generator, the build type is selected based on the CMAKE\_BUILD\_TYPE environment variable, or can be specified directly when invoking CMake via 
+             \begin{cmakecode}
+                 cmake -DCMAKE_BUILD_TYPE=<config>.
+             \end{cmakecode}
+             When using a multi-configuration generator, the build configuration is specified at build time using either a build-system specific mechanism, or via the option
+             \begin{cmakecode}
+                 cmake --build --config   
+             \end{cmakecode}
+         \item \textbf{Usage basics}: 
+             \begin{description}
+                 \item[{\mintinline[ignorelexererrors=true]{cmake}{cmake -S <dir>}}] Specifies the project root directory, where CMake will find the project to be built. This contains the root {\mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt}} file which will be discussed in Step 1 of the tutorial. When unspecified, defaults to the current working directory.
+                 \item[{\mintinline[ignorelexererrors=true]{cmake}{cmake -B <dir>}}] Specifies the build directory, where CMake will output the files for the generated build system, as well as artifacts of the build itself when the build system is run. When unspecified, defaults to the current working directory.
+                 \item[{\mintinline[ignorelexererrors=true]{cmake}{cmake -G <generator-name>}}] Specifies the build system generator to use (such as {\mintinline[ignorelexererrors=true]{cmake}{Ninja}}, {\mintinline[ignorelexererrors=true]{cmake}{Unix Makefiles}}, or {\mintinline[ignorelexererrors=true]{cmake}{Visual Studio 17 2022}}). When unspecified, CMake selects a default generator for the host platform. Run {\mintinline[ignorelexererrors=true]{cmake}{cmake --help}} to view the list of generators available on your system.
+                 \item[{\mintinline[ignorelexererrors=true]{cmake}{cmake --build <dir>}}] Runs the build system in the specified build directory. This is a generic command for all generators. For multi-configuration generators, the desired configuration can be requested via:
+                     \begin{cmakecode}
+                         cmake --build <dir> --config <cfg>
+                     \end{cmakecode}
+             \end{description}
+             We can't reuse the build directory with different generators. It is necessary to delete the build directory between CMake runs if you want to switch to a different generator using the same build directory.
+        \item \textbf{A simple example}: Consider a hello world C++ program.
+            \begin{verbatim}
+                Step0/
+                ├── CMakeLists.txt
+                └── HelloWorld.cxx
+            \end{verbatim}
+            With
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                cmake_minimum_required(VERSION 3.23)
+
+                project(Tutorial)
+
+                add_executable(hello)
+                target_sources(hello
+                    PRIVATE
+                    HelloWorld.cxx
+                )
+            \end{cmakecode}
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            cmake -S . -B build -G Ninja
+            cmake --build build
+            \end{cmakecode}
+            \bigbreak \noindent 
+            cmake --build build produced the binary because --build tells CMake to invoke the underlying build tool (Ninja) to actually compile and link your targets.
+            \bigbreak \noindent 
+            This build produces a
+            \bigbreak \noindent 
+            \begin{bashcode}
+            build/cmake_install.cmake
+            \end{bashcode}
+            \bigbreak \noindent 
+            This is a generated install script in the build directory (one per directory containing a {\mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt}}). It is executed by the install rule, e.g. via {\mintinline[ignorelexererrors=true]{cmake}{cmake -{}}-install <dir>}, to copy the built targets and files to {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_PREFIX}}, honoring install configurations and components and recording installed paths in {\mintinline[ignorelexererrors=true]{cmake}{install\_manifest.txt}}.
+            \bigbreak \noindent 
+            To execute the generated cmake\_install.cmake script and install your built files, run cmake --install build (with an optional --prefix flag to specify a custom destination directory).
+            \bigbreak \noindent 
+            Before running the install command, ensure your CMakeLists.txt actually contains install() rules—otherwise, cmake\_install.cmake will run without copying any files.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            install(TARGETS my_app DESTINATION bin)
+            \end{cmakecode}
+            For libraries and headers
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                install(TARGETS my_lib
+                    ARCHIVE DESTINATION lib
+                    LIBRARY DESTINATION lib
+                    PUBLIC_HEADER DESTINATION include
+                )
+            \end{cmakecode}
+
+    \end{itemize}
+
+    \pagebreak 
+    \subsection{Part 1: Getting started}
+    \begin{itemize}
+        \item \textbf{Background}: Typical usage of CMake revolves around one or more files named CMakeLists.txt. This file is sometimes referred to as a "lists file" or "CML". Within a given software project, a CMakeLists.txt will exist within any directory where we want to provide instructions to CMake on how to handle files and operations local to that directory or subdirectories. Each consists of a set of commands which describe some information or actions relevant to building the software project.
+            \bigbreak \noindent 
+            Not every directory in a software project needs a CML, but it's strongly recommended that the project root contains one. This will serve as the entry point for CMake for its initial setup during configuration. This root CML should always contain the same two commands at or near the top the file. 
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            cmake_minimum_required(VERSION 3.23)
+
+            project(MyProjectName)
+            \end{cmakecode}
+            \bigbreak \noindent 
+            The {\mintinline[ignorelexererrors=true]{cmake}{cmake_minimum_required()}} is a compatibility guarantee provided by CMake to the project developer. When called, it ensures that CMake will adopt the behavior of the listed version. If a later version of CMake is invoked on a CML containing the above code, it will act exactly as if it were CMake 3.23.
+            \bigbreak \noindent 
+            The {\mintinline[ignorelexererrors=true]{cmake}{project()}} command is a conceptually simple command which provides a complex function. It informs CMake that what follows is the description of a distinct software project of a given name (as opposed to a shell-like script). When CMake sees the {\mintinline[ignorelexererrors=true]{cmake}{project()}} command it performs various checks to ensure the environment is suitable for building software; such as checking for compilers and other build tooling, and discovering properties like the endianness of the host and target machines.
+        \item \textbf{Backbone commands}: 
+            \begin{description}
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{add_executable(<name> [sources...])}}] Creates an executable target named {\mintinline[ignorelexererrors=true]{cmake}{<name>}}. Source files may be listed here or added later with {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}}.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{add_library(<name> [STATIC|SHARED|MODULE|INTERFACE] [sources...])}}] Creates a library target named {\mintinline[ignorelexererrors=true]{cmake}{<name>}}. The type keyword selects the kind of library to build (or {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} for a header-only/usage-requirements target); if omitted, the type is controlled by {\mintinline[ignorelexererrors=true]{cmake}{BUILD_SHARED_LIBS}} or defaults to static.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{target_sources(<target> <PRIVATE|PUBLIC|INTERFACE> <sources>... [FILE_SET <set> TYPE <type> ...])}}] Adds source files to an existing target. The scope keyword controls propagation: {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}} applies only to the target, {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}} applies to the target and its consumers, and {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} applies only to consumers. The {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}} form declares a named set of files (such as headers) with associated metadata like base directories.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{target_link_libraries(<target> <PRIVATE|PUBLIC|INTERFACE> <items>...)}}] Specifies libraries or targets to link to a target, and propagates usage requirements (include directories, compile options, etc.) according to the scope keyword. Link dependencies can also be chained transitively across targets.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{target_include_directories(<target> <PRIVATE|PUBLIC|INTERFACE> <dirs>...)}}] Adds include directories to a target. The scope keyword controls propagation: {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}} adds them for this target only, {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}} adds them for this target and its consumers, and {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} adds them for consumers only.
+            \end{description}
+        \item \textbf{A first project}: The first two commands we have already introduced, {\mintinline[ignorelexererrors=true]{cmake}{cmake_minimum_required()}} and {\mintinline[ignorelexererrors=true]{cmake}{project()}}. There is no usage of CMake where the first command in a root CML will be anything other than {\mintinline[ignorelexererrors=true]{cmake}{cmake_minimum_required()}}. There are some advanced usages where {\mintinline[ignorelexererrors=true]{cmake}{project()}} might not be the second command in a CML, but for our purposes it always will be.
+            \bigbreak \noindent 
+            The next command we need is {\mintinline[ignorelexererrors=true]{cmake}{add_executable()}}. This command creates a target. In CMake lingo, a target is a name the developer gives to a collection of properties.
+            \bigbreak \noindent 
+            Some examples of properties a target might want to keep track of are:
+            \begin{itemize}
+                \item The artifact kind (executable, library, header collection, etc)
+                \item Source files
+                \item Include directories
+                \item Output name of an executable or library
+                \item Dependencies
+                \item Compiler and linker flags
+            \end{itemize}
+            The mechanisms of CMake are often best understood as describing and manipulating targets and their properties. There are many more properties than those listed here.
+            \bigbreak \noindent 
+            Targets themselves are simply names, a handle to this collection of properties. Using the {\mintinline[ignorelexererrors=true]{cmake}{add_executable()}} command is as easy as specifying the name we want to use for the target.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            add_executable(MyProgram)
+            \end{cmakecode}
+            Now that we have a name for our target, we can start associating properties with it like source files we want to build and link. The primary command for this is {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}}, which takes as arguments a target name followed by one or more collections of files.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                target_sources(MyProgram
+                    PRIVATE
+                    main.cxx
+                )
+            \end{cmakecode}
+            Paths in CMake are generally either absolute, or relative to the {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_CURRENT_SOURCE_DIR}}. Each collection of files is prefixed by a scope keyword.
+            \bigbreak \noindent 
+            Typically, nothing depends on an executable. Other programs and libraries don't need to link to an executable, or inherit headers, or anything of that nature. So the appropriate scope to use here is {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}}, which informs CMake that this property only belongs to {\mintinline[ignorelexererrors=true]{cmake}{MyProgram}} and is not inheritable.
+            \bigbreak \noindent 
+            This rule is true almost everywhere. Outside advanced and esoteric usages, the scope keyword for executables should always be {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}}. The same holds for implementation files generally, regardless of whether the target is an executable or a library. The only target which needs to "see" the {\mintinline[ignorelexererrors=true]{cmake}{.cxx}} files is the target building them.
+            \bigbreak \noindent 
+            Consider the structure
+            \begin{verbatim}
+                Step1
+                ├── CMakeLists.txt
+                ├── MathFunctions
+                │   ├── CMakeLists.txt
+                │   ├── MathFunctions.cxx
+                │   └── MathFunctions.h
+                └── Tutorial
+                    ├── CMakeLists.txt
+                    └── Tutorial.cxx
+            \end{verbatim}
+            \bigbreak \noindent 
+            For now, we can specify everything in the top level {\mintinline[ignorelexererrors=true]{cmake}{CMakeList.txt}}
+            \bigbreak \noindent 
+            \begin{cmakecode}
+cmake_minimum_required(VERSION 3.23)
+project(Tutorial)
+
+# Create the target binary named Tutorial, and add its source file
+add_executable(Tutorial)
+target_sources(Tutorial PRIVATE Tutorial/Tutorial.cxx)
+
+# Create the target library named MathFunctions
+add_library(MathFunctions)
+
+# Link the MathFunctions target library to the Tutorial target
+target_link_libraries(Tutorial PRIVATE MathFunctions)
+
+# Add source files for the MathFunctions library target
+target_sources(
+    MathFunctions
+    PRIVATE
+    MathFunctions/MathFunctions.cxx
+    MathFunctions/MathFunctions.h
+)
+
+# For those that link against the MathFunctions library target (INTERFACE), include the 
+# directory ${CMAKE_CURRENT_SOURCE_DIR}/MathFunctions (so #include "MathFunctions.h")
+# can be written in stead of #include "MathFunctions/MathFunctions.h"
+target_include_directories(MathFunctions
+    INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/MathFunctions
+)
+            \end{cmakecode}
+            \bigbreak \noindent 
+            \begin{bashcode}
+                cmake -S . -B build -G Ninja && cmake --build build
+            \end{bashcode}
+            \bigbreak \noindent 
+            However, let's puts Tutorial target commands in {\mintinline[ignorelexererrors=true]{cmake}{Tutorial/CMakeLists.txt}} and MathFunctions target commands in {\mintinline[ignorelexererrors=true]{cmake}{MathFunctions/CMakeLists.txt}}
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                # Root level CMakeLists.txt
+
+                cmake_minimum_required(VERSION 3.23)
+                project(Tutorial)
+
+                # Tutorial links MathFunctions, so build that target first
+                add_subdirectory(MathFunctions)
+                add_subdirectory(Tutorial)
+            \end{cmakecode}
+            \bigbreak \noindent 
+            \begin{cmakecode}
+             # MathFunctions/CMakeLists.txt
+             
+             # Create the target library named MathFunctions
+             add_library(MathFunctions)
+             
+             # Add source files for the MathFunctions library target
+             target_sources(
+                 MathFunctions
+                 PRIVATE
+                 MathFunctions.cxx
+                 MathFunctions.h
+             )
+             
+             # For those that link against the MathFunctions library target (INTERFACE), include the 
+             # directory ${CMAKE_CURRENT_SOURCE_DIR}/MathFunctions (so #include "MathFunctions.h")
+             # can be written in stead of #include "MathFunctions/MathFunctions.h"
+             target_include_directories(MathFunctions
+                 INTERFACE
+                 ${CMAKE_CURRENT_SOURCE_DIR}
+             )
+            \end{cmakecode}
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                # Tutorial/CMakeLists.txt
+
+                # Create the target binary named Tutorial, and add its source file
+                add_executable(Tutorial)
+                target_sources(Tutorial PRIVATE Tutorial.cxx)
+
+                # Link the MathFunctions target library to the Tutorial target
+                target_link_libraries(Tutorial PRIVATE MathFunctions)
+            \end{cmakecode}
+        \item \textbf{add\_library}: We only need to introduce one more command to build a library, {\mintinline[ignorelexererrors=true]{cmake}{add_library()}}. This works exactly like \mintinline[ignorelexererrors=true]{cmake}{add_executable()}, but for libraries.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            add_library(MyLibrary)
+            \end{cmakecode}
+            \bigbreak \noindent 
+            However, now is a good time to introduce header files. Header files are not directly built as translation units, which is to say they are not a build requirement. They are a usage requirement. We need to know about header files in order to build other parts of a given target.
+            \bigbreak \noindent 
+            As such, header files are described slightly differently than implementation files like \mintinline[ignorelexererrors=true]{cmake}{tutorial.cxx.} They're also going to need different scope keywords than the \mintinline[ignorelexererrors=true]{cmake}{PRIVATE} keyword we have used so far.
+            \bigbreak \noindent 
+            To describe a collection of header files, we're going to use what's known as a \mintinline[ignorelexererrors=true]{cmake}{FILE_SET.} 
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            target_sources(MyLibrary
+              PRIVATE
+                library_implementation.cxx
+
+              PUBLIC
+                FILE_SET myHeaders
+                TYPE HEADERS
+                BASE_DIRS
+                  include
+                FILES
+                  include/library_header.h
+            )
+            \end{cmakecode}
+            \bigbreak \noindent 
+            First, note that we have our implementation file as a PRIVATE source, same as with the executable previously. However, we now use PUBLIC for our header file. This allows consumers of our library to "see" the library's header files.
+            \bigbreak \noindent 
+            Following the scope keyword is a \mintinline[ignorelexererrors=true]{cmake}{FILE_SET,} a collection of files to be described as a single unit. A \mintinline[ignorelexererrors=true]{cmake}{FILE_SET} consists of the following parts:
+            \begin{description}
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{FILE_SET <name>}}] is the name of the \mintinline[ignorelexererrors=true]{cmake}{FILE_SET.} This is a handle which we can use to describe the collection in other contexts.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{TYPE <type>}}]  is the kind of files we are describing. Most commonly this will be headers, but newer versions of CMake support other types like C++20 modules.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{BASE_DIRS}}] is the "base" locations for the files. This can be most easily understood as the locations that will be described to compilers for header discovery via -I flags.
+                \item[{\mintinline[ignorelexererrors=true]{cmake}{FILES}}] is the list of files, same as with the implementation sources list earlier.
+            \end{description}
+            This is a lot of information to describe, so there are some useful shortcuts we can take. Notably, if the \mintinline[ignorelexererrors=true]{cmake}{FILE_SET} name is the same as the type, we don't need to provide the \mintinline[ignorelexererrors=true]{cmake}{TYPE} field.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                target_sources(MyLibrary
+                  PRIVATE
+                    library_implementation.cxx
+
+                  PUBLIC
+                    FILE_SET HEADERS
+                    BASE_DIRS
+                      include
+                    FILES
+                      include/library_header.h
+                )
+            \end{cmakecode}
+            \bigbreak \noindent 
+            With this method, we have
+            \bigbreak \noindent 
+            \begin{cmakecode}
+# MathFunctions/CMakeLists.txt
+
+# Create the target library named MathFunctions
+add_library(MathFunctions)
+
+# Add source files for the MathFunctions library target
+target_sources(
+    MathFunctions
+    PRIVATE
+        MathFunctions.cxx
+
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES MathFunctions.h
+)
+            \end{cmakecode}
+            \bigbreak \noindent 
+            CMake automatically adds the header’s base dir to the include path for consumers (and for the target itself), so a separate \mintinline[ignorelexererrors=true]{cmake}{target_include_directories(... INTERFACE ...)} isn’t needed.
+        \item \textbf{Scope keywords}: We're finally ready to discuss the scope keywords. There are three of them, \mintinline[ignorelexererrors=true]{cmake}{PRIVATE,} \mintinline[ignorelexererrors=true]{cmake}{INTERFACE,} and \mintinline[ignorelexererrors=true]{cmake}{PUBLIC.} These describe how properties are made available to targets.
+            \begin{itemize}
+                \item A \mintinline[ignorelexererrors=true]{cmake}{PRIVATE} property (also called a "non-interface" property) is only available to the target which owns it, for example \mintinline[ignorelexererrors=true]{cmake}{PRIVATE} headers will only be visible to the target they're attached to.
+                \item An \mintinline[ignorelexererrors=true]{cmake}{INTERFACE} property is only available to targets which link the owning target. The owning target does not have access to these properties. A header-only library is an example of a collection of \mintinline[ignorelexererrors=true]{cmake}{INTERFACE} properties, as header-only libraries do not build anything themselves and do not need to access their own files.
+                \item \mintinline[ignorelexererrors=true]{cmake}{PUBLIC} is not a distinct kind of property, but rather is the union of the \mintinline[ignorelexererrors=true]{cmake}{PRIVATE} and \mintinline[ignorelexererrors=true]{cmake}{INTERFACE} properties. Thus requirements described with \mintinline[ignorelexererrors=true]{cmake}{PUBLIC} are available to both the owning target and consuming targets.
+            \end{itemize}
+        \item \textbf{Header only (interface) library}: Only headers. \mintinline[ignorelexererrors=true]{cmake}{add_library(MyLib} INTERFACE) creates a target that produces no binary. When a consumer #includes those headers, the code is compiled as part of the consumer’s translation units. That’s why the requirements are \mintinline[ignorelexererrors=true]{cmake}{INTERFACE:} they must propagate to targets that link \mintinline[ignorelexererrors=true]{cmake}{MyLib,} but \mintinline[ignorelexererrors=true]{cmake}{MyLib} itself has no build step that needs them.
+        \item \textbf{target\_link\_libraries and scope keywords}: We're ready to combine our library with our executable, for this we must introduce a new command, \mintinline[ignorelexererrors=true]{cmake}{target_link_libraries().} The name of this command can be somewhat misleading, as it does a great deal more than just invoke linkers. It describes relationships between targets generally.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+target_link_libraries(MyProgram
+  PRIVATE
+    MyLibrary
+)
+            \end{cmakecode}
+            \bigbreak \noindent 
+            Consider the example
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                target_sources(MyLibrary
+                  PRIVATE
+                    FILE_SET internalOnlyHeaders
+                    TYPE HEADERS
+                    FILES
+                      InternalOnlyHeader.h
+
+                  INTERFACE
+                    FILE_SET consumerOnlyHeaders
+                    TYPE HEADERS
+                    FILES
+                      ConsumerOnlyHeader.h
+
+                  PUBLIC
+                    FILE_SET publicHeaders
+                    TYPE HEADERS
+                    FILES
+                      PublicHeader.h
+                )
+            \end{cmakecode}
+            \bigbreak \noindent 
+            We excluded \mintinline[ignorelexererrors=true]{cmake}{BASE_DIRS} for each file set here, that's another shortcut. When excluded, \mintinline[ignorelexererrors=true]{cmake}{BASE_DIRS} defaults to the current source directory.
+            \bigbreak \noindent 
+            The \mintinline[ignorelexererrors=true]{cmake}{MyLibrary} target has several properties which will be modified by this call to \mintinline[ignorelexererrors=true]{cmake}{target_sources().} Until now we've used the term "properties" generically, but properties are themselves named values we can reason about. Two specific properties which will be modified here are \mintinline[ignorelexererrors=true]{cmake}{HEADER_SETS} and \mintinline[ignorelexererrors=true]{cmake}{INTERFACE_HEADER_SETS,} which both contain lists of header file sets added via\mintinline[ignorelexererrors=true]{cmake}{target_sources().} 
+            \bigbreak \noindent 
+            The value \mintinline[ignorelexererrors=true]{cmake}{internalOnlyHeaders} will be added to \mintinline[ignorelexererrors=true]{cmake}{HEADER_SETS,} \mintinline[ignorelexererrors=true]{cmake}{consumerOnlyHeaders} to \mintinline[ignorelexererrors=true]{cmake}{INTERFACE_HEADER_SETS,} and \mintinline[ignorelexererrors=true]{cmake}{publicHeaders} will be added to both.
+            \bigbreak \noindent 
+            When a given target is being built, it will use its own non-interface properties (eg, \mintinline[ignorelexererrors=true]{cmake}{HEADER_SETS),} combined with the interface properties of any targets it links to (eg,\mintinline[ignorelexererrors=true]{cmake}{INTERFACE_HEADER_SETS).} 
+            \bigbreak \noindent 
+            It is not necessary to reason about CMake properties at this level of detail. The above is described for completeness. Most of the time you don't need to be concerned with the specific properties a command is modifying.
+            \bigbreak \noindent 
+            Scope keywords have a simple intuition associated with them, when considering a command from the point of view of the target it is being applied to: PRIVATE is for me, INTERFACE is for others, PUBLIC is for all of us.
+        \item \textbf{add\_subdirectory}: The \mintinline[ignorelexererrors=true]{cmake}{add_subdirectory()} command allows us to incorporate CMLs located in subdirectories of the project.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            add_subdirectory(SubdirectoryName)
+            \end{cmakecode}
+            When a \mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt} in a subdirectory is being processed by CMake all relative paths described in the subdirectory CML are relative to that subdirectory, not the top-level CML.
+
+    \end{itemize}
+
+    \pagebreak 
+    \subsection{Part 2: CMake Language Fundamentals}
+    \begin{itemize}
+        \item \textbf{Intro}: In the previous step we rushed through and handwaved several aspects of the CMake language which is used within CMakeLists.txt in order to get useful, building programs as soon as possible. However, in the wild we encounter a great deal more complexity than simply describing lists of source and header files.
+            \bigbreak \noindent 
+            To deal with this complexity CMake provides a Turing-complete domain-specific language for describing the process of building software. Understanding the fundamentals of this language will be necessary as we write more complex CMLs and other CMake files. The language is formally known as "CMake Language", or more colloquially as CMakeLang.        
+        \item \textbf{Types}: The only fundamental types in CMakeLang are strings and lists. Every object in CMake is a string, and lists are themselves strings which contain semicolons as separators. Any command which appears to operate on something other than a string, whether they be booleans, numbers, JSON objects, or otherwise, is in fact consuming a string, doing some internal conversion logic (in a language other than CMakeLang), and then converting back to a string for any potential output.
+            \bigbreak \noindent 
+            We can create a variable, which is to say a name for a string, using the set() command.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            set(var "World!")
+            \end{cmakecode}
+            \bigbreak \noindent 
+            A variable's value can be accessed using brace expansion, for example if we want to use the \mintinline[ignorelexererrors=true]{cmake}{message()} command to print the string named by\mintinline[ignorelexererrors=true]{cmake}{var.} 
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                set(var "World!")
+                message("Hello ${var}")
+            \end{cmakecode}
+            \bigbreak \noindent 
+            \begin{bashcode}
+            cmake -P CMakeLists.txt
+            \end{bashcode}
+            \mintinline[ignorelexererrors=true]{cmake}{cmake -P} is called "script mode", it informs CMake this file is not intended to have a \mintinline[ignorelexererrors=true]{cmake}{project()} command. We're not building any software, instead using CMake only as a command interpreter.
+            \bigbreak \noindent 
+            Because CMakeLang has only strings, conditionals are entirely by convention of which strings are considered true and which are considered false. These are supposed to be intuitive, "True", "On", "Yes", and (strings representing) non-zero numbers are truthy, while "False" "Off", "No", "0", "Ignore", "NotFound", and the empty string are all considered false.
+            \bigbreak \noindent 
+            However, some of the rules are more complex than that, so taking some time to consult the \mintinline[ignorelexererrors=true]{cmake}{if()} documentation on expressions is worthwhile. It's recommended to stick to a single pair for a given context, such as "True"/"False" or "On"/"Off".
+        \item \textbf{Lists and foreach()}: As mentioned, lists are strings containing semicolons. The \mintinline[ignorelexererrors=true]{cmake}{list()} command is useful for manipulating these, and many structures within CMake expect to operate with this convention. As an example, we can use the \mintinline[ignorelexererrors=true]{cmake}{foreach()} command to iterate over a list.
+            \bigbreak \noindent 
+            \begin{cmakecode}
+            set(stooges "Moe;Larry")
+            list(APPEND stooges "Curly")
+
+            message("Stooges contains: ${stooges}")
+
+            foreach(stooge IN LISTS stooges)
+              message("Hello, ${stooge}")
+            endforeach()
+            \end{cmakecode}
+        \item \textbf{Macros, Functions, and Lists}
+
+
+    \end{itemize}
+
+    \pagebreak 
+    \unsect{CMake Builtins}
+    \subsection{Commands}
+    \begin{description}
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{cmake_minimum_required(VERSION <min> [... <max>])}}] Sets the minimum version of CMake required to configure the project. It should appear near the top of the top-level {\mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt}}, before {\mintinline[ignorelexererrors=true]{cmake}{project()}}. It also selects CMake policy behavior for the specified version range.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{project(<name> [VERSION <version>] [LANGUAGES <langs>...])}}] Names the project and initializes project-level variables such as {\mintinline[ignorelexererrors=true]{cmake}{PROJECT_NAME}}, {\mintinline[ignorelexererrors=true]{cmake}{PROJECT_SOURCE_DIR}}, and {\mintinline[ignorelexererrors=true]{cmake}{<name>_SOURCE_DIR}}. It also enables the requested languages (defaulting to C and C++ when omitted).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{set(<variable> <value>... [PARENT_SCOPE])}}] Sets a CMake variable in the current scope. It can also set a cache entry with {\mintinline[ignorelexererrors=true]{cmake}{set(<variable> <value>... CACHE <type> <docstring> [FORCE])}} (persisted in \texttt{CMakeCache.txt}), or set an environment variable with {\mintinline[ignorelexererrors=true]{cmake}{set(ENV\{<name>\} <value>)}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{message([<mode>] <text>...)}}] Prints a message during configuration/generation. Common modes include {\mintinline[ignorelexererrors=true]{cmake}{STATUS}} (informational), {\mintinline[ignorelexererrors=true]{cmake}{WARNING}}, {\mintinline[ignorelexererrors=true]{cmake}{SEND_ERROR}} (continues but does not generate), and {\mintinline[ignorelexererrors=true]{cmake}{FATAL_ERROR}} (stops processing).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{list(<subcommand> <list> [items...])}}] Operates on a CMake list variable (a semicolon-separated string). Common subcommands include {\mintinline[ignorelexererrors=true]{cmake}{APPEND}}, {\mintinline[ignorelexererrors=true]{cmake}{PREPEND}}, {\mintinline[ignorelexererrors=true]{cmake}{LENGTH}}, {\mintinline[ignorelexererrors=true]{cmake}{GET}}, and {\mintinline[ignorelexererrors=true]{cmake}{JOIN}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{foreach(<var> <items>...|RANGE <stop>|IN LISTS <lists>...|IN ITEMS <items>...)}}] Iterates over values, executing the loop body for each value bound to {\mintinline[ignorelexererrors=true]{cmake}{<var>}}. The {\mintinline[ignorelexererrors=true]{cmake}{IN LISTS}} form iterates over elements of one or more list variables.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{if(<condition>)}}] Evaluates a condition and executes the enclosed block when true. It can be combined with {\mintinline[ignorelexererrors=true]{cmake}{elseif()}}, {\mintinline[ignorelexererrors=true]{cmake}{else()}}, and {\mintinline[ignorelexererrors=true]{cmake}{endif()}}, and supports condition forms such as existence checks, comparisons, and list membership (e.g. {\mintinline[ignorelexererrors=true]{cmake}{if(<value> IN_LIST <listvar>)}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{add_executable(<name> [sources...])}}] Creates an executable target named {\mintinline[ignorelexererrors=true]{cmake}{<name>}}. Source files may be listed here or added later with {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{add_library(<name> [STATIC|SHARED|MODULE|INTERFACE] [sources...])}}] Creates a library target named {\mintinline[ignorelexererrors=true]{cmake}{<name>}}. The type keyword selects the kind of library to build (or {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} for a header-only/usage-requirements target); if omitted, the type is controlled by {\mintinline[ignorelexererrors=true]{cmake}{BUILD_SHARED_LIBS}} or defaults to static.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{target_sources(<target> <PRIVATE|PUBLIC|INTERFACE> <sources>... [FILE_SET <set> TYPE <type> ...])}}] Adds source files to an existing target. The scope keyword controls propagation: {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}} applies only to the target, {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}} applies to the target and its consumers, and {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} applies only to consumers. The {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}} form declares a named set of files (such as headers) with associated metadata like base directories.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{target_link_libraries(<target> <PRIVATE|PUBLIC|INTERFACE> <items>...)}}] Specifies libraries or targets to link to a target, and propagates usage requirements (include directories, compile options, etc.) according to the scope keyword. Link dependencies can also be chained transitively across targets.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{target_include_directories(<target> <PRIVATE|PUBLIC|INTERFACE> <dirs>...)}}] Adds include directories to a target. The scope keyword controls propagation: {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}} adds them for this target only, {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}} adds them for this target and its consumers, and {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} adds them for consumers only.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{add_subdirectory(<source_dir> [<binary_dir>] [EXCLUDE_FROM_ALL] [SYSTEM])}}] Adds a subdirectory to the build. CMake reads and processes the {\mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt}} in {\mintinline[ignorelexererrors=true]{cmake}{<source_dir>}}, creating a new directory scope and adding that directory's targets and rules to the project. Relative source/binary paths are interpreted with respect to the current source/binary directories.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{install(TARGETS <targets>... [<artifact> DESTINATION <dir>]...)}}] Generates install rules that are written into {\mintinline[ignorelexererrors=true]{cmake}{cmake\_install.cmake}} and executed by {\mintinline[ignorelexererrors=true]{cmake}{cmake -{}}-install <dir>}. The {\mintinline[ignorelexererrors=true]{cmake}{TARGETS}} form installs built artifacts (executables, libraries, headers), with optional artifact-specific clauses controlling where each kind goes.
+    \end{description}
+
+    \pagebreak 
+    \subsection{Keywords}
+    \begin{description}
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{VERSION}}] Used by {\mintinline[ignorelexererrors=true]{cmake}{cmake_minimum_required()}} to specify the minimum (and optionally maximum) CMake version/policy range for the project (Step0: {\mintinline[ignorelexererrors=true]{cmake}{VERSION 3.23}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}}] A scope keyword used by {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}} indicating the listed sources are used only to build the target itself and are not propagated to targets that link against it.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}}] A scope keyword used by {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}} indicating the listed sources are used to build the target and are also propagated to targets that link against it.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}}] A scope keyword used by {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}} indicating the listed sources are not used to build the target itself, but are propagated to targets that link against it.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{TARGETS}}] An {\mintinline[ignorelexererrors=true]{cmake}{install()}} signature keyword specifying the built targets whose artifacts should be installed.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{APPEND}}] A {\mintinline[ignorelexererrors=true]{cmake}{list()}} subcommand (and a {\mintinline[ignorelexererrors=true]{cmake}{set()}} mode) that adds values to the end of a list variable.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{IN}}] A keyword used in condition/iteration forms such as {\mintinline[ignorelexererrors=true]{cmake}{if(<value> IN_LIST <listvar>)}} and {\mintinline[ignorelexererrors=true]{cmake}{foreach(... IN LISTS ...)}}, meaning membership/iteration within a list.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{LISTS}}] A {\mintinline[ignorelexererrors=true]{cmake}{foreach()}} keyword indicating the following arguments are list variables whose elements should be iterated over (e.g. {\mintinline[ignorelexererrors=true]{cmake}{foreach(x IN LISTS mylist)}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{FILES}}] In {\mintinline[ignorelexererrors=true]{cmake}{install()}}, installs specific files (as opposed to target artifacts). In {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}} file sets, lists the files that belong to the {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}}] A {\mintinline[ignorelexererrors=true]{cmake}{target_sources()}} keyword that declares a named set of files (commonly headers) on a target, so their usage and install behavior can be described with the target.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{TYPE}}] Used with {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}} to specify the kind of files in the set (e.g. {\mintinline[ignorelexererrors=true]{cmake}{HEADERS}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{HEADERS}}] A {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}} type indicating the set contains header files.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CXX_MODULES}}] A {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}} type indicating the set contains C++ module sources (sibling file-set type to {\mintinline[ignorelexererrors=true]{cmake}{HEADERS}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{BASE_DIRS}}] A {\mintinline[ignorelexererrors=true]{cmake}{FILE_SET}} keyword listing base directories used to compute the file paths within the set (and thus the include/install layout).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{PROGRAMS}}] An {\mintinline[ignorelexererrors=true]{cmake}{install()}} signature keyword for installing executable programs/scripts, with executable permissions applied.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{DIRECTORY}}] An {\mintinline[ignorelexererrors=true]{cmake}{install()}} signature keyword for installing a directory tree into the destination.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{EXPORT}}] An {\mintinline[ignorelexererrors=true]{cmake}{install()}} signature keyword that installs a CMake target export file for use by other projects via {\mintinline[ignorelexererrors=true]{cmake}{find_package()}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{SCRIPT}}] An {\mintinline[ignorelexererrors=true]{cmake}{install()}} signature keyword that runs a given CMake script file at install time.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CODE}}] An {\mintinline[ignorelexererrors=true]{cmake}{install()}} signature keyword that runs inline CMake code at install time.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{DESTINATION}}] Specifies the directory into which files are installed by {\mintinline[ignorelexererrors=true]{cmake}{install()}}. Relative paths are resolved against {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_PREFIX}}; absolute paths are used as-is.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{PERMISSIONS}}] Specifies the file permissions to set on installed files (e.g. {\mintinline[ignorelexererrors=true]{cmake}{OWNER_READ}}, {\mintinline[ignorelexererrors=true]{cmake}{OWNER_EXECUTE}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CONFIGURATIONS}}] Restricts an {\mintinline[ignorelexererrors=true]{cmake}{install()}} rule to particular build configurations (e.g. {\mintinline[ignorelexererrors=true]{cmake}{Release}}, {\mintinline[ignorelexererrors=true]{cmake}{Debug}}).
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{COMPONENT}}] Assigns an {\mintinline[ignorelexererrors=true]{cmake}{install()}} rule to a named installation component so it can be selected or excluded at install time.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{OPTIONAL}}] Allows an {\mintinline[ignorelexererrors=true]{cmake}{install()}} rule to succeed even if the file or target artifact to be installed does not exist.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{ARCHIVE}}] An {\mintinline[ignorelexererrors=true]{cmake}{install(TARGETS)}} artifact-kind keyword for static libraries ({\mintinline[ignorelexererrors=true]{cmake}{.a}}, {\mintinline[ignorelexererrors=true]{cmake}{.lib}}) and DLL import libraries; in the notes, {\mintinline[ignorelexererrors=true]{cmake}{ARCHIVE DESTINATION lib}} places static libraries in {\mintinline[ignorelexererrors=true]{cmake}{lib}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{LIBRARY}}] An {\mintinline[ignorelexererrors=true]{cmake}{install(TARGETS)}} artifact-kind keyword for shared libraries on Unix-like platforms ({\mintinline[ignorelexererrors=true]{cmake}{.so}}, {\mintinline[ignorelexererrors=true]{cmake}{.dylib}}); in the notes, {\mintinline[ignorelexererrors=true]{cmake}{LIBRARY DESTINATION lib}} places shared libraries in {\mintinline[ignorelexererrors=true]{cmake}{lib}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{RUNTIME}}] An {\mintinline[ignorelexererrors=true]{cmake}{install(TARGETS)}} artifact-kind keyword for executables and Windows DLLs, typically installed to {\mintinline[ignorelexererrors=true]{cmake}{bin}}.
+        \item[\textbf{PUBLIC\_HEADER}] An {\mintinline[ignorelexererrors=true]{cmake}{install(TARGETS)}} artifact-kind keyword for headers listed in the target's {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC_HEADER}} property; in the notes, {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC_HEADER DESTINATION include}} places them in {\mintinline[ignorelexererrors=true]{cmake}{include}}.
+        \item[\textbf{PRIVATE\_HEADER}] An {\mintinline[ignorelexererrors=true]{cmake}{install(TARGETS)}} artifact-kind keyword for headers listed in the target's {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE_HEADER}} property.
+    \end{description}
+
+    \pagebreak 
+    \subsection{Vars}
+    These are CMake variables (not shell environment variables). They can be overridden on the command line with {\mintinline[ignorelexererrors=true]{cmake}{-D<var>=<value>}}, or set in {\mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt}} with {\mintinline[ignorelexererrors=true]{cmake}{set()}}. For cache variables such as {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_PREFIX}}, set the value before {\mintinline[ignorelexererrors=true]{cmake}{project()}} so CMake uses it during configuration (use {\mintinline[ignorelexererrors=true]{cmake}{CACHE ... FORCE}} when you need to override an existing cache entry).
+    \begin{cmakecode}
+cmake_minimum_required(VERSION 3.23)
+set(CMAKE_INSTALL_PREFIX "/opt/myapp" CACHE PATH "Install path prefix" FORCE)
+
+project(Tutorial)
+    \end{cmakecode}
+    \begin{description}
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_PREFIX}}] The base installation directory prepended to relative {\mintinline[ignorelexererrors=true]{cmake}{DESTINATION}} paths in {\mintinline[ignorelexererrors=true]{cmake}{install()}} rules (defaults to {\mintinline[ignorelexererrors=true]{cmake}{/usr/local}} on Unix). It can be set at configure time with {\mintinline[ignorelexererrors=true]{cmake}{-DCMAKE\_INSTALL\_PREFIX=<dir>}} or overridden at install time with {\mintinline[ignorelexererrors=true]{cmake}{cmake -{}}-install <dir> -{}-prefix <dir>}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_BINDIR}}] Installation subdirectory for executables (typically {\mintinline[ignorelexererrors=true]{cmake}{bin}}), commonly used with {\mintinline[ignorelexererrors=true]{cmake}{RUNTIME DESTINATION}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_LIBDIR}}] Installation subdirectory for libraries (typically {\mintinline[ignorelexererrors=true]{cmake}{lib}}), commonly used with {\mintinline[ignorelexererrors=true]{cmake}{ARCHIVE}} and {\mintinline[ignorelexererrors=true]{cmake}{LIBRARY DESTINATION}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_INCLUDEDIR}}] Installation subdirectory for headers (typically {\mintinline[ignorelexererrors=true]{cmake}{include}}), commonly used with {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC_HEADER DESTINATION}}.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_DATADIR}}] Installation subdirectory for architecture-independent data files (typically {\mintinline[ignorelexererrors=true]{cmake}{share}}).
+    \end{description}
+
+    \pagebreak 
+    \subsection{Build Artifacts}
+    \begin{itemize}
+        \item \textbf{CMakeCache.txt}: Generated in the build directory during configuration. It stores cached CMake entries (each with a type and value, such as {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_GENERATOR}}, {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_CXX_COMPILER}}, and {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_PREFIX}}) so user and detected settings persist across reconfigurations and can be overridden with {\mintinline[ignorelexererrors=true]{cmake}{-D<var>=<value>}}.
+        \item \textbf{cmake\_install.cmake}: Generated install script in the build directory (one per directory containing a {\mintinline[ignorelexererrors=true]{cmake}{CMakeLists.txt}}). It is executed by the install rule, e.g. via {\mintinline[ignorelexererrors=true]{cmake}{cmake -{}}-install <dir>}, to copy the built targets and files to {\mintinline[ignorelexererrors=true]{cmake}{CMAKE_INSTALL_PREFIX}}, honoring install configurations and components and recording installed paths in {\mintinline[ignorelexererrors=true]{cmake}{install\_manifest.txt}}.
+    \end{itemize}
+
+    \pagebreak 
+    \unsect{Property Names}
+    \begin{description}
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{HEADER_SETS}}] Target property listing the target's own header file sets (of type {\mintinline[ignorelexererrors=true]{cmake}{HEADERS}}), i.e. those added with {\mintinline[ignorelexererrors=true]{cmake}{PRIVATE}} or {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}} scope. These headers are available when building the target itself.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{INTERFACE_HEADER_SETS}}] Target property listing header file sets (of type {\mintinline[ignorelexererrors=true]{cmake}{HEADERS}}) that are made available to consumers of the target, i.e. those added with {\mintinline[ignorelexererrors=true]{cmake}{PUBLIC}} or {\mintinline[ignorelexererrors=true]{cmake}{INTERFACE}} scope.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{CXX_MODULE_SETS}}] Target property listing the target's own C++ module file sets (of type {\mintinline[ignorelexererrors=true]{cmake}{CXX_MODULES}}), available when building the target itself.
+        \item[{\mintinline[ignorelexererrors=true]{cmake}{INTERFACE_CXX_MODULE_SETS}}] Target property listing C++ module file sets (of type {\mintinline[ignorelexererrors=true]{cmake}{CXX_MODULES}}) that are made available to consumers of the target.
+    \end{description}
+
+
+
+
+
+    
+\end{document}
