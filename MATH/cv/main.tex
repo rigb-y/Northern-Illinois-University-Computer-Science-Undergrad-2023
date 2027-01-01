@@ -4310,9 +4310,92 @@
             \begin{align*}
                 \mathbf{d}^{\mathsf{T}}\mathtt{C}\mathbf{d}=0\quad \text{where}\quad \mathtt{C}=\mathtt{I}_{3\times 3}
             .\end{align*}
-
-
-
+            A 3D similarity transformation \(\mathtt{H}_{S}\) has the block form:
+            \begin{align*}
+                \mathtt{H}_{S}=\left[\begin{matrix}s\mathtt{R}&\mathbf{t}\\ \mathbf{0}^{\mathsf{T}}&1\end{matrix}\right]
+            .\end{align*}
+            where \(s \neq 0\) is a scalar, \(\mathtt{R}\) is an orthogonal rotation matrix (\(\mathtt{R}^{\mathsf{T}}\mathtt{R} = \mathtt{I}\)), and \(\mathbf{t}\) is a translation vector.
+            \bigbreak \noindent 
+            Applying \(\mathtt{H}_{S}\) to any direction \(\mathbf{X} = (\mathbf{d}^{\mathsf{T}}, 0)^{\mathsf{T}}\) on \(\mathbf{\pi }_{\infty }\) yields:
+            \begin{align*}
+                \mathbf{X}^{\prime }=\mathtt{H}_{S}\left(\begin{matrix}\mathbf{d}\\ 0\end{matrix}\right)=\left(\begin{matrix}s\mathtt{R}\mathbf{d}\\ 0\end{matrix}\right)
+            .\end{align*}
+            Checking if \(\mathbf{X}^{\prime }\) still satisfies the defining equation of \(\Omega _{\infty }\):
+            \begin{align*}
+                (s\mathtt{R}\mathbf{d})^{\mathsf{T}}(s\mathtt{R}\mathbf{d})=s^{2}\mathbf{d}^{\mathsf{T}}(\mathtt{R}^{\mathsf{T}}\mathtt{R})\mathbf{d}=s^{2}(\mathbf{d}^{\mathsf{T}}\mathbf{d})=0
+            .\end{align*}
+            Because \(\mathbf{d}^{\mathsf{T}}\mathbf{d} = 0\), the transformed point still lies on \(\Omega _{\infty }\). Thus, \(\Omega _{\infty }\) is fixed setwise (points move along the conic, but the conic itself does not change) under all similarity transformations.
+        \item \textbf{Result 3.9}: The absolute conic, $\Omega_{\infty }$, is a fixed conic under the projective transformation $H$ if, and only if, $H$ is a similarity transformation
+            \bigbreak \noindent 
+            \textbf{\textit{Proof.}} Since the absolute conic lies in the plane at infinity, a transformation fixing it must fix the plane at infinity, and hence must be affine. Such a transformation is of the form
+                \[
+                    \mathtt{H}_{\mathrm{A}} = \begin{bmatrix} \mathtt{A} & \mathbf{t} \\ \mathbf{0}^{\mathsf{T}} & 1 \end{bmatrix}
+                \]
+                Restricting to the plane at infinity, the absolute conic is represented by the matrix $\mathtt{I}_{3 \times 3}$, and since it is fixed by $\mathtt{H}_{\mathrm{A}}$, one has $\mathtt{A}^{-\mathsf{T}}\mathtt{I}\mathtt{A}^{-1} = \mathtt{I}$ (up to scale), and taking inverses gives $\mathtt{A}\mathtt{A}^{\mathsf{T}} = \mathtt{I}$ (up to scale). This means that $\mathtt{A}$ is orthogonal (up to scale), hence a scaled rotation, or scaled rotation with reflection. This completes the proof. $\endpf$
+                \bigbreak \noindent 
+                This proof shows that the absolute conic (\(\Omega _{\infty }\)) acts as a geometric calibrator for metric properties: any projective transformation \(\mathtt{H}\) that leaves \(\Omega _{\infty }\) unchanged is forced to be a similarity transformation (which preserves angles and length ratios).
+                \bigbreak \noindent 
+                Points on \(\mathbf{\pi }_{\infty }\) represent 3D directions and have homogeneous coordinates \(\mathbf{X} = (X_1, X_2, X_3, 0)^{\mathsf{T}}\). Let \(\mathbf{d} = (X_1, X_2, X_3)^{\mathsf{T}}\) be the 3-vector representing a point on \(\mathbf{\pi}_{\infty }\).
+                \bigbreak \noindent 
+                When \(\mathtt{H}_{\mathrm{A}}\) acts on a point on \(\mathbf{\pi }_{\infty }\), the translation \(\mathbf{t}\) is multiplied by \(0\) and drops out:
+                \begin{align*}
+                    \mathbf{X}^{\prime }=\mathtt{H}_{\mathrm{A}}\mathbf{X}=\left[\begin{matrix}\mathtt{A}&\mathbf{t}\\ \mathbf{0}^{\mathsf{T}}&1\end{matrix}\right]\left[\begin{matrix}\mathbf{d}\\ 0\end{matrix}\right]=\left[\begin{matrix}\mathtt{A}\mathbf{d}\\ 0\end{matrix}\right]
+                .\end{align*}
+                Thus, on the 2D plane \(\mathbf{\pi }_{\infty }\), the 3D transformation \(\mathtt{H}_{\mathrm{A}}\) induces a 2D projective transformation given simply by the \(3 \times 3\) matrix \(\mathtt{A}\) (mapping \(\mathbf{d} \mapsto \mathbf{d}' = \mathtt{A}\mathbf{d}\)).
+                \bigbreak \noindent 
+                On \(\mathbf{\pi }_{\infty }\), the points of \(\Omega _{\infty }\) satisfy \(X_1^2 + X_2^2 + X_3^2 = 0\), which in matrix form is \(\mathbf{d}^{\mathsf{T}} \mathtt{I}_{3\times 3} \mathbf{d} = 0\). Therefore, \(\Omega _{\infty }\) is represented on \(\mathbf{\pi }_{\infty }\) by the \(3 \times 3\) identity matrix \(\mathtt{C} = \mathtt{I}\).
+                \bigbreak \noindent 
+                Recall how a point conic \(\mathtt{C}\) transforms under a 2D point transformation \(\mathbf{d}' = \mathtt{A}\mathbf{d}\):
+                \begin{align*}
+                    \mathtt{C}^{\prime }=\mathtt{A}^{-\mathsf{T}}\mathtt{CA}^{-1}
+                .\end{align*}
+                Because \(\Omega _{\infty }\) is fixed by the transformation, the transformed conic \(\mathtt{C}^{\prime }\) must equal the original conic \(\mathtt{C}\) up to a non-zero scalar factor \(k\):
+                \begin{align*}
+                    \mathtt{A}^{-\mathsf{T}}\mathtt{IA}^{-1}=k\mathtt{I}
+                .\end{align*}
+                When you write \(X_1^2 + X_2^2 + X_3^2 = 0\) in 3D projective space \(\mathbb{P}^{3}\) without restricting \(X_4 = 0\), the variable \(X_{4}\) is completely free (it can take any value).
+                \begin{itemize}
+                    \item In projective geometry, an equation in \((X_1, X_2, X_3, X_4)\) that lacks \(X_{4}\) describes a cone whose vertex is at the origin \(\mathbf{O} = (0, 0, 0, 1)^{\mathsf{T}}\).
+                    \item To see why: pick any point \(\mathbf{P} = (X_1, X_2, X_3, 0)^{\mathsf{T}}\) on \(\Omega _{\infty }\) at infinity. The line connecting the origin \(\mathbf{O}\) to \(\mathbf{P}\) consists of all points \(\lambda\mathbf{O} + \mu\mathbf{P} = (\mu X_1, \mu X_2, \mu X_3, \lambda)^{\mathsf{T}}\).
+                    \item Plugging any point on this line into the equation gives \((\mu X_1)^2 + (\mu X_2)^2 + (\mu X_3)^2 = \mu^2(X_1^2 + X_2^2 + X_3^2) = 0\).
+                    \item Every ray from the origin through \(\Omega _{\infty }\) lies on this 3D surface. Thus, the isotropic cone is the cone of rays joining the origin to the absolute conic \(\Omega _{\infty }\).
+                \end{itemize}
+                Any time you connect a single point (a vertex) to every point on a 2D curve (a conic), the resulting 3D surface swept out by those rays is a cone.
+                \begin{itemize}
+                    \item The base curve: The absolute conic \(\Omega _{\infty }\) sitting on the plane at infinity \(\mathbf{\pi }_{\infty }\).
+                    \item The vertex: The origin \(\mathbf{O} = (0, 0, 0, 1)^{\mathsf{T}}\) (or any camera center \(\mathbf{C}\)).
+                    \item The resulting surface: Shooting rays from the origin through every point on \(\Omega _{\infty }\) forms the 3D cone \(X_1^2 + X_2^2 + X_3^2 = 0\).
+                \end{itemize}
+                Every point on the absolute conic (\(\Omega _{\infty }\)) obeys \(X_1^2 + X_2^2 + X_3^2 = 0\) because \(\Omega _{\infty }\) is defined as the exact curve where every sphere in 3D space intersects the plane at infinity.
+                \bigbreak \noindent 
+                Take any sphere in 3D space with center \((a, b, c)\) and radius \(r\):
+                \begin{align*}
+                    (X-a)^{2}+(Y-b)^{2}+(Z-c)^{2}=r^{2}
+                .\end{align*}
+                To see what happens at infinity, switch to homogeneous coordinates (\(X = X_1/X_4\), \(Y = X_2/X_4\), \(Z = X_3/X_4\)) and multiply through by \(X_{4}^{2}\):
+                \begin{align*}
+                    (X_{1}-aX_{4})^{2}+(X_{2}-bX_{4})^{2}+(X_{3}-cX_{4})^{2}=r^{2}X_{4}^{2}
+                .\end{align*}
+                Now, find the points where this sphere touches the plane at infinity by setting \(X_4 = 0\):
+                \begin{align*}
+                    (X_{1}-0)^{2}+(X_{2}-0)^{2}+(X_{3}-0)^{2}=0
+                .\end{align*}
+                \begin{align*}
+                    X_{1}^{2}+X_{2}^{2}+X_{3}^{2}=0
+                .\end{align*}
+                Every sphere—big or small, anywhere in space—cuts across the plane at infinity along this exact same set of points.
+                \bigbreak \noindent 
+                We name that shared curve of intersection the absolute conic (\(\Omega _{\infty }\)). Therefore, every point on \(\Omega _{\infty }\) obeys \(X_1^2 + X_2^2 + X_3^2 = 0\) simply because it lies on every sphere at infinity.
+            \item \textbf{Support plane of a circle (or any planar curve)}: In projective geometry, the support plane (or supporting plane) of a circle—or any planar curve—is simply the unique 2D plane in 3D space (\(\mathbb{P}^{3}\)) in which that circle lies.
+            \item \textbf{Properties of $\Omega_{\infty}$}: Even though $\Omega_{\infty}$ does not have any real points, it shares the properties of any conic -- such as that a line intersects a conic in two points; the pole--polar relationship etc. Here are a few particular properties of $\Omega_{\infty}$:
+                \begin{enumerate}
+                    \item[(i)] $\Omega_{\infty}$ is only fixed as a set by a general similarity; it is not fixed pointwise. This means that under a similarity a point on $\Omega_{\infty}$ may travel to another point on $\Omega_{\infty}$, but it is not mapped to a point off the conic.
+                    \item[(ii)] All circles intersect $\Omega_{\infty}$ in two points. Suppose the support plane of the circle is $\boldsymbol{\pi}$. Then $\boldsymbol{\pi}$ intersects $\boldsymbol{\pi}_{\infty}$ in a line, and this line intersects $\Omega_{\infty}$ in two points. These two points are the circular points of $\boldsymbol{\pi}$.
+                    \item[(iii)] All spheres intersect $\boldsymbol{\pi}_{\infty}$ in $\Omega_{\infty}$.
+                \end{enumerate}
+            \item \textbf{Circular points of a plane $\boldsymbol{\pi}$}: In 3D projective geometry (\(\mathbb{P}^{3}\)), the circular points of a general plane \(\pi \) are the two complex conjugate points where \(\pi \) intersects the absolute conic \(\Omega _{\infty }\).
+                \bigbreak \noindent 
+                Because \(\Omega_{\infty }\) lies entirely on the plane at infinity \(\pi _{\infty }\), these two points also lie on the intersection line \(\mathbf{l}_\infty = \pi \cap \pi_\infty\), which serves as the line at infinity for the plane \(\pi \) itself.
 
 
 
@@ -5236,6 +5319,17 @@
             so that $\Omega_{\infty}$ corresponds to a conic $\mathtt{C}$ with matrix $\mathtt{C} = \mathtt{I}$. It is thus a conic of purely imaginary points on $\boldsymbol{\pi}_{\infty}$.
             \bigbreak \noindent 
             The conic $\Omega _{\infty }$ is a geometric representation of the 5 additional degrees of freedom that are required to specify metric properties in an affine coordinate frame. A key property of $\Omega _{\infty }$ is that it is a fixed conic under any similarity transformation. 
+        \item \textbf{Result 3.9}: The absolute conic, $\Omega_{\infty }$, is a fixed conic under the projective transformation $H$ if, and only if, $H$ is a similarity transformation
+        \item \textbf{Isotropic cones}: An isotropic cone (also called a null cone or asymptotic cone) is the set of all non-zero isotropic vectors—vectors that are orthogonal to themselves under a given bilinear or quadratic form, meaning Q(v) = 0. Geometrically, because scaling an isotropic vector by a non-zero scalar still gives Q(λ v) = λ² Q(v) = 0, this solution set forms a cone through the origin
+        \item \textbf{Support plane of a circle (or any planar curve)}: In projective geometry, the support plane (or supporting plane) of a circle—or any planar curve—is simply the unique 2D plane in 3D space (\(\mathbb{P}^{3}\)) in which that circle lies.
+        \item \textbf{Properties of $\Omega_{\infty}$}: Even though $\Omega_{\infty}$ does not have any real points, it shares the properties of any conic -- such as that a line intersects a conic in two points; the pole--polar relationship etc. Here are a few particular properties of $\Omega_{\infty}$:
+            \begin{enumerate}
+                \item[(i)] $\Omega_{\infty}$ is only fixed as a set by a general similarity; it is not fixed pointwise. This means that under a similarity a point on $\Omega_{\infty}$ may travel to another point on $\Omega_{\infty}$, but it is not mapped to a point off the conic.
+                \item[(ii)] All circles intersect $\Omega_{\infty}$ in two points. Suppose the support plane of the circle is $\boldsymbol{\pi}$. Then $\boldsymbol{\pi}$ intersects $\boldsymbol{\pi}_{\infty}$ in a line, and this line intersects $\Omega_{\infty}$ in two points. These two points are the circular points of $\boldsymbol{\pi}$.
+                \item[(iii)] All spheres intersect $\boldsymbol{\pi}_{\infty}$ in $\Omega_{\infty}$.
+            \end{enumerate}
+        \item \textbf{Circular points of a plane $\boldsymbol{\pi}$}: In 3D projective geometry (\(\mathbb{P}^{3}\)), the circular points of a general plane \(\pi \) are the two complex conjugate points where \(\pi \) intersects the absolute conic \(\Omega _{\infty }\).
+
 
 
 
