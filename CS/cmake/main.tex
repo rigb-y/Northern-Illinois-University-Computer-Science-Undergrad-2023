@@ -478,7 +478,27 @@ target_link_libraries(MyProgram
               message("Hello, ${stooge}")
             endforeach()
             \end{cmakecode}
-        \item \textbf{Macros, Functions, and Lists}
+        \item \textbf{Macros, Functions, and Lists}: CMake allows us to craft our own functions and macros. This can be very helpful when constructing lots of similar targets, like tests, for which we will want to call similar sets of commands over and over again. We do so with \mintinline[ignorelexererrors=true]{cmake}{function()} and\mintinline[ignorelexererrors=true]{cmake}{macro().} 
+            \bigbreak \noindent 
+            \begin{cmakecode}
+                macro(MyMacro MacroArgument)
+                  message("${MacroArgument}\n\t\tFrom Macro")
+                endmacro()
+
+                function(MyFunc FuncArgument)
+                  MyMacro("${FuncArgument}\n\tFrom Function")
+                endfunction()
+
+                MyFunc("From TopLevel")
+            \end{cmakecode}
+            \bigbreak \noindent 
+            Like with many languages, the difference between functions and macros is one of scope. In CMakeLang, both function() and \mintinline[ignorelexererrors=true]{cmake}{macro()} can "see" all the variables created in all the frames above them. However, a \mintinline[ignorelexererrors=true]{cmake}{macro()} acts semantically like a text replacement, similar to C/C++ macros, so any side effects the macro creates are visible in their calling context. If we create or change a variable in a macro, the caller will see the change.
+            \bigbreak \noindent 
+            \mintinline[ignorelexererrors=true]{cmake}{function()} creates its own variable scope, so side effects are not visible to the caller. In order to propagate changes to the parent which called the function, we must use \mintinline[ignorelexererrors=true]{cmake}{set(<var> <value> PARENT_SCOPE)}, which works the same as \mintinline[ignorelexererrors=true]{cmake}{set()} but for variables belonging to the caller's context.
+            \bigbreak \noindent 
+            In CMake 3.25, the \mintinline[ignorelexererrors=true]{cmake}{return(PROPAGATE)} option was added, which works the same as \mintinline[ignorelexererrors=true]{cmake}{set(PARENT_SCOPE)} but provides slightly better ergonomics.
+            \bigbreak \noindent 
+            While not necessary for this exercise, it bears mentioning that \mintinline[ignorelexererrors=true]{cmake}{macro()} and \mintinline[ignorelexererrors=true]{cmake}{function()} both support variadic arguments via the \mintinline[ignorelexererrors=true]{cmake}{ARGV} variable, a list containing all arguments passed to the command, and the \mintinline[ignorelexererrors=true]{cmake}{ARGN} variable, containing all arguments past the last expected argument.
 
 
     \end{itemize}
